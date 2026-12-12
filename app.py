@@ -93,4 +93,5 @@ def home():
         phone_display="979 048 251",
         phone_href="+51979048251",
         whatsapp_href=f"https://wa.me/{WHATSAPP_NUMBER}?text={quote(WHATSAPP_MESSAGE)}",
+        telegram_href=f"https://t.me/+{WHATSAPP_NUMBER}?text={quote(WHATSAPP_MESSAGE)}",
     )
