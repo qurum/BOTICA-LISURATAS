@@ -1,6 +1,8 @@
-# Botica Lisuratas
+# Biofarma
 
-Sitio web inicial para la tienda en línea de Botica Lisuratas, construido con Flask.
+Sitio web de Biofarma, construido con Flask. Incluye categorías de farmacia,
+productos de referencia y una galería de fotos de la botica. El catálogo no
+confirma existencias: consulta disponibilidad y presentaciones antes de comprar.
 
 ## Ejecutar localmente
 
@@ -25,5 +27,5 @@ El repositorio incluye un `Procfile` para iniciar la aplicación con Gunicorn.
 Configura el servicio web para instalar dependencias desde `requirements.txt` y
 usa `gunicorn app:app` como comando de inicio.
 
-El catálogo está preparado para agregar productos y fotografías cuando estén
-disponibles. No requiere base de datos en esta primera etapa.
+El catálogo está preparado para completar productos, presentaciones, precios y
+stock cuando se confirme el inventario. No requiere base de datos en esta primera etapa.

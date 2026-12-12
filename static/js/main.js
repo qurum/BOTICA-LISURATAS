@@ -2,7 +2,51 @@ const menuToggle = document.querySelector(".menu-toggle");
 const mobileMenu = document.querySelector("#mobile-menu");
 const toast = document.querySelector("#site-toast");
 const searchInput = document.querySelector("#catalog-search");
+const productCards = [...document.querySelectorAll(".product-card")];
+const filterButtons = [...document.querySelectorAll(".filter-chip")];
+const emptyState = document.querySelector("#catalog-empty");
+const resultsCount = document.querySelector("#results-count");
+let selectedCategory = "all";
 let toastTimeout;
+const scrollSceneVideo = document.querySelector(".scroll-scene-video");
+const sceneProducts = document.querySelector(".scene-products");
+const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+let scrollSceneFrame = 0;
+
+function updateScrollScene() {
+  if (reducedMotion.matches) {
+    scrollSceneVideo.pause();
+    sceneProducts.style.transform = "";
+    return;
+  }
+
+  const scrollDistance = document.documentElement.scrollHeight - window.innerHeight;
+  const progress = scrollDistance > 0 ? Math.max(0, Math.min(1, window.scrollY / scrollDistance)) : 0;
+  if (scrollSceneVideo.readyState >= 1 && Number.isFinite(scrollSceneVideo.duration)) {
+    const targetTime = progress * Math.max(0, scrollSceneVideo.duration - 1 / 12);
+    if (Math.abs(scrollSceneVideo.currentTime - targetTime) > 0.06) {
+      scrollSceneVideo.currentTime = targetTime;
+    }
+  }
+  const horizontalShift = (0.5 - progress) * 28;
+  const verticalShift = (0.5 - progress) * 42;
+  const rotation = (progress - 0.5) * 2;
+  sceneProducts.style.transform = `translate3d(${horizontalShift}px, ${verticalShift}px, 0) rotate(${rotation}deg)`;
+}
+
+function scheduleScrollSceneUpdate() {
+  if (scrollSceneFrame) return;
+  scrollSceneFrame = window.requestAnimationFrame(() => {
+    scrollSceneFrame = 0;
+    updateScrollScene();
+  });
+}
+
+scrollSceneVideo.addEventListener("loadedmetadata", updateScrollScene);
+window.addEventListener("scroll", scheduleScrollSceneUpdate, { passive: true });
+window.addEventListener("resize", scheduleScrollSceneUpdate);
+reducedMotion.addEventListener("change", scheduleScrollSceneUpdate);
+updateScrollScene();
 
 function showMessage(message) {
   toast.textContent = message;
@@ -34,22 +78,75 @@ document.querySelector(".search-toggle").addEventListener("click", () => {
 });
 
 document.querySelector(".cart-button").addEventListener("click", () => {
-  showMessage("El carrito estará disponible cuando publiquemos el catálogo.");
+  showMessage("El carrito estará disponible cuando confirmemos precios y stock.");
 });
+
+function normalizeText(text) {
+  return text.toLocaleLowerCase("es").normalize("NFD").replace(/\p{Diacritic}/gu, "");
+}
+
+function filterProducts() {
+  const query = normalizeText(searchInput.value.trim());
+  let visibleCount = 0;
+
+  productCards.forEach((card) => {
+    const matchesCategory = selectedCategory === "all" || card.dataset.category === selectedCategory;
+    const matchesQuery = normalizeText(card.dataset.search).includes(query);
+    const isVisible = matchesCategory && matchesQuery;
+    card.hidden = !isVisible;
+    if (isVisible) visibleCount += 1;
+  });
+
+  const countLabel = visibleCount === 1 ? "producto" : "productos";
+  resultsCount.textContent = `${visibleCount} ${countLabel} en el catálogo`;
+  emptyState.hidden = visibleCount > 0;
+  if (visibleCount === 0) {
+    const title = document.querySelector("#empty-title");
+    const copy = document.querySelector("#empty-copy");
+    title.textContent = query ? "No encontramos coincidencias" : "Aún no identificamos productos aquí";
+    copy.textContent = query
+      ? "Prueba con otra palabra o categoría."
+      : "Los productos de esta categoría se irán agregando al catálogo.";
+  }
+}
+
+function selectCategory(category) {
+  selectedCategory = category;
+  filterButtons.forEach((button) => {
+    const isSelected = button.dataset.filter === category;
+    button.classList.toggle("is-active", isSelected);
+    button.setAttribute("aria-pressed", String(isSelected));
+  });
+  filterProducts();
+}
 
 document.querySelector(".search-form").addEventListener("submit", (event) => {
   event.preventDefault();
-  const query = searchInput.value.trim();
-  showMessage(query
-    ? "Todavía estamos preparando el catálogo. Pronto podrás buscar productos."
-    : "Escribe el nombre de un producto para buscarlo.");
+  filterProducts();
 });
 
-document.querySelectorAll("[data-category]").forEach((categoryLink) => {
+searchInput.addEventListener("input", filterProducts);
+
+filterButtons.forEach((button) => {
+  button.addEventListener("click", () => selectCategory(button.dataset.filter));
+});
+
+document.querySelectorAll(".category-card[data-category]").forEach((categoryLink) => {
   categoryLink.addEventListener("click", () => {
-    const categoryName = categoryLink.querySelector(".category-title").textContent;
-    showMessage(`La categoría ${categoryName} estará disponible pronto.`);
+    selectCategory(categoryLink.dataset.category);
   });
 });
 
+document.querySelectorAll(".product-consult").forEach((button) => {
+  button.addEventListener("click", () => {
+    showMessage("Consulta por WhatsApp la disponibilidad y presentación del producto.");
+  });
+});
+
+document.querySelector(".clear-filters").addEventListener("click", () => {
+  searchInput.value = "";
+  selectCategory("all");
+});
+
+filterProducts();
 document.querySelector("#current-year").textContent = String(new Date().getFullYear());
