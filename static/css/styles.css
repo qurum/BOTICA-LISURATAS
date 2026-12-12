@@ -480,6 +480,19 @@ main, .site-footer { position: relative; z-index: 1; }
 .product-visual-colgate, .product-visual-vitis { background: radial-gradient(circle at 50% 40%, #214659c9, #0c1620d9 72%); }
 .about { background: radial-gradient(ellipse at 80% 50%, #1b4550d9, #0d202bd9 48%, #0a111bd9); }
 .catalog-disclaimer { margin: 18px 0 0; color: #b7cbdc; font-size: 11px; line-height: 1.6; }
+.services { padding-top: 86px; padding-bottom: 90px; border-top: 1px solid #ffffff18; }
+.service-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.service-card { min-height: 220px; padding: 22px; border: 1px solid #ffffff18; background: linear-gradient(145deg, #121d28e8, #0b111ad9); }
+.service-icon { width: 42px; height: 42px; display: grid; place-items: center; margin-bottom: 19px; border: 1px solid #c2f36b40; color: var(--green); font-size: 12px; font-weight: 800; letter-spacing: -.03em; }
+.service-icon-hours { font-size: 10px; }
+.service-label { display: block; margin-bottom: 8px; color: #94a3ad; font-size: 9px; font-weight: 700; letter-spacing: .13em; }
+.service-card h3, .service-assortment h3 { margin: 0 0 9px; color: #f3f5f4; font-family: var(--serif); font-size: 16px; font-weight: 600; letter-spacing: -.025em; }
+.service-card p, .service-assortment p { margin: 0; color: #a3afb8; font-size: 11px; line-height: 1.75; }
+.service-link { display: inline-flex; align-items: center; gap: 7px; margin-top: 13px; color: var(--green); font-size: 10px; font-weight: 700; }
+.service-link:hover { color: #e0ff9a; }
+.service-assortment { margin-top: 24px; padding: 22px; border: 1px solid #ffffff18; background: #0a111bba; }
+.service-assortment h3 { margin-bottom: 7px; font-size: 13px; }
+.service-assortment p { max-width: 860px; }
 
 @media (max-width: 700px) {
   .scene-products { opacity: .72; }
@@ -488,4 +501,14 @@ main, .site-footer { position: relative; z-index: 1; }
   .scene-product-two { top: 48%; right: 20%; }
   .scene-product-three { right: -35px; bottom: -7%; }
   .scene-product-four { display: none; }
+}
+@media (max-width: 760px) {
+  .service-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 520px) {
+  .services { padding-top: 64px; padding-bottom: 68px; }
+  .service-grid { grid-template-columns: 1fr; gap: 10px; }
+  .service-card { min-height: 0; padding: 20px; }
+  .service-icon { margin-bottom: 15px; }
+  .service-assortment { margin-top: 18px; padding: 18px; }
 }
