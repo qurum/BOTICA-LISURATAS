@@ -11,7 +11,11 @@
     <title>Biofarma | Tu salud, nuestra prioridad</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css', v=6) }}">
     <script src="{{ url_for('static', filename='js/main.js', v=3) }}" defer></script>
-  </head>
+    <style>
+    .product-visual-symbol { font-size: 3.2rem; line-height: 1; display: block; }
+    .product-visual-brand:empty { display: none; }
+  </style>
+</head>
   <body>
     <div class="scroll-scene" aria-hidden="true">
       <video class="scroll-scene-video" muted playsinline preload="auto">
@@ -254,6 +258,7 @@
             data-search="{{ product.name }} {{ product.brand }} {{ product.category_label }} {{ product.search_terms }}"
           >
             <div class="product-visual product-visual-{{ product.slug }}" aria-hidden="true">
+              <span class="product-visual-symbol">{{ product.symbol }}</span>
               {% if product.brand %}<span class="product-visual-brand">{{ product.brand }}</span>{% endif %}
               <span class="product-visual-kind">{{ product.category_label }}</span>
               <span class="product-visual-note">Disponibilidad por confirmar</span>
