@@ -201,7 +201,7 @@
         </div>
         <div class="service-assortment">
           <h3>También encuentras</h3>
-          <p>Consulta disponibilidad de medicamentos genéricos y originales, perfumería, cuidado personal, vitaminas, suplementos, productos para mamá y bebé, equipos médicos y artículos de salud familiar.</p>
+          <p>Consulta disponibilidad de medicamentos, perfumería, cuidado personal, vitaminas, suplementos, productos para mamá y bebé, equipos médicos y artículos de salud familiar.</p>
         </div>
       </section>
 
@@ -254,7 +254,7 @@
             data-search="{{ product.name }} {{ product.brand }} {{ product.category_label }} {{ product.search_terms }}"
           >
             <div class="product-visual product-visual-{{ product.slug }}" aria-hidden="true">
-              <span class="product-visual-brand">{{ product.brand }}</span>
+              {% if product.brand %}<span class="product-visual-brand">{{ product.brand }}</span>{% endif %}
               <span class="product-visual-kind">{{ product.category_label }}</span>
               <span class="product-visual-note">Disponibilidad por confirmar</span>
             </div>
