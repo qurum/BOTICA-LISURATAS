@@ -320,6 +320,101 @@
         <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none"><path d="M24 7v34M7 24h34" stroke="currentColor" stroke-width="8" stroke-linecap="round"/></svg></span>
         <span class="brand-copy"><strong>BIOFARMA</strong><small>Tu salud, nuestra prioridad</small></span>
       </a>
+    <!-- Dirección con estilo neón gamer + imagen de fondo -->
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+  .biofarma-direccion {
+    font-family: 'Press Start 2P', monospace;
+    text-align: center;
+    margin: 2rem auto 1rem;
+    padding: 2.5rem 1.5rem;
+    max-width: 1100px;
+    /* Imagen de fondo ajustada al tamaño del bloque */
+    background-image:
+      linear-gradient(rgba(10, 15, 40, 0.55), rgba(10, 15, 40, 0.55)),
+      url('/static/images/fondo-direccion.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    border-radius: 14px;
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.4);
+  }
+
+  .biofarma-direccion .dir-link {
+    text-decoration: none;
+    cursor: pointer;
+    display: inline-block;
+  }
+
+  .biofarma-direccion .dir-titulo {
+    font-size: clamp(0.6rem, 1.7vw, 0.95rem);
+    color: #ffffff;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    /* Contorno oscuro + halo azul: legible sobre cualquier foto */
+    text-shadow:
+      2px 2px 0 #0a1f3c,
+      -2px -2px 0 #0a1f3c,
+      2px -2px 0 #0a1f3c,
+      -2px 2px 0 #0a1f3c,
+      0 0 12px #3b82f6,
+      0 0 24px #2563eb;
+    animation: neon-parpadeo 2.5s infinite alternate;
+  }
+
+  .biofarma-direccion .dir-link:hover .dir-titulo,
+  .biofarma-direccion .dir-link:focus .dir-titulo {
+    text-shadow:
+      2px 2px 0 #0a1f3c,
+      -2px -2px 0 #0a1f3c,
+      2px -2px 0 #0a1f3c,
+      -2px 2px 0 #0a1f3c,
+      0 0 16px #93c5fd,
+      0 0 32px #3b82f6;
+  }
+
+  .biofarma-direccion .dir-texto {
+    margin-top: 1.2rem;
+    font-size: clamp(0.5rem, 1.4vw, 0.8rem);
+    line-height: 2;
+    color: #ffd166; /* amarillo dorado: se distingue del fondo */
+    text-shadow:
+      2px 2px 0 #1a1200,
+      -2px -2px 0 #1a1200,
+      2px -2px 0 #1a1200,
+      -2px 2px 0 #1a1200,
+      0 0 14px #ff9f1c;
+  }
+
+  .biofarma-direccion .dir-nota {
+    margin-top: 1rem;
+    font-size: clamp(0.45rem, 1.2vw, 0.65rem);
+    color: #ffffff;
+    opacity: 0.9;
+    text-shadow: 1px 1px 0 #000000;
+  }
+
+  @keyframes neon-parpadeo {
+    from { opacity: 1; }
+    to   { opacity: 0.85; }
+  }
+</style>
+
+<div class="biofarma-direccion">
+  <a class="dir-link"
+     href="https://maps.app.goo.gl/9QXj4Y8rY7k9udqz9"
+     target="_blank" rel="noopener noreferrer"
+     aria-label="Ver la ubicación de Biofarma en Google Maps">
+    <p class="dir-titulo">📍 Encuentranos frente a la Plaza de Armas de Mollepata</p>
+  </a>
+  <p class="dir-texto">
+    Calle Ayacucho<br>
+    Distrito de Mollepata &middot; Provincia de Anta<br>
+    Departamento de Cusco
+  </p>
+</div>
+<!-- Fin dirección neón -->
       <p>© <span id="current-year">2026</span> Biofarma. Atención las 24 horas.</p>
       <a href="#inicio">Volver arriba ↑</a>
     </footer>
