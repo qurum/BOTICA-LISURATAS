@@ -258,7 +258,7 @@
             data-search="{{ product.name }} {{ product.brand }} {{ product.category_label }} {{ product.search_terms }}"
           >
             <div class="product-visual product-visual-{{ product.slug }}" aria-hidden="true">
-              <span class="product-visual-symbol">{{ product.symbol }}</span>
+              {% if product.image %}<img class="product-photo" src="{{ url_for("static", filename=product.image) }}" alt="">{% else %}<span class="product-visual-symbol">{{ product.symbol }}</span>{% endif %}
               {% if product.brand %}<span class="product-visual-brand">{{ product.brand }}</span>{% endif %}
               <span class="product-visual-kind">{{ product.category_label }}</span>
               <span class="product-visual-note">Disponibilidad por confirmar</span>

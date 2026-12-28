@@ -172,6 +172,7 @@ PRODUCTS = [
     },
     {
         "slug": "pediasure",
+        "image": "images/products/pediasure.jpg",
         "name": "Pediasure 10+",
         "brand": "Abbott",
         "category": "suplementos",
@@ -232,6 +233,7 @@ PRODUCTS = [
     },
     {
         "slug": "omega-3",
+        "image": "images/products/omega-3.jpg",
         "name": "Omega 3",
         "brand": "",
         "category": "suplementos",

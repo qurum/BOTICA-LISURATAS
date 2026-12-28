@@ -520,3 +520,11 @@ main, .site-footer { position: relative; z-index: 1; }
   .service-icon { margin-bottom: 15px; }
   .service-assortment { margin-top: 18px; padding: 18px; }
 }
+
+.product-photo {
+  position: relative;
+  z-index: 1;
+  width: 130px;
+  height: 140px;
+  object-fit: contain;
+}
