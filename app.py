@@ -21,6 +21,7 @@ PRODUCTS = [
     # ---------- MEDICAMENTOS ----------
     {
         "slug": "paracetamol",
+        "image": "images/products/paracetamol-500.jpg",
         "name": "Paracetamol 500 mg",
         "brand": "",
         "category": "medicamentos",
@@ -31,6 +32,7 @@ PRODUCTS = [
     },
     {
         "slug": "ibuprofeno",
+        "image": "images/products/ibuprofeno-400.jpg",
         "name": "Ibuprofeno 400 mg",
         "brand": "",
         "category": "medicamentos",
@@ -41,6 +43,7 @@ PRODUCTS = [
     },
     {
         "slug": "loratadina",
+        "image": "images/products/loratadina-10.jpg",
         "name": "Loratadina 10 mg",
         "brand": "",
         "category": "medicamentos",
@@ -51,6 +54,7 @@ PRODUCTS = [
     },
     {
         "slug": "omeprazol",
+        "image": "images/products/omeprazol-20.jpg",
         "name": "Omeprazol 20 mg",
         "brand": "",
         "category": "medicamentos",
@@ -61,6 +65,7 @@ PRODUCTS = [
     },
     {
         "slug": "amoxicilina",
+        "image": "images/products/amoxicilina-500.jpg",
         "name": "Amoxicilina 500 mg",
         "brand": "",
         "category": "medicamentos",
@@ -71,6 +76,7 @@ PRODUCTS = [
     },
     {
         "slug": "azitromicina",
+        "image": "images/products/azitromicina-500.jpg",
         "name": "Azitromicina 500 mg",
         "brand": "",
         "category": "medicamentos",
@@ -81,6 +87,7 @@ PRODUCTS = [
     },
     {
         "slug": "cetirizina",
+        "image": "images/products/cetirizina-10.jpg",
         "name": "Cetirizina 10 mg",
         "brand": "",
         "category": "medicamentos",
@@ -91,6 +98,7 @@ PRODUCTS = [
     },
     {
         "slug": "losartan",
+        "image": "images/products/losartan-50.jpg",
         "name": "Losartán 50 mg",
         "brand": "",
         "category": "medicamentos",
@@ -101,6 +109,7 @@ PRODUCTS = [
     },
     {
         "slug": "metformina",
+        "image": "images/products/metformina-850.jpg",
         "name": "Metformina 850 mg",
         "brand": "",
         "category": "medicamentos",
@@ -111,6 +120,7 @@ PRODUCTS = [
     },
     {
         "slug": "naproxeno",
+        "image": "images/products/naproxeno-250.jpg",
         "name": "Naproxeno 250 mg",
         "brand": "Apronax",
         "category": "medicamentos",
@@ -121,6 +131,7 @@ PRODUCTS = [
     },
     {
         "slug": "salbutamol",
+        "image": "images/products/salbutamol.jpg",
         "name": "Salbutamol inhalador",
         "brand": "",
         "category": "medicamentos",
@@ -131,6 +142,7 @@ PRODUCTS = [
     },
     {
         "slug": "antigripal",
+        "image": "images/products/antigripal.jpg",
         "name": "Antigripal día y noche",
         "brand": "",
         "category": "medicamentos",
@@ -141,6 +153,7 @@ PRODUCTS = [
     },
     {
         "slug": "sales-rehidratacion",
+        "image": "images/products/sales-rehidratacion.jpg",
         "name": "Sales de rehidratación oral",
         "brand": "",
         "category": "medicamentos",
@@ -152,6 +165,7 @@ PRODUCTS = [
     # ---------- SUPLEMENTOS ----------
     {
         "slug": "ensure",
+        "image": "images/products/ensure-advance.jpg",
         "name": "Ensure Advance vainilla",
         "brand": "Abbott",
         "category": "suplementos",
@@ -162,6 +176,7 @@ PRODUCTS = [
     },
     {
         "slug": "glucerna",
+        "image": "images/products/glucerna.jpg",
         "name": "Glucerna 850 g",
         "brand": "Abbott",
         "category": "suplementos",
@@ -183,6 +198,7 @@ PRODUCTS = [
     },
     {
         "slug": "centrum",
+        "image": "images/products/centrum-adulto.jpg",
         "name": "Centrum adulto",
         "brand": "Centrum",
         "category": "suplementos",
@@ -193,6 +209,7 @@ PRODUCTS = [
     },
     {
         "slug": "emulsion-scott",
+        "image": "images/products/emulsion-scott.jpg",
         "name": "Emulsión de Scott",
         "brand": "Scott",
         "category": "suplementos",
@@ -203,6 +220,7 @@ PRODUCTS = [
     },
     {
         "slug": "colageno",
+        "image": "images/products/colageno.jpg",
         "name": "Colágeno hidrolizado",
         "brand": "",
         "category": "suplementos",
@@ -213,6 +231,7 @@ PRODUCTS = [
     },
     {
         "slug": "magnesio",
+        "image": "images/products/citrato-magnesio.jpg",
         "name": "Citrato de magnesio",
         "brand": "",
         "category": "suplementos",
@@ -223,6 +242,7 @@ PRODUCTS = [
     },
     {
         "slug": "vitamina-c",
+        "image": "images/products/vitamina-c.jpg",
         "name": "Vitamina C 1000 mg",
         "brand": "",
         "category": "suplementos",
@@ -245,6 +265,7 @@ PRODUCTS = [
     # ---------- CUIDADO PERSONAL ----------
     {
         "slug": "colgate",
+        "image": "images/products/colgate.jpg",
         "name": "Pasta dental Colgate",
         "brand": "Colgate",
         "category": "cuidado-personal",
@@ -255,6 +276,7 @@ PRODUCTS = [
     },
     {
         "slug": "vitis",
+        "image": "images/products/vitis.jpg",
         "name": "Cuidado bucal VITIS",
         "brand": "VITIS",
         "category": "cuidado-personal",
@@ -265,6 +287,7 @@ PRODUCTS = [
     },
     {
         "slug": "listerine",
+        "image": "images/products/listerine.jpg",
         "name": "Enjuague bucal Listerine",
         "brand": "Listerine",
         "category": "cuidado-personal",
@@ -275,6 +298,7 @@ PRODUCTS = [
     },
     {
         "slug": "tio-nacho",
+        "image": "images/products/champu-tio-nacho.jpg",
         "name": "Champú Tío Nacho",
         "brand": "Tío Nacho",
         "category": "cuidado-personal",
@@ -285,6 +309,7 @@ PRODUCTS = [
     },
     {
         "slug": "rexona",
+        "image": "images/products/rexona.jpg",
         "name": "Desodorante Rexona",
         "brand": "Rexona",
         "category": "cuidado-personal",
@@ -295,6 +320,7 @@ PRODUCTS = [
     },
     {
         "slug": "jabon-liquido",
+        "image": "images/products/jabon-liquido.jpg",
         "name": "Jabón líquido antibacterial",
         "brand": "",
         "category": "cuidado-personal",
@@ -305,6 +331,7 @@ PRODUCTS = [
     },
     {
         "slug": "huggies",
+        "image": "images/products/huggies.jpg",
         "name": "Pañales Huggies",
         "brand": "Huggies",
         "category": "cuidado-personal",
@@ -315,6 +342,7 @@ PRODUCTS = [
     },
     {
         "slug": "toallas-nosotras",
+        "image": "images/products/nosotras.jpg",
         "name": "Toallas higiénicas Nosotras",
         "brand": "Nosotras",
         "category": "cuidado-personal",
@@ -325,6 +353,7 @@ PRODUCTS = [
     },
     {
         "slug": "panitos",
+        "image": "images/products/panitos-humedos.jpg",
         "name": "Pañitos húmedos infantiles",
         "brand": "Tuinies",
         "category": "cuidado-personal",
@@ -336,6 +365,7 @@ PRODUCTS = [
     # ---------- PERFUMERÍA ----------
     {
         "slug": "colonia-agua",
+        "image": "images/products/aguas-colonia.jpg",
         "name": "Aguas de colonia",
         "brand": "",
         "category": "perfumeria",
@@ -346,6 +376,7 @@ PRODUCTS = [
     },
     {
         "slug": "perfume-prestige",
+        "image": "images/products/perfumes-prestige.jpg",
         "name": "Perfumes Prestige 100 ml",
         "brand": "Prestige",
         "category": "perfumeria",
@@ -356,6 +387,7 @@ PRODUCTS = [
     },
     {
         "slug": "colonia-infantil",
+        "image": "images/products/colonias-infantiles.jpg",
         "name": "Colonias infantiles",
         "brand": "",
         "category": "perfumeria",
@@ -367,6 +399,7 @@ PRODUCTS = [
     # ---------- COSMÉTICOS ----------
     {
         "slug": "protector-solar",
+        "image": "images/products/protector-solar.jpg",
         "name": "Protector solar FPS 50+",
         "brand": "",
         "category": "cosmeticos",
@@ -377,6 +410,7 @@ PRODUCTS = [
     },
     {
         "slug": "crema-facial",
+        "image": "images/products/crema-facial.jpg",
         "name": "Crema hidratante facial",
         "brand": "Nivea",
         "category": "cosmeticos",
@@ -387,6 +421,7 @@ PRODUCTS = [
     },
     {
         "slug": "serum-facial",
+        "image": "images/products/serum-facial.jpg",
         "name": "Sérums faciales",
         "brand": "",
         "category": "cosmeticos",
@@ -397,6 +432,7 @@ PRODUCTS = [
     },
     {
         "slug": "labial",
+        "image": "images/products/labiales.jpg",
         "name": "Labiales hidratantes",
         "brand": "Nivea",
         "category": "cosmeticos",
@@ -408,6 +444,7 @@ PRODUCTS = [
     # ---------- ACCESORIOS ----------
     {
         "slug": "biberon",
+        "image": "images/products/biberones.jpg",
         "name": "Biberones",
         "brand": "",
         "category": "accesorios",
@@ -418,6 +455,7 @@ PRODUCTS = [
     },
     {
         "slug": "chupon",
+        "image": "images/products/chupones.jpg",
         "name": "Chupones y mordedores",
         "brand": "",
         "category": "accesorios",
@@ -428,6 +466,7 @@ PRODUCTS = [
     },
     {
         "slug": "esparadrapo",
+        "image": "images/products/esparadrapos-gasas.jpg",
         "name": "Esparadrapos y gasas",
         "brand": "3M",
         "category": "accesorios",
@@ -438,6 +477,7 @@ PRODUCTS = [
     },
     {
         "slug": "mascarilla-kn95",
+        "image": "images/products/mascarillas-kn95.jpg",
         "name": "Mascarillas KN95",
         "brand": "",
         "category": "accesorios",
@@ -448,6 +488,7 @@ PRODUCTS = [
     },
     {
         "slug": "alcohol",
+        "image": "images/products/alcohol-70.jpg",
         "name": "Alcohol medicinal 70°",
         "brand": "Alkofarma",
         "category": "accesorios",
@@ -459,6 +500,7 @@ PRODUCTS = [
     # ---------- BEBIDAS ENERGIZANTES ----------
     {
         "slug": "suerox",
+        "image": "images/products/suerox.jpg",
         "name": "Suerox bebida hidratante",
         "brand": "Suerox",
         "category": "bebidas-energizantes",
