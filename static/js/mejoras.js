@@ -82,13 +82,91 @@ Object.keys(VEHICULOS).forEach(k => {
 const porTema = [[/medicamentos/i, '🚑'], [/perfumer|cosm/i, '🦋'], [/cuidado/i, '🚤'], [/suplementos/i, '🏃'], [/accesorios/i, '🚚'], [/bebidas/i, '🚲']];
 const tema = n => (porTema.find(t => t[0].test(n.textContent)) || [0, '🛵'])[1];
 document.querySelectorAll('a[href="#catalogo"]').forEach(a => animar(a, tema(a)));
-document.querySelectorAll('button,a').forEach(b => {
-  if (!/^consultar$/i.test(b.textContent.trim())) return;
-  let n = b;
-  while (n && !n.querySelector('h3')) n = n.parentElement;
-  if (n) animar(n, tema(n));
-});
 document.querySelectorAll('img[src*="biofarma-"]').forEach(i => animar(i.closest('figure') || i.parentElement, '🛵'));
+
+/* ---------- Tarjetas de producto: cohetes y estación espacial ---------- */
+function escanear() {
+  // nombre del producto: conserva moto, ambulancia, etc.
+  document.querySelectorAll('button,a').forEach(x => {
+    if (!/^(consultar|agregar al pedido)$/i.test(x.textContent.trim())) return;
+    let n = x;
+    while (n && !n.querySelector('h3')) n = n.parentElement;
+    if (n) animar(n, tema(n));
+  });
+  // imagen del producto: cohetes y estación espacial
+  document.querySelectorAll('#catalogo img').forEach(img => {
+    if (img.bf) return;
+    animar(img, '');
+    img.classList.remove('bf-card');
+    img.style.outline = '3px solid #39ff1480';
+    img.bf.nave = true;
+  });
+}
+escanear();
+setInterval(escanear, 1500); // productos que aparecen al filtrar
+
+const caja = (color, x, y, w, h) => { g.fillStyle = color; g.fillRect(x, y, w, h); };
+const poli = (color, ...p) => { g.fillStyle = color; g.beginPath(); p.forEach(q => g.lineTo(...q)); g.fill(); };
+
+function cohete(usa) {
+  if (usa) { // Starship plateada con aletas
+    poli('#aab4bd', [-7, -10], [0, -26], [7, -10], [7, 20], [-7, 20]);
+    poli('#4a5560', [-7, -12], [-12, -4], [-7, -3]); poli('#4a5560', [7, -12], [12, -4], [7, -3]);
+    poli('#4a5560', [-7, 9], [-14, 21], [-7, 21]); poli('#4a5560', [7, 9], [14, 21], [7, 21]);
+    for (let i = 0; i < 5; i++) caja(i % 2 ? '#fff' : '#b22234', -6, -5 + i * 2, 12, 2);
+    caja('#3c3b6e', -6, -5, 6, 6);
+  } else { // cohete chino blanco con propulsores laterales
+    poli('#e8edf2', [-6, -12], [0, -26], [6, -12], [6, 20], [-6, 20]);
+    for (const x of [-11, 6]) poli('#c3ccd5', [x, 4], [x + 2.5, -2], [x + 5, 4], [x + 5, 21], [x, 21]);
+    caja('#de2910', -6, -5, 12, 9);
+    g.fillStyle = '#ffde00'; g.font = '8px sans-serif'; g.textAlign = 'center'; g.fillText('★', -2, 3);
+  }
+}
+
+function estacion() {
+  caja('#8d99a6', -26, -1.5, 52, 3);
+  for (const x of [-26, -17, 11, 20]) { caja('#b8860b', x, -13, 6, 11); caja('#b8860b', x, 2, 6, 11); }
+  caja('#e8edf2', -8, -5, 16, 10); caja('#c3ccd5', -3, -10, 6, 20);
+}
+
+function escena(p, w, h, ms) {
+  const u = (ms / 20000 + p.desfase) % 1, ancho = w + 80;
+  for (const usa of [true, false]) {
+    const contacto = (usa ? 40 : w + 40) / ancho; // cuando la estación pasa por ese lado
+    const r = (u - contacto + 1.5) % 1, sube = r < .5;
+    const f = sube ? r * 2 : (r - .5) * 2, s = f * f * (3 - 2 * f);
+    const vaiven = sube ? 0 : Math.sin(f * 25) * (1 - f);
+    const x = (usa ? w : 0) + vaiven * 6, y = h - 22 - (sube ? s : 1 - s) * (h - 48);
+    const fuego = sube || Math.sin(ms / 220) > .2;
+    const lista = p[usa ? 'humoUsa' : 'humoChn'] ||= [];
+    if (!quieto && lista.length < 60) {
+      const tonos = !sube ? ['#cfe4f5'] : usa ? ['#b22234', '#dfe3e8', '#3c3b6e'] : ['#de2910', '#ffde00'];
+      lista.push({ x: x + Math.random() * 6 - 3, y: y + 24, vx: Math.random() - .5, vy: .5 + Math.random(), vida: 1, c: tonos[Math.floor(ms / 250) % tonos.length], nieve: !sube });
+    }
+    for (let i = lista.length - 1; i >= 0; i--) {
+      const q = lista[i];
+      if ((q.vida -= .022) <= 0) { lista.splice(i, 1); continue; }
+      q.x += q.vx; q.y += q.vy;
+      g.globalAlpha = q.vida * .65; g.fillStyle = q.c;
+      g.beginPath(); g.arc(q.x, q.y, 3 + (1 - q.vida) * 7, 0, 7); g.fill();
+      if (q.nieve && i % 3 === 0) { g.globalAlpha = q.vida; caja('#8fd3ff', q.x + 5, q.y, 2.5, 2.5); }
+    }
+    g.globalAlpha = 1;
+    g.save();
+    g.translate(x, y); g.rotate(vaiven * .2); // la punta siempre hacia arriba
+    if (fuego) {
+      const largo = 12 + Math.random() * 10;
+      poli('#ff6a00', [-6, 20], [0, 22 + largo], [6, 20]); poli('#ffe600', [-3, 20], [0, 20 + largo * .7], [3, 20]);
+    }
+    if (Math.abs(vaiven) > .25) { // propulsor lateral que estabiliza
+      const d = Math.sign(vaiven);
+      poli('#ff9500', [d * 7, 8], [d * 18, 11], [d * 7, 14]);
+    }
+    cohete(usa);
+    g.restore();
+  }
+  g.save(); g.translate(w + 40 - u * ancho, 2); estacion(); g.restore();
+}
 
 // Punto del borde a una distancia d, en sentido horario
 function punto(d, w, h) {
@@ -117,6 +195,7 @@ function mover(ms) {
     if (!w || !h) continue;
     g.save();
     g.translate(r.left, r.top);
+    if (p.nave) { escena(p, w, h, ms); g.restore(); continue; }
     const total = ms / 7000 + p.desfase, d = (total % 1) * 2 * (w + h);
     const modo = Math.floor(total) % 4; // 0 humo con nieve, 1 humo, 2 fuego, 3 arcoíris
     const [x, y] = punto(d, w, h);
