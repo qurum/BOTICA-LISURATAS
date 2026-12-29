@@ -476,5 +476,51 @@
   window.addEventListener('load', limpiar);
 })();
 </script>
+<!-- boton-surf -->
+<style>
+.btn-surf{position:relative!important;overflow:visible!important;transition:transform .2s,box-shadow .2s}
+.btn-surf:hover,.btn-surf:focus-visible{transform:translateY(-3px);box-shadow:0 8px 16px rgba(0,110,90,.35)}
+.btn-surf:active{transform:scale(.95)}
+.tabla{position:absolute;left:0;bottom:calc(100% - 5px);width:36px;height:20px;pointer-events:none;animation:surf 4s ease-in-out infinite}
+.btn-surf:hover .tabla{animation-duration:1.4s}
+@keyframes surf{
+  0%,100%{left:0;transform:translateY(0) rotate(-8deg)}
+  25%{transform:translateY(-7px) rotate(10deg)}
+  50%{left:calc(100% - 36px);transform:translateY(0) rotate(8deg)}
+  75%{transform:translateY(-9px) rotate(-14deg)}
+}
+@media (prefers-reduced-motion:reduce){.tabla{animation:none}}
+</style>
+<script>
+window.addEventListener('load', function () {
+  var tabla = '<svg class="tabla" viewBox="0 0 36 20" aria-hidden="true">'
+    + '<path d="M1 11Q18 2 35 9Q19 18 1 11Z" fill="#ffd23f" stroke="#0b2a4a" stroke-width="1.5"/>'
+    + '<path d="M6 11Q18 8 30 9.5" fill="none" stroke="#ff5a5f" stroke-width="2"/>'
+    + '<path d="M2 18q4-4 8 0t8 0t8 0t8 0" fill="none" stroke="#35c5e0" stroke-width="2"/></svg>';
+  document.querySelectorAll('h3').forEach(function (titulo) {
+    var tarjeta = titulo.parentElement, boton = null;
+    for (var i = 0; tarjeta && i < 3 && !boton; i++) {
+      if (tarjeta.querySelectorAll('h3').length > 1) break;
+      boton = Array.from(tarjeta.querySelectorAll('a,button')).find(function (b) {
+        return b.textContent.trim().indexOf('Consultar') === 0;
+      });
+      if (!boton) tarjeta = tarjeta.parentElement;
+    }
+    if (!boton) return;
+    tarjeta.querySelectorAll('p,span,small,strong,div').forEach(function (el) {
+      if (el.contains(boton) || el.children.length) return;
+      var t = el.textContent.trim();
+      var despues = titulo.compareDocumentPosition(el) & Node.DOCUMENT_POSITION_FOLLOWING;
+      if (/precio por confirmar/i.test(t)) el.remove();
+      else if (el.tagName === 'P' && despues) {
+        if (/receta/i.test(t)) el.textContent = 'Requiere receta médica';
+        else el.remove();
+      }
+    });
+    boton.classList.add('btn-surf');
+    boton.insertAdjacentHTML('beforeend', tabla);
+  });
+});
+</script>
 </body>
 </html>
