@@ -9,9 +9,9 @@ const VEHICULOS = { bcp: '🛵', agua: '🚤', delivery: '🛵', emergencia: '�
 const css = document.createElement('style');
 css.textContent = `
 .bf-card{position:relative!important;overflow:visible!important}
-.bf-pista{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
-.bf-pista rect{fill:none;stroke-linecap:round}
-.bf-veh{position:absolute;left:0;top:0;font-size:30px;line-height:1;pointer-events:none;z-index:3;filter:drop-shadow(0 0 6px #39ff14)}
+.bf-card{outline:3px solid #39ff1480;box-shadow:0 0 12px #39ff1466}
+.bf-pista{position:absolute;left:-36px;top:-36px;max-width:none!important;pointer-events:none;z-index:2}
+.bf-veh{position:absolute;left:0;top:0;font-size:30px;line-height:1;pointer-events:none;z-index:3;transform-origin:0 0;width:max-content;filter:drop-shadow(0 0 6px #39ff14)}
 .bf-veh img{width:38px;display:block}
 .bf-foto{display:block;width:100%;height:150px;object-fit:cover;border-radius:10px;margin-bottom:12px}
 .bf-extra{font-size:1.25rem!important;line-height:1.6}
@@ -49,57 +49,100 @@ cambiar(cards.agua, /pagos de servicios/i, 'Tus recibos al día');
 cards.farmacia?.remove();
 cards.extra?.querySelectorAll('p').forEach(p => p.classList.add('bf-extra'));
 
-/* ---------- Bordes: neón, arcoíris y vehículos ---------- */
-const NS = 'http://www.w3.org/2000/svg';
-const colores = ['#ff004c', '#ff9500', '#ffe600', '#39ff14', '#00cfff', '#8a2bff'];
+/* ---------- Bordes: neón, vehículos y estelas por vuelta ---------- */
 const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const pistas = [];
-Object.keys(VEHICULOS).forEach((k, i) => {
+const colores = ['#ff004c', '#ff9500', '#ffe600', '#39ff14', '#00cfff', '#8a2bff'];
+const M = 36, pistas = [], vistas = new Set();
+const ojo = new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? vistas.add(e.target.bf) : vistas.delete(e.target.bf)));
+
+function animar(card, v) {
+  if (!card || card.bf) return;
+  card.classList.add('bf-card');
+  const lienzo = el('canvas', { className: 'bf-pista' });
+  const veh = el('span', { className: 'bf-veh' });
+  veh.append(v.includes('/') ? el('img', { src: v, alt: '' }) : v);
+  veh.setAttribute('aria-hidden', 'true');
+  card.append(lienzo, veh);
+  card.bf = { card, v, veh, lienzo, humo: [], desfase: pistas.length * .23 };
+  pistas.push(card.bf);
+  ojo.observe(card);
+}
+
+Object.keys(VEHICULOS).forEach(k => {
   const card = cards[k];
   if (!card) return;
   const foto = el('img', { className: 'bf-foto', src: '/static/images/servicios/' + FOTOS[k], alt: '' });
   foto.onerror = () => foto.remove();
   card.prepend(foto);
-  card.classList.add('bf-card');
-  const svg = document.createElementNS(NS, 'svg');
-  svg.setAttribute('class', 'bf-pista');
-  const rect = color => {
-    const r = document.createElementNS(NS, 'rect');
-    Object.entries({ width: '100%', height: '100%', rx: 14, stroke: color, 'stroke-width': 4 }).forEach(a => r.setAttribute(...a));
-    r.style.filter = `drop-shadow(0 0 5px ${color})`;
-    svg.append(r);
-    return r;
-  };
-  rect('#39ff14').style.opacity = .35;
-  const estela = colores.map(rect);
-  const veh = el('span', { className: 'bf-veh' });
-  const v = VEHICULOS[k];
-  veh.append(v.includes('/') ? el('img', { src: v, alt: '' }) : v);
-  veh.setAttribute('aria-hidden', 'true');
-  card.append(svg, veh);
-  pistas.push({ card, base: estela[0], estela, veh, v, desfase: i * .23 });
+  animar(card, VEHICULOS[k]);
 });
 
+// Categorías, productos y fotos de la botica
+const porTema = [[/medicamentos/i, '🚑'], [/perfumer|cosm/i, '🦋'], [/cuidado/i, '🚤'], [/suplementos/i, '🏃'], [/accesorios/i, '🚚'], [/bebidas/i, '🚲']];
+const tema = n => (porTema.find(t => t[0].test(n.textContent)) || [0, '🛵'])[1];
+document.querySelectorAll('a[href="#catalogo"]').forEach(a => animar(a, tema(a)));
+document.querySelectorAll('button,a').forEach(b => {
+  if (!/^consultar$/i.test(b.textContent.trim())) return;
+  let n = b;
+  while (n && !n.querySelector('h3')) n = n.parentElement;
+  if (n) animar(n, tema(n));
+});
+document.querySelectorAll('img[src*="biofarma-"]').forEach(i => animar(i.closest('figure') || i.parentElement, '🛵'));
+
+// Punto del borde a una distancia d, en sentido horario
+function punto(d, w, h) {
+  const t = 2 * (w + h);
+  d = ((d % t) + t) % t;
+  if (d < w) return [d, 0];
+  if (d < w + h) return [w, d - w];
+  if (d < 2 * w + h) return [2 * w + h - d, h];
+  return [0, t - d];
+}
+
 function mover(ms) {
-  for (const p of pistas) {
-    const w = p.card.clientWidth, alto = p.card.clientHeight;
-    const largo = p.base.getTotalLength();
-    if (!largo) continue;
-    const d = ((ms / 6000 + p.desfase) % 1) * largo;
-    p.estela.forEach((r, i) => {
-      r.style.strokeDasharray = `22 ${largo - 22}`;
-      r.style.strokeDashoffset = -(d - (i + 1) * 22);
-    });
-    const a = p.base.getPointAtLength(d), b = p.base.getPointAtLength((d + 2) % largo);
-    const ang = Math.atan2(b.y - a.y, b.x - a.x) * 180 / Math.PI;
-    // el avión gira con la ruta; los demás miran hacia donde avanzan
-    const giro = p.v === '✈️' ? `rotate(${ang + 45}deg)` : (Math.abs(ang) < 91 ? 'scaleX(-1)' : '');
-    const x = Math.max(0, Math.min(a.x, w)), y = Math.max(0, Math.min(a.y, alto));
-    p.veh.style.transform = `translate(${x}px,${y}px) translate(-50%,-50%) ${giro}`;
+  for (const p of vistas) {
+    const w = p.card.clientWidth, h = p.card.clientHeight;
+    if (!w || !h) continue;
+    const c = p.lienzo, g = c.getContext('2d');
+    if (c.width !== w + 2 * M || c.height !== h + 2 * M) { c.width = w + 2 * M; c.height = h + 2 * M; }
+    g.clearRect(0, 0, c.width, c.height);
+    const total = ms / 7000 + p.desfase, d = (total % 1) * 2 * (w + h);
+    const modo = Math.floor(total) % 4; // 0 humo con nieve, 1 humo, 2 fuego, 3 arcoíris
+    const [x, y] = punto(d, w, h);
+    const a = punto(d - 14, w, h), b = punto(d + 14, w, h);
+    const ang = Math.atan2(b[1] - a[1], b[0] - a[0]);
+
+    if (modo === 3) {
+      g.lineWidth = 5;
+      colores.forEach((col, i) => {
+        g.strokeStyle = col; g.beginPath();
+        for (let s = 0; s <= 24; s += 4) g.lineTo(...punto(d - 18 - i * 24 - s, w, h).map(n => n + M));
+        g.stroke();
+      });
+    } else if (!quieto && p.humo.length < 90) {
+      for (let i = 0; i < 2; i++) p.humo.push({ x: x - Math.cos(ang) * 18, y: y - Math.sin(ang) * 18, vx: Math.random() - .5, vy: Math.random() - .7, vida: 1, modo });
+    }
+    p.humo = p.humo.filter(q => (q.vida -= .02) > 0);
+    for (const q of p.humo) {
+      q.x += q.vx; q.y += q.vy;
+      const tono = q.modo === 2 ? q.vida * 55 : (q.x + q.y + ms / 10) % 360;
+      g.globalAlpha = q.vida * .7;
+      g.fillStyle = q.modo === 1 ? '#9aa4ad' : `hsl(${tono},100%,55%)`;
+      g.beginPath();
+      g.arc(q.x + M, q.y + M, q.modo === 2 ? q.vida * 8 : (1 - q.vida) * 10 + 3, 0, 7);
+      g.fill();
+      if (q.modo === 0 && q.vida > .5) { g.fillStyle = '#fff'; g.fillRect(q.x + M + q.vx * 12, q.y + M + q.vy * 12, 3, 3); }
+    }
+    g.globalAlpha = 1;
+    // las ruedas van apoyadas en la línea y el vehículo gira con ella
+    const giro = p.v === '✈️'
+      ? `rotate(${ang + Math.PI / 4}rad) translate(-50%,-50%)`
+      : `rotate(${ang}rad) scaleX(-1) translate(-50%,-85%)`;
+    p.veh.style.transform = `translate(${x}px,${y}px) ${giro}`;
   }
   if (!quieto) requestAnimationFrame(mover);
 }
-requestAnimationFrame(mover);
+if (quieto) setTimeout(() => mover(0), 300); else requestAnimationFrame(mover);
 
 /* ---------- Pedido por WhatsApp o Telegram ---------- */
 let pedido = {};
