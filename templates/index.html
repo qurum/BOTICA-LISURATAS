@@ -437,5 +437,44 @@
       </a>
     </div>
     <div class="toast" id="site-toast" role="status" aria-live="polite"></div>
-  </body>
+  <!-- limpiar-tarjetas -->
+<script>
+(function () {
+  function limpiar() {
+    var margen = null;
+    document.querySelectorAll('img[src*="/images/products/"]').forEach(function (img) {
+      var caja = img.parentElement;
+      // quita marca, icono, categoría y disponibilidad que acompañan a la foto
+      Array.from(caja.childNodes).forEach(function (n) { if (n !== img) n.remove(); });
+
+      function poner(el, prop, valor) { el.style.setProperty(prop, valor, 'important'); }
+      poner(caja, 'padding', '0');
+      poner(caja, 'height', 'auto');
+      poner(caja, 'min-height', '0');
+      poner(caja, 'aspect-ratio', '1 / 1');
+      poner(caja, 'overflow', 'hidden');
+      poner(caja, 'border-radius', '12px');
+      ['width', 'height', 'max-width', 'max-height'].forEach(function (p) { poner(img, p, '100%'); });
+      poner(img, 'object-fit', 'cover');
+      poner(img, 'display', 'block');
+      poner(img, 'margin', '0');
+      poner(img, 'padding', '0');
+
+      // alinea la foto con el texto de la tarjeta
+      var titulo = caja.parentElement.querySelector('h3');
+      if (margen === null && titulo && titulo.offsetParent) {
+        poner(caja, 'margin-left', '0');
+        margen = Math.max(0, titulo.getBoundingClientRect().left - caja.getBoundingClientRect().left);
+      }
+      if (margen !== null) {
+        poner(caja, 'margin-left', margen + 'px');
+        poner(caja, 'margin-right', margen + 'px');
+        poner(caja, 'width', 'calc(100% - ' + (2 * margen) + 'px)');
+      }
+    });
+  }
+  window.addEventListener('load', limpiar);
+})();
+</script>
+</body>
 </html>
