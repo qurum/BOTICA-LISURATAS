@@ -10,9 +10,7 @@ const css = document.createElement('style');
 css.textContent = `
 .bf-card{position:relative!important;overflow:visible!important}
 .bf-card{outline:3px solid #39ff1480;box-shadow:0 0 12px #39ff1466}
-.bf-pista{position:absolute;left:-36px;top:-36px;max-width:none!important;pointer-events:none;z-index:2}
-.bf-veh{position:absolute;left:0;top:0;font-size:30px;line-height:1;pointer-events:none;z-index:3;transform-origin:0 0;width:max-content;filter:drop-shadow(0 0 6px #39ff14)}
-.bf-veh img{width:38px;display:block}
+#bf-capa{position:fixed;left:0;top:0;pointer-events:none;z-index:900}
 .bf-foto{display:block;width:100%;height:150px;object-fit:cover;border-radius:10px;margin-bottom:12px}
 .bf-extra{font-size:1.25rem!important;line-height:1.6}
 .bf-btn{display:inline-block;border:0;border-radius:999px;padding:10px 16px;margin:6px 6px 0 0;color:#fff;font:700 15px system-ui;cursor:pointer;text-decoration:none}
@@ -52,21 +50,24 @@ cards.extra?.querySelectorAll('p').forEach(p => p.classList.add('bf-extra'));
 /* ---------- Bordes: neón, vehículos y estelas por vuelta ---------- */
 const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const colores = ['#ff004c', '#ff9500', '#ffe600', '#39ff14', '#00cfff', '#8a2bff'];
-const M = 36, pistas = [], vistas = new Set();
+const pistas = [], vistas = new Set();
 const ojo = new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? vistas.add(e.target.bf) : vistas.delete(e.target.bf)));
 
 function animar(card, v) {
   if (!card || card.bf) return;
   card.classList.add('bf-card');
-  const lienzo = el('canvas', { className: 'bf-pista' });
-  const veh = el('span', { className: 'bf-veh' });
-  veh.append(v.includes('/') ? el('img', { src: v, alt: '' }) : v);
-  veh.setAttribute('aria-hidden', 'true');
-  card.append(lienzo, veh);
-  card.bf = { card, v, veh, lienzo, humo: [], desfase: pistas.length * .23 };
+  let img = null;
+  if (v.includes('/')) { img = new Image(); img.src = v; }
+  card.bf = { card, v, img, humo: [], desfase: pistas.length * .23 };
   pistas.push(card.bf);
   ojo.observe(card);
 }
+
+// Una sola capa sobre toda la página: nada recorta ni tapa los vehículos
+const capa = el('canvas', { id: 'bf-capa' });
+capa.setAttribute('aria-hidden', 'true');
+document.body.append(capa);
+const g = capa.getContext('2d');
 
 Object.keys(VEHICULOS).forEach(k => {
   const card = cards[k];
@@ -100,12 +101,22 @@ function punto(d, w, h) {
 }
 
 function mover(ms) {
+  const k = devicePixelRatio || 1, W = document.documentElement.clientWidth, H = innerHeight;
+  if (capa.width !== Math.round(W * k) || capa.height !== Math.round(H * k)) {
+    capa.width = Math.round(W * k); capa.height = Math.round(H * k);
+    capa.style.width = W + 'px'; capa.style.height = H + 'px';
+  }
+  g.setTransform(k, 0, 0, k, 0, 0);
+  g.clearRect(0, 0, W, H);
+  const cab = document.querySelector('header');
+  const tope = cab && /fixed|sticky/.test(getComputedStyle(cab).position) ? Math.max(0, cab.getBoundingClientRect().bottom) : 0;
+  g.save();
+  g.beginPath(); g.rect(0, tope, W, H - tope); g.clip();
   for (const p of vistas) {
-    const w = p.card.clientWidth, h = p.card.clientHeight;
+    const r = p.card.getBoundingClientRect(), w = r.width, h = r.height;
     if (!w || !h) continue;
-    const c = p.lienzo, g = c.getContext('2d');
-    if (c.width !== w + 2 * M || c.height !== h + 2 * M) { c.width = w + 2 * M; c.height = h + 2 * M; }
-    g.clearRect(0, 0, c.width, c.height);
+    g.save();
+    g.translate(r.left, r.top);
     const total = ms / 7000 + p.desfase, d = (total % 1) * 2 * (w + h);
     const modo = Math.floor(total) % 4; // 0 humo con nieve, 1 humo, 2 fuego, 3 arcoíris
     const [x, y] = punto(d, w, h);
@@ -116,7 +127,7 @@ function mover(ms) {
       g.lineWidth = 5;
       colores.forEach((col, i) => {
         g.strokeStyle = col; g.beginPath();
-        for (let s = 0; s <= 24; s += 4) g.lineTo(...punto(d - 18 - i * 24 - s, w, h).map(n => n + M));
+        for (let s = 0; s <= 24; s += 4) g.lineTo(...punto(d - 18 - i * 24 - s, w, h));
         g.stroke();
       });
     } else if (!quieto && p.humo.length < 90) {
@@ -129,20 +140,25 @@ function mover(ms) {
       g.globalAlpha = q.vida * .7;
       g.fillStyle = q.modo === 1 ? '#9aa4ad' : `hsl(${tono},100%,55%)`;
       g.beginPath();
-      g.arc(q.x + M, q.y + M, q.modo === 2 ? q.vida * 8 : (1 - q.vida) * 10 + 3, 0, 7);
+      g.arc(q.x, q.y, q.modo === 2 ? q.vida * 8 : (1 - q.vida) * 10 + 3, 0, 7);
       g.fill();
-      if (q.modo === 0 && q.vida > .5) { g.fillStyle = '#fff'; g.fillRect(q.x + M + q.vx * 12, q.y + M + q.vy * 12, 3, 3); }
+      if (q.modo === 0 && q.vida > .5) { g.fillStyle = '#fff'; g.fillRect(q.x + q.vx * 12, q.y + q.vy * 12, 3, 3); }
     }
-    g.globalAlpha = 1;
+      g.globalAlpha = 1;
     // las ruedas van apoyadas en la línea y el vehículo gira con ella
-    const giro = p.v === '✈️'
-      ? `rotate(${ang + Math.PI / 4}rad) translate(-50%,-50%)`
-      : `rotate(${ang}rad) scaleX(-1) translate(-50%,-85%)`;
-    p.veh.style.transform = `translate(${x}px,${y}px) ${giro}`;
+    g.translate(x, y);
+    if (p.v === '✈️') g.rotate(ang + Math.PI / 4);
+    else { g.rotate(ang); g.scale(-1, 1); }
+    g.shadowColor = '#39ff14'; g.shadowBlur = 8; g.fillStyle = '#000';
+    const base = p.v === '✈️' ? 15 : 5;
+    if (p.img) { if (p.img.complete && p.img.naturalWidth) g.drawImage(p.img, -19, base - 38, 38, 38); }
+    else { g.font = '30px sans-serif'; g.textAlign = 'center'; g.textBaseline = 'bottom'; g.fillText(p.v, 0, base); }
+    g.restore();
   }
-  if (!quieto) requestAnimationFrame(mover);
+  g.restore();
+  requestAnimationFrame(mover);
 }
-if (quieto) setTimeout(() => mover(0), 300); else requestAnimationFrame(mover);
+requestAnimationFrame(mover);
 
 /* ---------- Pedido por WhatsApp o Telegram ---------- */
 let pedido = {};
