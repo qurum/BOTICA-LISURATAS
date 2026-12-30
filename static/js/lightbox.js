@@ -89,9 +89,22 @@
 
     closeButton.addEventListener("click", closeImage);
 
-    // El sistema existente de mejoras.js procesa el pedido.
-    // Después cerramos el visor para mostrar la confirmación.
-    addButton.addEventListener("click", closeImage);
+    // Conectar el botón grande con el carrito existente.
+    addButton.addEventListener("click", () => {
+        const product = previousFocus?.closest(".product-card");
+        const trigger = product?.querySelector(".product-consult");
+
+        if (!trigger) {
+            console.warn("No se encontró el botón de pedido del producto.");
+            return;
+        }
+
+        // Activa el detector de pedidos de mejoras.js.
+        trigger.click();
+
+        // Cerramos el visor después de activar el pedido.
+        closeImage();
+    });
 
     dialog.addEventListener("click", event => {
         if (event.target === dialog) closeImage();
