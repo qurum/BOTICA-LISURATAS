@@ -1,0 +1,64 @@
+BIOFARMA - INFORME DE IMÁGENES
+
+OK      | 1137x768           |    331.33 KB | static/images/biofarma-fachada.jpg
+OK      | 1024x768           |    351.42 KB | static/images/biofarma-interior-1.jpg
+OK      | 1024x768           |    344.24 KB | static/images/biofarma-interior-2.jpg
+OK      | 474x277            |     35.79 KB | static/images/fondo-direccion.jpg
+OK      | 1024x597           |     38.99 KB | static/images/medios_pago/atencion_farmaceutica.jpg
+OK      | 474x223            |     12.88 KB | static/images/medios_pago/bcp.jpg
+OK      | 474x316            |     21.09 KB | static/images/medios_pago/delivery.jpg
+OK      | 960x640            |    162.21 KB | static/images/medios_pago/emergencias.jpg
+OK      | 474x316            |     26.81 KB | static/images/medios_pago/emergencias2.jpg
+OK      | 1200x660           |    309.84 KB | static/images/medios_pago/entel_movistar_claro_bitel.jpg
+OK      | 474x316            |     38.03 KB | static/images/medios_pago/ofertas.jpg
+OK      | 640x371            |     51.97 KB | static/images/medios_pago/pagos_de_luz.jpg
+OK      | 474x260            |     30.19 KB | static/images/medios_pago/plin_yape.jpg
+OK      | 800x800            |    104.65 KB | static/images/products/aguas-colonia.jpg
+OK      | 800x800            |    103.33 KB | static/images/products/alcohol-70.jpg
+OK      | 800x800            |    148.73 KB | static/images/products/amoxicilina-500.jpg
+OK      | 800x800            |    177.52 KB | static/images/products/antigripal.jpg
+OK      | 800x800            |    143.16 KB | static/images/products/azitromicina-500.jpg
+OK      | 800x800            |     68.47 KB | static/images/products/beach.jpg
+OK      | 800x800            |    100.34 KB | static/images/products/biberones.jpg
+OK      | 800x800            |    126.29 KB | static/images/products/centrum-adulto.jpg
+OK      | 800x800            |    148.62 KB | static/images/products/cetirizina-10.jpg
+OK      | 800x800            |    129.35 KB | static/images/products/champu-tio-nacho.jpg
+OK      | 800x800            |    157.41 KB | static/images/products/chupones.jpg
+OK      | 800x800            |     81.41 KB | static/images/products/citrato-magnesio.jpg
+OK      | 800x800            |    152.64 KB | static/images/products/colageno.jpg
+OK      | 800x800            |    105.42 KB | static/images/products/colgate.jpg
+OK      | 800x800            |    123.88 KB | static/images/products/colonias-infantiles.jpg
+OK      | 800x800            |     94.80 KB | static/images/products/crema-facial.jpg
+OK      | 800x800            |    130.88 KB | static/images/products/emulsion-scott.jpg
+OK      | 800x800            |    137.74 KB | static/images/products/ensure-advance.jpg
+OK      | 800x800            |     96.24 KB | static/images/products/esparadrapos-gasas.jpg
+OK      | 800x800            |    130.77 KB | static/images/products/glucerna.jpg
+OK      | 800x800            |    123.39 KB | static/images/products/huggies.jpg
+OK      | 800x800            |    149.27 KB | static/images/products/ibuprofeno-400.jpg
+OK      | 800x800            |    204.97 KB | static/images/products/jabon-liquido.jpg
+OK      | 800x800            |    140.78 KB | static/images/products/labiales.jpg
+OK      | 800x800            |    149.20 KB | static/images/products/listerine.jpg
+OK      | 800x800            |    114.18 KB | static/images/products/loratadina-10.jpg
+OK      | 800x800            |    142.73 KB | static/images/products/losartan-50.jpg
+OK      | 800x800            |    102.93 KB | static/images/products/mascarillas-kn95.jpg
+OK      | 800x800            |    124.47 KB | static/images/products/metformina-850.jpg
+OK      | 800x800            |    103.24 KB | static/images/products/naproxeno-250.jpg
+OK      | 800x800            |    148.00 KB | static/images/products/nosotras.jpg
+OK      | 800x800            |    121.12 KB | static/images/products/omega-3.jpg
+OK      | 800x800            |    128.03 KB | static/images/products/omeprazol-20.jpg
+OK      | 800x800            |    151.46 KB | static/images/products/panitos-humedos.jpg
+OK      | 800x800            |    138.93 KB | static/images/products/paracetamol-500.jpg
+OK      | 800x800            |    122.35 KB | static/images/products/pediasure.jpg
+OK      | 800x800            |    234.14 KB | static/images/products/perfumes-prestige.jpg
+OK      | 800x800            |    131.06 KB | static/images/products/protector-solar.jpg
+OK      | 800x800            |    137.15 KB | static/images/products/rexona.jpg
+OK      | 800x800            |    141.06 KB | static/images/products/salbutamol.jpg
+OK      | 800x800            |     84.21 KB | static/images/products/sales-rehidratacion.jpg
+OK      | 800x800            |     89.29 KB | static/images/products/serum-facial.jpg
+OK      | 800x800            |    137.79 KB | static/images/products/suerox.jpg
+OK      | 800x800            |    115.91 KB | static/images/products/vitamina-c.jpg
+OK      | 800x800            |    161.43 KB | static/images/products/vitis.jpg
+
+Total: 58
+Dañadas: 0
+Referencias faltantes: 0
