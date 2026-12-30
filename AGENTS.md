@@ -108,3 +108,20 @@ La implementación está en static/js/mejoras.js.
 No eliminar ni sustituir estas funciones al modificar
 el panel de confirmación. Comprobar ambos botones y
 la persistencia después de recargar la página.
+
+## Datos obligatorios del pedido
+
+El formulario de confirmación debe solicitar:
+
+- Nombre completo.
+- Dirección o referencia.
+- Teléfono de contacto para llamadas.
+
+El teléfono de llamadas es independiente del
+número de WhatsApp del cliente.
+
+Los tres datos deben incluirse en el mensaje
+preparado para WhatsApp y Telegram.
+
+Mantener las validaciones y no eliminar campos
+al modificar el sistema de pedidos.

@@ -370,3 +370,39 @@ que genera ese mismo archivo.
 
 La versión de caché correspondiente en index.html
 debe actualizarse cuando se modifique mejoras.js.
+
+## 16. Datos de contacto del cliente en pedidos
+
+El panel Confirma tu pedido solicita tres datos:
+
+1. Nombre completo.
+2. Dirección o referencia.
+3. Teléfono de contacto para llamadas.
+
+El teléfono es un dato independiente del número
+utilizado por WhatsApp.
+
+Su finalidad es permitir que Biofarma pueda llamar
+al cliente cuando necesite coordinar el pedido.
+
+### Validaciones
+
+- Los tres campos son obligatorios.
+- El teléfono debe contener entre 7 y 15 dígitos.
+- Se admiten formatos con espacios, paréntesis,
+  guiones y prefijo internacional.
+
+### Mensaje de confirmación
+
+Los datos se incorporan al mensaje preparado
+para WhatsApp y Telegram:
+
+- Productos y cantidades.
+- Nombre del cliente.
+- Dirección o referencia.
+- Teléfono de contacto para llamadas.
+
+Implementación:
+static/js/mejoras.js
+
+No eliminar estos campos al modificar el carrito.

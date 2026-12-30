@@ -341,16 +341,54 @@ function abrir() {
     li.append(detalle, corazones, quitar, agregar);
     lista.append(li);
   }
-  const nombre = el('input', { placeholder: 'Tu nombre' });
-  const dir = el('input', { placeholder: 'Dirección o referencia' });
-  const aviso = el('p');
+  const nombre = el('input', {
+    type: 'text',
+    placeholder: 'Tu nombre completo',
+    autocomplete: 'name',
+    required: true,
+    'aria-label': 'Nombre completo'
+  });
+
+  const dir = el('input', {
+    type: 'text',
+    placeholder: 'Dirección o referencia',
+    autocomplete: 'street-address',
+    required: true,
+    'aria-label': 'Dirección o referencia'
+  });
+
+  const telefono = el('input', {
+    type: 'tel',
+    placeholder: 'Teléfono de contacto para llamadas',
+    autocomplete: 'tel',
+    inputMode: 'tel',
+    required: true,
+    'aria-label': 'Teléfono de contacto para llamadas'
+  });
+
+  const aviso = el('p', { className: 'bf-aviso-pedido' });
   const enviar = (texto, clase, base) => {
     const b = el('button', { type: 'button', className: 'bf-btn ' + clase, textContent: texto });
     b.onclick = () => {
       const items = Object.entries(pedido).map(([p, n]) => `- ${n} x ${p}`);
       if (!items.length) { aviso.textContent = 'Agrega al menos un producto.'; return; }
-      if (!nombre.value.trim() || !dir.value.trim()) { aviso.textContent = 'Escribe tu nombre y dirección.'; return; }
-      const msg = `Hola, Biofarma. Confirmo mi pedido:\n${items.join('\n')}\nNombre: ${nombre.value}\nDirección: ${dir.value}`;
+      const nombreCliente = nombre.value.trim();
+      const direccionCliente = dir.value.trim();
+      const telefonoCliente = telefono.value.trim();
+      const digitosTelefono = telefonoCliente.replace(/\D/g, '');
+
+      if (!nombreCliente || !direccionCliente || !telefonoCliente) {
+        aviso.textContent = 'Completa tu nombre, dirección y teléfono de contacto.';
+        return;
+      }
+
+      if (digitosTelefono.length < 7 || digitosTelefono.length > 15) {
+        aviso.textContent = 'Introduce un teléfono válido de entre 7 y 15 dígitos.';
+        telefono.focus();
+        return;
+      }
+
+      const msg = `Hola, Biofarma. Confirmo mi pedido:\n${items.join('\n')}\nNombre: ${nombreCliente}\nDirección o referencia: ${direccionCliente}\nTeléfono de contacto para llamadas: ${telefonoCliente}`;
       navigator.clipboard?.writeText(msg).catch(() => {});
       aviso.textContent = 'Pulsa enviar en el chat. Si sale vacío, pega el mensaje copiado.';
       window.open(base + encodeURIComponent(msg), '_blank');
@@ -359,7 +397,7 @@ function abrir() {
   };
   const cerrar = el('button', { type: 'button', className: 'bf-btn bf-az', textContent: 'Cerrar' });
   cerrar.onclick = () => { panel.hidden = true; };
-  panel.append(lista, nombre, dir, aviso,
+  panel.append(lista, nombre, dir, telefono, aviso,
     enviar('Confirmar por WhatsApp', 'bf-wa', `https://wa.me/${TEL}?text=`),
     enviar('Confirmar por Telegram', 'bf-tg', `https://t.me/+${TEL}?text=`), cerrar);
   panel.hidden = false;
