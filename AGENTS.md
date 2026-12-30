@@ -1,0 +1,70 @@
+# AGENTS.md - Reglas para trabajar en BIOFARMA
+
+## 1. Antes de modificar
+- Leer README.md.
+- Leer docs/CONTEXTO_PROYECTO_BIOFARMA.md.
+- Revisar el código actual antes de proponer cambios.
+- Comprobar git status antes de trabajar.
+
+## 2. Proteger el proyecto
+- No eliminar funcionalidades existentes.
+- No sobrescribir archivos completos sin necesidad.
+- No eliminar imágenes sin comprobar sus referencias.
+- No eliminar scripts útiles.
+- No modificar enlaces funcionales de WhatsApp y Telegram.
+- No reemplazar las animaciones existentes.
+- No alterar innecesariamente los estilos CSS.
+
+## 3. Diseño y apariencia
+- Mantener la identidad visual de BIOFARMA.
+- Conservar colores, animaciones y efectos.
+- Mantener compatibilidad con móviles.
+- Evitar imágenes recortadas cuando deban visualizarse completas.
+- Las mejoras deben integrarse con el diseño existente.
+
+## 4. HTML, CSS y JavaScript
+- Revisar las dependencias entre archivos.
+- Utilizar modificaciones específicas.
+- Evitar duplicar funciones y estilos.
+- Mantener compatibilidad con los navegadores modernos.
+- Comprobar errores después de cada modificación.
+
+## 5. Python y Flask
+- Mantener las rutas existentes.
+- No cambiar configuraciones de producción sin autorización.
+- Comprobar sintaxis con py_compile.
+- No introducir dependencias innecesarias.
+
+## 6. Imágenes
+- Mantener las imágenes organizadas en static/images.
+- Verificar referencias antes de mover archivos.
+- Utilizar scripts de auditoría cuando corresponda.
+- No eliminar imágenes originales sin autorización.
+
+## 7. Scripts
+- Guardar herramientas auxiliares en scripts/.
+- Documentar su funcionamiento.
+- Las operaciones destructivas deben solicitar confirmación.
+- Guardar informes en scripts/reportes/.
+
+## 8. Git y publicación
+- Revisar git diff antes de confirmar cambios.
+- Ejecutar git diff --check.
+- No hacer push sin autorización.
+- No publicar cambios incompletos.
+- No modificar el historial de Git sin autorización.
+
+## 9. Forma de trabajar
+- Realizar cambios pequeños y controlados.
+- Explicar qué archivos se modificarán.
+- Indicar los comandos de prueba.
+- Informar de cualquier problema encontrado.
+- No afirmar que algo funciona sin comprobarlo.
+
+## 10. Prioridad absoluta
+
+Conservar todo lo que ya funciona en BIOFARMA.
+
+Mejorar sin destruir.
+Optimizar sin perder funcionalidades.
+Mantener el diseño, las animaciones y la experiencia del usuario.
