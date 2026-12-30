@@ -17,7 +17,50 @@ css.textContent = `
 .bf-wa{background:#128c4a}.bf-tg{background:#1c7fc0}.bf-az{background:#071d34}
 #bf-panel{position:fixed;inset:auto 0 0 0;max-width:460px;max-height:80vh;overflow:auto;margin:auto;background:#fff;color:#071d34;padding:20px;border-radius:18px 18px 0 0;box-shadow:0 -8px 40px #0006;z-index:9999}
 #bf-panel input{box-sizing:border-box;width:100%;padding:10px;margin:5px 0;font-size:16px}
-#bf-panel li{margin:8px 0}`;
+#bf-panel li{margin:8px 0}
+.bf-pedido-item{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:9px;
+  padding:12px;
+  border:1px solid #c2f36b45;
+  border-radius:12px;
+  background:#101e2b;
+}
+.bf-pedido-detalle{
+  flex:1 1 100%;
+  color:#fff;
+  font-weight:700;
+}
+.bf-corazones{
+  display:inline-flex;
+  flex-wrap:wrap;
+  gap:3px;
+  color:#ff1744;
+  font-size:19px;
+  filter:drop-shadow(0 0 5px #ff1744);
+  animation:bf-latido .9s ease-in-out infinite alternate;
+}
+.bf-agregar-uno{
+  background:linear-gradient(135deg,#d7193f,#ff1744);
+  border:1px solid #ff8799;
+  box-shadow:0 0 12px #ff174455;
+}
+.bf-agregar-uno:hover{
+  transform:scale(1.09);
+  box-shadow:0 0 20px #ff1744aa;
+}
+.bf-quitar-uno{
+  background:linear-gradient(135deg,#0879bc,#00b8e6);
+}
+@keyframes bf-latido{
+  from{transform:scale(1)}
+  to{transform:scale(1.08)}
+}
+@media(prefers-reduced-motion:reduce){
+  .bf-corazones{animation:none}
+}`;
 document.head.append(css);
 
 const el = (tag, props = {}) => Object.assign(document.createElement(tag), props);
@@ -257,10 +300,45 @@ function abrir() {
   panel.replaceChildren(el('h3', { textContent: 'Confirma tu pedido' }));
   const lista = el('ul');
   for (const [nombre, n] of Object.entries(pedido)) {
-    const li = el('li', { textContent: `${n} × ${nombre} ` });
-    const quitar = el('button', { type: 'button', textContent: 'Quitar uno' });
-    quitar.onclick = () => { if (--pedido[nombre] < 1) delete pedido[nombre]; guardar(); abrir(); };
-    li.append(quitar);
+    const li = el('li', { className: 'bf-pedido-item' });
+
+    const detalle = el('span', {
+      className: 'bf-pedido-detalle',
+      textContent: `${n} × ${nombre}`
+    });
+
+    const corazones = el('span', {
+      className: 'bf-corazones',
+      textContent: '❤️'.repeat(n),
+      title: `${n} unidades en el pedido`,
+      'aria-label': `${n} unidades`
+    });
+
+    const quitar = el('button', {
+      type: 'button',
+      className: 'bf-btn bf-quitar-uno',
+      textContent: 'Quitar uno'
+    });
+
+    quitar.onclick = () => {
+      if (--pedido[nombre] < 1) delete pedido[nombre];
+      guardar();
+      abrir();
+    };
+
+    const agregar = el('button', {
+      type: 'button',
+      className: 'bf-btn bf-agregar-uno',
+      textContent: '🦗❤️ Agregar uno'
+    });
+
+    agregar.onclick = () => {
+      pedido[nombre] = (pedido[nombre] || 0) + 1;
+      guardar();
+      abrir();
+    };
+
+    li.append(detalle, corazones, quitar, agregar);
     lista.append(li);
   }
   const nombre = el('input', { placeholder: 'Tu nombre' });

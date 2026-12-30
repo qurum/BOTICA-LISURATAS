@@ -68,3 +68,43 @@ Conservar todo lo que ya funciona en BIOFARMA.
 Mejorar sin destruir.
 Optimizar sin perder funcionalidades.
 Mantener el diseño, las animaciones y la experiencia del usuario.
+
+---
+
+## DOCUMENTACIÓN TÉCNICA OBLIGATORIA
+
+Antes de realizar cualquier modificación, leer:
+
+docs/GUIA_TECNICA_BIOFARMA.md
+
+Esta guía explica la arquitectura, los archivos principales,
+el catálogo, las animaciones, el visor de imágenes y el sistema
+de pedidos.
+
+No trabajar únicamente basándose en el nombre de los archivos.
+
+Examinar el código real y sus dependencias antes de modificarlo.
+
+Si se incorpora una funcionalidad nueva o se cambia una existente,
+actualizar la documentación técnica y su historial de mejoras.
+
+Si la documentación no coincide con el código actual,
+prevalece el código comprobado y se debe corregir la documentación.
+
+No eliminar ni duplicar funcionalidades existentes.
+
+## Actualización: carrito con corazones
+
+El carrito incorpora los botones Quitar uno y Agregar uno.
+
+- Agregar uno incrementa una unidad.
+- Quitar uno disminuye una unidad.
+- Los corazones rojos representan la cantidad actual.
+- Los cambios deben conservarse en LocalStorage.
+- El contador general del carrito debe mantenerse sincronizado.
+
+La implementación está en static/js/mejoras.js.
+
+No eliminar ni sustituir estas funciones al modificar
+el panel de confirmación. Comprobar ambos botones y
+la persistencia después de recargar la página.

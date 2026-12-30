@@ -328,3 +328,45 @@ que ya están operativas.
 Toda IA que trabaje en este repositorio debe comprender
 primero cómo funciona el código existente y después
 realizar modificaciones pequeñas, verificables y seguras.
+
+## 15. Actualización del carrito: corazones y unidades
+
+Se incorporó una función para modificar las cantidades
+desde el panel de confirmación del pedido.
+
+### Botón Agregar uno
+
+Cada producto tiene dos controles:
+- Quitar uno.
+- Agregar uno.
+
+El botón Agregar uno utiliza un diseño inspirado en
+el Chapulín Colorado, con iconografía de saltamontes
+y corazón rojo.
+
+### Contador de corazones
+
+La cantidad de corazones representa las unidades
+actuales de cada producto.
+
+Ejemplos:
+- 1 unidad: ❤️
+- 2 unidades: ❤️❤️
+- 3 unidades: ❤️❤️❤️
+
+### Comportamiento
+
+- Agregar uno incrementa una unidad.
+- Quitar uno reduce una unidad.
+- Si llega a cero, el producto desaparece.
+- Se actualiza el contador del carrito.
+- Se guarda la modificación en LocalStorage.
+- Se vuelve a representar el panel de pedido.
+
+La implementación está en static/js/mejoras.js.
+
+Los estilos se incorporan al bloque CSS dinámico
+que genera ese mismo archivo.
+
+La versión de caché correspondiente en index.html
+debe actualizarse cuando se modifique mejoras.js.
