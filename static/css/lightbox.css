@@ -1,0 +1,128 @@
+
+/* ==========================================
+   BIOFARMA - VISOR AMPLIADO DE FOTOGRAFÍAS
+   Independiente de los estilos existentes
+   ========================================== */
+
+main img.bf-zoomable {
+    cursor: zoom-in;
+}
+
+/* Ventana de ampliación */
+.bf-lightbox {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 65px 24px 24px;
+    border: 0;
+    background: #050a10f5;
+    color: #fff;
+    overflow: hidden;
+    z-index: 99999;
+}
+
+.bf-lightbox[open] {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.bf-lightbox::backdrop {
+    background: #050a10f5;
+}
+
+.bf-lightbox-image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-width: 1600px;
+    max-height: 100%;
+    object-fit: contain;
+    user-select: none;
+    -webkit-user-drag: none;
+}
+
+.bf-lightbox-close,
+.bf-lightbox-fullscreen {
+    position: absolute;
+    top: 14px;
+    display: grid;
+    place-items: center;
+    width: 46px;
+    height: 46px;
+    border: 1px solid #ffffff40;
+    border-radius: 50%;
+    background: #172432;
+    color: white;
+    font-size: 27px;
+    cursor: pointer;
+    transition: background .2s ease, transform .2s ease;
+}
+
+.bf-lightbox-close {
+    right: 18px;
+}
+
+.bf-lightbox-fullscreen {
+    right: 76px;
+    font-size: 19px;
+}
+
+.bf-lightbox-close:hover,
+.bf-lightbox-fullscreen:hover {
+    background: #34516a;
+    transform: scale(1.06);
+}
+
+.bf-lightbox-caption {
+    position: absolute;
+    bottom: 12px;
+    left: 12px;
+    right: 12px;
+    color: #ffffffc9;
+    text-align: center;
+    font-size: 12px;
+    pointer-events: none;
+}
+
+.bf-lightbox:fullscreen {
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    padding: 65px 24px 24px;
+    background: #050a10;
+}
+
+@media (max-width: 600px) {
+    .bf-lightbox {
+        padding: 65px 8px 30px;
+    }
+
+    .bf-lightbox-close,
+    .bf-lightbox-fullscreen {
+        top: 10px;
+        width: 42px;
+        height: 42px;
+    }
+
+    .bf-lightbox-close {
+        right: 12px;
+    }
+
+    .bf-lightbox-fullscreen {
+        right: 64px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .bf-lightbox-close,
+    .bf-lightbox-fullscreen {
+        transition: none;
+    }
+}
+
