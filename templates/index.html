@@ -162,46 +162,80 @@
           <p>Además de productos para tu salud, encuentra servicios útiles para ti y tu familia. Consulta disponibilidad y cobertura por WhatsApp.</p>
         </div>
         <div class="service-grid">
+
           <article class="service-card">
-            <span class="service-icon" aria-hidden="true">BCP</span>
-            <span class="service-label">OPERACIONES Y PAGOS</span>
-            <h3>Agente BCP, Yape y Plin</h3>
-            <p>Realiza tus operaciones y pagos en la botica.</p>
+            <div class="service-media service-media-pair">
+              <img src="{{ url_for('static', filename='images/medios_pago/bcp.jpg') }}" alt="Agente BCP">
+              <img src="{{ url_for('static', filename='images/medios_pago/plin_yape.jpg') }}" alt="Pagos con Yape y Plin">
+            </div>
+            <div class="service-content">
+              <span class="service-label">OPERACIONES Y PAGOS</span>
+              <h3>Agente BCP, Yape y Plin</h3>
+              <p>Realiza tus operaciones y pagos en la botica.</p>
+            </div>
           </article>
+
           <article class="service-card">
-            <span class="service-icon" aria-hidden="true">S/</span>
-            <span class="service-label">PAGOS DE SERVICIOS</span>
-            <h3>Agua, luz, internet y teléfono</h3>
-            <p>Paga tus servicios básicos en un solo lugar.</p>
+            <div class="service-media service-media-pair">
+              <img src="{{ url_for('static', filename='images/medios_pago/pagos_de_luz.jpg') }}" alt="Pago de servicios básicos">
+              <img src="{{ url_for('static', filename='images/medios_pago/entel_movistar_claro_bitel.jpg') }}" alt="Recargas de operadores telefónicos">
+            </div>
+            <div class="service-content">
+              <span class="service-label">PAGOS DE SERVICIOS</span>
+              <h3>Agua, luz, internet y teléfono</h3>
+              <p>Paga tus servicios básicos y consulta por recargas telefónicas.</p>
+            </div>
           </article>
+
           <article class="service-card">
-            <span class="service-icon" aria-hidden="true">→</span>
-            <span class="service-label">A TU DOMICILIO</span>
-            <h3>Delivery</h3>
-            <p>Consulta por WhatsApp la cobertura y disponibilidad.</p>
-            <a class="service-link" href="{{ whatsapp_href }}" target="_blank" rel="noopener noreferrer">Consultar delivery <span aria-hidden="true">↗</span></a>
+            <div class="service-media">
+              <img src="{{ url_for('static', filename='images/medios_pago/delivery.jpg') }}" alt="Servicio de delivery de la botica">
+            </div>
+            <div class="service-content">
+              <span class="service-label">A TU DOMICILIO</span>
+              <h3>Delivery</h3>
+              <p>Consulta por WhatsApp la cobertura y disponibilidad.</p>
+              <a class="service-link" href="{{ whatsapp_href }}" target="_blank" rel="noopener noreferrer">Consultar delivery <span aria-hidden="true">↗</span></a>
+            </div>
           </article>
+
           <article class="service-card">
-            <span class="service-icon" aria-hidden="true">✚</span>
-            <span class="service-label">CUIDAMOS TU SALUD</span>
-            <h3>Atención farmacéutica</h3>
-            <p>Atención y orientación farmacéutica para tus consultas.</p>
+            <div class="service-media">
+              <img src="{{ url_for('static', filename='images/medios_pago/atencion_farmaceutica.jpg') }}" alt="Atención farmacéutica profesional">
+            </div>
+            <div class="service-content">
+              <span class="service-label">CUIDAMOS TU SALUD</span>
+              <h3>Atención farmacéutica</h3>
+              <p>Atención y orientación farmacéutica para tus consultas.</p>
+            </div>
           </article>
+
           <article class="service-card">
-            <span class="service-icon service-icon-hours" aria-hidden="true">24/7</span>
-            <span class="service-label">ATENCIÓN LAS 24 HORAS</span>
-            <h3>Emergencias</h3>
-            <p>Comunícate con la botica al {{ phone_display }}.</p>
-            <a class="service-link" href="tel:{{ phone_href }}">Llamar ahora <span aria-hidden="true">↗</span></a>
-            <a class="service-link" href="{{ telegram_href }}" target="_blank" rel="noopener noreferrer">Escribir por Telegram <span aria-hidden="true">↗</span></a>
+            <div class="service-media service-media-pair">
+              <img src="{{ url_for('static', filename='images/medios_pago/emergencias.jpg') }}" alt="Atención de emergencias">
+              <img src="{{ url_for('static', filename='images/medios_pago/emergencias2.jpg') }}" alt="Servicio de atención farmacéutica">
+            </div>
+            <div class="service-content">
+              <span class="service-label">ATENCIÓN LAS 24 HORAS</span>
+              <h3>Emergencias</h3>
+              <p>Comunícate con la botica al {{ phone_display }}.</p>
+              <a class="service-link" href="tel:{{ phone_href }}">Llamar ahora <span aria-hidden="true">↗</span></a>
+              <a class="service-link" href="{{ telegram_href }}" target="_blank" rel="noopener noreferrer">Escribir por Telegram <span aria-hidden="true">↗</span></a>
+            </div>
           </article>
+
           <article class="service-card">
-            <span class="service-icon" aria-hidden="true">✦</span>
-            <span class="service-label">NOVEDADES</span>
-            <h3>Ofertas del mes</h3>
-            <p>Escríbenos para consultar las ofertas vigentes.</p>
-            <a class="service-link" href="{{ whatsapp_href }}" target="_blank" rel="noopener noreferrer">Consultar ofertas <span aria-hidden="true">↗</span></a>
+            <div class="service-media">
+              <img src="{{ url_for('static', filename='images/medios_pago/ofertas.jpg') }}" alt="Ofertas de productos de farmacia">
+            </div>
+            <div class="service-content">
+              <span class="service-label">NOVEDADES</span>
+              <h3>Ofertas del mes</h3>
+              <p>Escríbenos para consultar las ofertas vigentes.</p>
+              <a class="service-link" href="{{ whatsapp_href }}" target="_blank" rel="noopener noreferrer">Consultar ofertas <span aria-hidden="true">↗</span></a>
+            </div>
           </article>
+
         </div>
         <div class="service-assortment">
           <h3>También encuentras</h3>
