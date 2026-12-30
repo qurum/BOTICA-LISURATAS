@@ -126,3 +126,184 @@ main img.bf-zoomable {
     }
 }
 
+
+/* =====================================
+   BIOFARMA - VISOR Y PEDIDOS PREMIUM
+   ===================================== */
+
+.bf-lightbox {
+    padding: 65px 15px 20px;
+    overflow-y: auto;
+    background: #080e16f7;
+}
+
+.bf-lightbox[open] {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.bf-lightbox-panel {
+    width: min(100%, 850px);
+    max-height: 100%;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+}
+
+.bf-lightbox-image {
+    width: 100%;
+    height: min(62vh, 650px);
+    object-fit: contain;
+    border-radius: 12px;
+    background: #101820;
+}
+
+.bf-lightbox-title {
+    color: #f4e8c7;
+    text-align: center;
+    font-family: Georgia, serif;
+    font-size: 25px;
+    margin: 5px 0;
+}
+
+.bf-add-order {
+    width: min(100%, 440px);
+    min-height: 62px;
+    border: 2px solid #a4ffb9;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #00a84f, #087b39);
+    color: white;
+    font-size: 19px;
+    font-weight: 900;
+    letter-spacing: 1px;
+    cursor: pointer;
+    box-shadow: 0 0 18px #00ed7960;
+    transition: transform .25s, box-shadow .25s;
+}
+
+.bf-add-order:hover {
+    transform: scale(1.045);
+    box-shadow: 0 0 30px #00ff8a;
+}
+
+.bf-add-order[hidden] {
+    display: none;
+}
+
+/* Pergamino para confirmar el pedido */
+body #bf-panel {
+    background:
+        radial-gradient(ellipse at top left, #fff1c2, transparent 55%),
+        linear-gradient(135deg, #f2d99e, #d8b777 55%, #ead29e) !important;
+    color: #392414 !important;
+    border: 5px solid #72502e !important;
+    border-radius: 15px 8px 19px 11px !important;
+    box-shadow:
+        0 0 0 3px #25170e,
+        0 0 35px #000b,
+        inset 0 0 35px #75451b55 !important;
+    font-family: Georgia, "Times New Roman", serif !important;
+    padding: 25px !important;
+}
+
+body #bf-panel h3 {
+    color: #4c2b16 !important;
+    font-family: Georgia, serif !important;
+    font-size: 26px !important;
+    text-align: center;
+    text-shadow: 1px 2px 2px #8c623c66;
+    border-bottom: 2px solid #9a7041;
+    padding-bottom: 12px;
+}
+
+body #bf-panel input {
+    background: #f5e4bb !important;
+    color: #3b2818 !important;
+    border: 2px solid #805b37 !important;
+    border-radius: 8px !important;
+    box-shadow: inset 0 3px 8px #57351635;
+    font-family: Georgia, serif !important;
+}
+
+body #bf-panel li {
+    color: #3b2818 !important;
+    font-size: 16px;
+    padding: 7px 0;
+    border-bottom: 1px dashed #97734a;
+}
+
+/* Quitar uno: azul neón */
+body #bf-panel li button {
+    background: linear-gradient(135deg, #006bff, #00c8ff) !important;
+    color: white !important;
+    border: 1px solid #8deaff !important;
+    border-radius: 10px !important;
+    box-shadow: 0 0 12px #008cff99;
+    animation: bf-remove-pulse 2s infinite;
+    transition: transform .25s;
+}
+
+body #bf-panel li button:hover {
+    transform: scale(1.12);
+}
+
+@keyframes bf-remove-pulse {
+    0%, 100% { box-shadow: 0 0 8px #008cff; }
+    50% { box-shadow: 0 0 20px #00d9ff; }
+}
+
+/* Contactos modernos */
+body #bf-panel .bf-wa,
+body #bf-panel .bf-tg {
+    min-height: 52px;
+    border-radius: 12px !important;
+    font-family: system-ui, sans-serif !important;
+    font-weight: 800;
+    transition: transform .25s, box-shadow .25s;
+}
+
+body #bf-panel .bf-wa {
+    background: linear-gradient(135deg, #00c96b, #087a42) !important;
+    box-shadow: 0 0 15px #00d87980;
+}
+
+body #bf-panel .bf-tg {
+    background: linear-gradient(135deg, #00bfff, #1268c9) !important;
+    box-shadow: 0 0 15px #00aaff80;
+}
+
+body #bf-panel .bf-wa:hover,
+body #bf-panel .bf-tg:hover {
+    transform: translateY(-3px) scale(1.03);
+}
+
+@media(max-width:600px) {
+    .bf-lightbox {
+        padding: 60px 10px 15px;
+    }
+
+    .bf-lightbox-image {
+        height: 55vh;
+    }
+
+    .bf-add-order {
+        min-height: 58px;
+        font-size: 17px;
+    }
+
+    body #bf-panel {
+        max-height: 88vh;
+        padding: 19px !important;
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    .bf-add-order,
+    body #bf-panel li button {
+        animation: none;
+        transition: none;
+    }
+}
