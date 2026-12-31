@@ -847,3 +847,147 @@ CSS
         animation: none !important;
     }
 }
+
+/* BIOFARMA - UBICACION OCEANICA NEON */
+.location-float {
+    width: clamp(360px, 42vw, 650px);
+    min-height: 75px;
+    padding: 10px 25px;
+    gap: 17px;
+    border: 2px solid #e8ffff;
+    border-radius: 40px;
+    background:
+        radial-gradient(circle at 12% 20%, #ffffffaa 0 2px, transparent 4px),
+        radial-gradient(circle at 85% 75%, #ffffff88 0 3px, transparent 6px),
+        radial-gradient(circle at 65% 15%, #ffffff66 0 2px, transparent 5px),
+        linear-gradient(135deg, #b5f4ff, #65d9f4 55%, #b0f8ff);
+    box-shadow:
+        0 0 12px #70eaff99,
+        0 0 28px #39d9ff66,
+        inset 0 0 15px #ffffffbb;
+    white-space: normal;
+    position: relative;
+    overflow: hidden;
+}
+
+.location-copy {
+    gap: 6px;
+}
+
+.location-copy strong {
+    color: #38ff75;
+    font-size: 15px;
+    font-weight: 900;
+    text-shadow:
+        0 0 5px #00ff62,
+        0 0 12px #00ff62,
+        0 0 22px #00d957;
+}
+
+.location-copy small {
+    color: #fff000;
+    font-size: 12px;
+    font-weight: 900;
+    text-shadow: 0 0 8px #b59c00;
+}
+
+.location-pin {
+    width: 28px;
+    height: 28px;
+    flex: 0 0 28px;
+}
+
+.location-dot,
+.location-cross,
+.location-heart {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+}
+
+.location-dot {
+    width: 12px;
+    height: 12px;
+    margin: auto;
+    border-radius: 50%;
+    background: #ff1010;
+    box-shadow: 0 0 12px red, 0 0 22px red;
+    animation: icon-dot 6s infinite;
+}
+
+.location-cross {
+    color: #ff1010;
+    font-size: 27px;
+    font-weight: 900;
+    text-shadow: 0 0 12px red, 0 0 22px red;
+    animation: icon-cross 6s infinite;
+}
+
+.location-heart {
+    color: #ff1010;
+    font-size: 27px;
+    text-shadow: 0 0 12px red, 0 0 22px red;
+    animation: icon-heart 6s infinite;
+}
+
+@keyframes icon-dot {
+    0%, 32% { opacity: 1; transform: scale(1); }
+    33%, 100% { opacity: 0; transform: scale(.2); }
+}
+
+@keyframes icon-cross {
+    0%, 32% { opacity: 0; transform: scale(.2) rotate(-90deg); }
+    34%, 65% { opacity: 1; transform: scale(1) rotate(0); }
+    66%, 100% { opacity: 0; transform: scale(.2); }
+}
+
+@keyframes icon-heart {
+    0%, 65% { opacity: 0; transform: scale(.2); }
+    67%, 100% { opacity: 1; transform: scale(1); }
+}
+
+@media (max-width: 520px) {
+    .location-float {
+        width: auto;
+        flex: 1 1 0;
+        min-width: 0;
+        min-height: 54px;
+        padding: 5px 7px;
+        gap: 5px;
+        border-radius: 20px;
+    }
+
+    .location-pin {
+        width: 19px;
+        height: 19px;
+        flex-basis: 19px;
+    }
+
+    .location-copy strong {
+        font-size: 9px;
+        line-height: 1.2;
+    }
+
+    .location-copy small {
+        font-size: 7px;
+        line-height: 1.2;
+    }
+
+    .location-cross,
+    .location-heart {
+        font-size: 19px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .location-dot,
+    .location-cross,
+    .location-heart {
+        animation: none !important;
+    }
+
+    .location-dot { opacity: 1; }
+    .location-cross,
+    .location-heart { display: none; }
+}
