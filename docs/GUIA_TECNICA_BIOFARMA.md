@@ -811,3 +811,50 @@ Antes de continuar:
 Continuar desde el estado real del repositorio.
 No repetir tareas ya completadas ni modificar funcionalidades
 que no estén relacionadas con el trabajo pendiente.
+
+## BOTÓN FLOTANTE DE UBICACIÓN NEÓN OCEÁNICO
+
+### Ubicación y comportamiento
+El botón permanece visible durante todo el recorrido de la página.
+Está situado a la izquierda de Telegram, y Telegram a la izquierda
+de WhatsApp. Los tres forman una única fila flotante.
+
+### Diseño visual
+- Fondo celeste con detalles de burbujas.
+- Texto principal verde neón brillante.
+- Dirección secundaria amarilla.
+- Bordes luminosos.
+- Animación cíclica de tres símbolos rojos:
+  1. Punto rojo.
+  2. Cruz roja.
+  3. Corazón rojo.
+- Diseño adaptable a dispositivos móviles.
+- Compatibilidad con prefers-reduced-motion.
+
+### Archivos responsables
+- templates/index.html: estructura del componente.
+- static/css/styles.css: estilos, dimensiones y animaciones.
+
+### Mantenimiento
+- No duplicar el componente.
+- No recuperar el antiguo bloque BOTON FLOTANTE DE UBICACION BIOFARMA.
+- Mantener una sola implementación BIOFARMA - UBICACION OCEANICA NEON.
+- No modificar los enlaces de WhatsApp y Telegram.
+- Mantener el orden ubicación, Telegram y WhatsApp.
+
+### Comprobaciones realizadas
+- git diff --check: correcto.
+- python3 -m py_compile app.py: correcto.
+- Diseño oceánico presente: correcto.
+- Animación del punto: correcta.
+- Animación de la cruz: correcta.
+- Animación del corazón: correcta.
+- Diseño adaptable: correcto.
+- prefers-reduced-motion: correcto.
+- Elementos HTML de las tres animaciones: correctos.
+- Enlace de WhatsApp conservado: correcto.
+- Enlace de Telegram conservado: correcto.
+
+Resultado: 11 comprobaciones funcionales y estructurales correctas.
+La visualización del nuevo diseño también fue probada en la web
+publicada en PythonAnywhere.

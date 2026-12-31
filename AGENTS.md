@@ -198,3 +198,15 @@ No incorporarlos al sitio ni eliminarlos sin autorización.
 - Después subir los cambios autorizados a GitHub.
 - Finalmente actualizar PythonAnywhere.
 - No realizar push sin autorización.
+
+## REGLAS DE MANTENIMIENTO: BOTÓN FLOTANTE DE UBICACIÓN
+
+- La ubicación flotante está implementada en templates/index.html.
+- Sus estilos están en static/css/styles.css.
+- Mantener una sola implementación del diseño oceánico neón.
+- No recuperar ni duplicar el CSS antiguo.
+- Mantener el orden: ubicación, Telegram y WhatsApp.
+- Conservar las animaciones de punto, cruz y corazón.
+- Mantener adaptación móvil y prefers-reduced-motion.
+- Consultar docs/GUIA_TECNICA_BIOFARMA.md antes de modificarlo.
+- No alterar los enlaces de contacto al realizar cambios visuales.
