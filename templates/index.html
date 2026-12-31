@@ -256,6 +256,14 @@
         <div class="category-grid">
           {% for category in categories %}
           <a class="category-card category-{{ category.style }}" href="#catalogo" data-category="{{ category.slug }}">
+            <img
+              class="category-image"
+              src="{{ url_for('static', filename='images/imagen de categoria/' ~ category.image) }}"
+              alt=""
+              aria-hidden="true"
+              loading="lazy"
+              decoding="async"
+            >
             <span class="category-number">{{ "%02d"|format(loop.index) }}</span>
             <span class="category-symbol" aria-hidden="true">{{ category.symbol }}</span>
             <span class="category-title">{{ category.name }}</span>

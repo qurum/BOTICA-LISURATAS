@@ -125,3 +125,76 @@ preparado para WhatsApp y Telegram.
 
 Mantener las validaciones y no eliminar campos
 al modificar el sistema de pedidos.
+
+
+## ACTUALIZACION: FOTOGRAFIAS DE CATEGORIAS
+
+La página utiliza ocho categorías dinámicas definidas en app.py.
+Cada categoría tiene una propiedad image que referencia una fotografía
+ubicada en static/images/imagen de categoria/.
+
+La correspondencia completa de slugs y archivos está documentada en:
+docs/GUIA_TECNICA_BIOFARMA.md
+
+Antes de cambiar las tarjetas:
+- Mantener el bucle Jinja2 existente.
+- Mantener los enlaces y data-category.
+- No duplicar el sistema de categorías.
+- No mover ni renombrar fotografías sin actualizar referencias.
+- Mantener compatibilidad móvil.
+- No modificar Lightbox ni el sistema de pedidos para cambios visuales.
+
+## ACTUALIZACIÓN: REVISIÓN DE CATEGORÍAS Y GIT
+
+### Trabajo realizado y comprobado
+
+- Se incorporaron fotografías a las ocho categorías.
+- Las categorías se mantienen definidas en app.py.
+- Se conserva el bucle dinámico Jinja2.
+- Se mantienen los enlaces al catálogo y data-category.
+- Se conserva el sistema de filtros existente.
+- Las fotografías utilizan carga diferida.
+- Se mantienen los estilos adaptables a móviles.
+- Se conserva el efecto hover y las transiciones.
+- No se modificó el sistema Lightbox ni el carrito.
+
+### Fotografías comprobadas
+
+Ubicación: static/images/imagen de categoria/
+
+1. medicamentos.jpg
+2. perfumeria.webp
+3. cosmeticos.jpg
+4. cuidado-personal.jpg
+5. suplementos.jpg
+6. accesorios.webp
+7. bebidas-energizantes.jpg
+8. cuidado-bucal.jpg
+
+Los ocho archivos existen y coinciden con app.py.
+
+### Comprobaciones ejecutadas
+
+- python3 -m py_compile app.py: correcto.
+- git diff --check: correcto.
+- Referencias HTML y CSS comprobadas.
+- Tamaños y archivos de imágenes revisados.
+- Estado de Git revisado.
+
+### Recursos reservados
+
+static/images/imagenes_ubicacion/ contiene cinco archivos
+reservados para futuras funcionalidades.
+
+No incorporarlos al sitio ni eliminarlos sin autorización.
+
+### Reglas de trabajo
+
+- No crear copias de seguridad innecesarias.
+- No eliminar imágenes originales.
+- No ejecutar Flask local: las pruebas visuales se realizan
+  directamente en la web de PythonAnywhere.
+- Primero terminar y revisar los cambios locales.
+- Después subir los cambios autorizados a GitHub.
+- Finalmente actualizar PythonAnywhere.
+- No realizar push sin autorización.

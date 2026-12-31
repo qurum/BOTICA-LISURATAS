@@ -8,13 +8,14 @@ WHATSAPP_NUMBER = "51979048251"
 WHATSAPP_MESSAGE = "Hola, Biofarma. Quisiera consultar sobre sus productos y disponibilidad."
 
 CATEGORIES = [
-    {"slug": "medicamentos", "name": "Medicamentos", "symbol": "✚", "style": "green"},
-    {"slug": "perfumeria", "name": "Perfumería", "symbol": "✺", "style": "peach"},
-    {"slug": "cosmeticos", "name": "Cosméticos", "symbol": "◉", "style": "yellow"},
-    {"slug": "cuidado-personal", "name": "Cuidado personal", "symbol": "♡", "style": "blue"},
-    {"slug": "suplementos", "name": "Suplementos", "symbol": "✳", "style": "green"},
-    {"slug": "accesorios", "name": "Accesorios", "symbol": "✦", "style": "peach"},
-    {"slug": "bebidas-energizantes", "name": "Bebidas energizantes", "symbol": "⚡", "style": "yellow"},
+    {"slug": "medicamentos", "name": "Medicamentos", "symbol": "✚", "style": "green", "image": "medicamentos.jpg"},
+    {"slug": "perfumeria", "name": "Perfumería", "symbol": "✺", "style": "peach", "image": "perfumeria.webp"},
+    {"slug": "cosmeticos", "name": "Cosméticos", "symbol": "◉", "style": "yellow", "image": "cosmeticos.jpg"},
+    {"slug": "cuidado-personal", "name": "Cuidado personal", "symbol": "♡", "style": "blue", "image": "cuidado-personal.jpg"},
+    {"slug": "suplementos", "name": "Suplementos", "symbol": "✳", "style": "green", "image": "suplementos.jpg"},
+    {"slug": "accesorios", "name": "Accesorios", "symbol": "✦", "style": "peach", "image": "accesorios.webp"},
+    {"slug": "bebidas-energizantes", "name": "Bebidas energizantes", "symbol": "⚡", "style": "yellow", "image": "bebidas-energizantes.jpg"},
+    {"slug": "cuidado-bucal", "name": "Cuidado bucal", "symbol": "◉", "style": "blue", "image": "cuidado-bucal.jpg"},
 ]
 
 PRODUCTS = [

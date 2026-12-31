@@ -555,3 +555,259 @@ Cada mejora debe respetar el trabajo anterior.
 
 La prioridad es la estabilidad, la conservación de funcionalidades
 y la evolución progresiva del proyecto.
+
+
+---
+
+## MEJORA: FOTOGRAFIAS EN CATEGORIAS
+
+### Ubicación de las imágenes
+
+Todas las fotografías de categorías se mantienen en:
+
+`static/images/imagen de categoria/`
+
+No mover ni renombrar estos archivos sin actualizar sus referencias.
+
+### Correspondencia entre categorías e imágenes
+
+| Slug | Nombre | Archivo |
+|---|---|---|
+| medicamentos | Medicamentos | medicamentos.jpg |
+| perfumeria | Perfumería | perfumeria.webp |
+| cosmeticos | Cosméticos | cosmeticos.jpg |
+| cuidado-personal | Cuidado personal | cuidado-personal.jpg |
+| suplementos | Suplementos | suplementos.jpg |
+| accesorios | Accesorios | accesorios.webp |
+| bebidas-energizantes | Bebidas energizantes | bebidas-energizantes.jpg |
+| cuidado-bucal | Cuidado bucal | cuidado-bucal.jpg |
+
+### Implementación
+
+`app.py`:
+- CATEGORIES contiene ocho categorías.
+- Cada categoría incorpora la propiedad image.
+- El slug identifica la categoría utilizada por los filtros.
+
+`templates/index.html`:
+- Las tarjetas siguen generándose mediante Jinja2.
+- La fotografía utiliza category.image.
+- La URL se genera mediante url_for('static', ...).
+- Los enlaces y data-category originales se conservan.
+- Las imágenes tienen carga diferida y alt vacío porque son decorativas.
+
+`static/css/styles.css`:
+- La imagen ocupa el fondo de la tarjeta.
+- Se utiliza object-fit: cover.
+- Una capa degradada mejora la lectura del texto.
+- Se conserva la identidad oscura y verde neón.
+- El efecto hover amplía suavemente la fotografía.
+- Se incluyen reglas para móviles y movimiento reducido.
+
+### Integración con Lightbox
+
+`static/js/lightbox.js` no requiere modificaciones.
+
+El visor ignora imágenes contenidas dentro de enlaces mediante la comprobación de `image.closest("a, button")`.
+
+Por tanto, las fotografías de categorías conservan su navegación al catálogo y no interfieren con el sistema de pedidos.
+
+### Filtros
+
+Los botones de filtros se generan a partir de CATEGORIES.
+La nueva categoría utiliza el slug cuidado-bucal.
+
+Los productos deben utilizar ese mismo valor en su propiedad category para aparecer al seleccionar el filtro.
+
+No crear un segundo sistema de filtros.
+
+### Mantenimiento para futuras IA
+
+- No mover las imágenes de su directorio.
+- No reemplazar los nombres por rutas absolutas.
+- No eliminar propiedades image de CATEGORIES.
+- No duplicar tarjetas de categorías en HTML.
+- Mantener la generación dinámica mediante Jinja2.
+- Mantener los filtros y enlaces existentes.
+- No modificar el carrito ni las funciones de pedidos para cambiar fotografías.
+- Comprobar la existencia de los ocho archivos antes de publicar.
+- Documentar futuras incorporaciones en esta sección.
+
+### Pruebas posteriores
+
+- Comprobar que las ocho imágenes carguen.
+- Comprobar las ocho tarjetas en escritorio.
+- Comprobar la cuadrícula en móviles.
+- Comprobar los filtros de categorías.
+- Comprobar la navegación al catálogo.
+- Comprobar que el carrito y Lightbox de productos sigan funcionando.
+- Ejecutar py_compile y git diff --check.
+
+---
+
+## 15. INCORPORACIÓN DE FOTOGRAFÍAS A LAS CATEGORÍAS
+
+Se incorporaron fotografías a las ocho categorías del catálogo.
+
+### Backend: app.py
+
+Cada elemento de CATEGORIES contiene la propiedad image,
+que identifica el archivo correspondiente.
+
+Se mantienen los siguientes campos:
+
+- slug
+- name
+- symbol
+- style
+- image
+
+### Plantilla: templates/index.html
+
+La sección category-grid conserva el bucle Jinja2.
+
+Las tarjetas mantienen:
+
+- category.style
+- category.slug
+- category.name
+- category.symbol
+- category.image
+
+La imagen utiliza url_for('static') y carga diferida.
+
+### Fotografías
+
+Directorio:
+
+static/images/imagen de categoria/
+
+Archivos:
+
+- medicamentos.jpg
+- perfumeria.webp
+- cosmeticos.jpg
+- cuidado-personal.jpg
+- suplementos.jpg
+- accesorios.webp
+- bebidas-energizantes.jpg
+- cuidado-bucal.jpg
+
+Los ocho archivos fueron comprobados mediante test -f
+y mediante la revisión del contenido del directorio.
+
+Tamaño aproximado del directorio: 388 KB.
+
+### CSS: static/css/styles.css
+
+Se incorporaron estilos específicos para category-image:
+
+- Posicionamiento absoluto.
+- Cobertura completa de la tarjeta.
+- object-fit: cover.
+- Opacidad visual.
+- Transición de imagen.
+- Efecto hover con ampliación.
+- Adaptación a móviles.
+- Compatibilidad con prefers-reduced-motion.
+
+Se conservaron los estilos y animaciones anteriores.
+
+### Funcionalidades conservadas
+
+- Filtrado de categorías.
+- Navegación al catálogo.
+- Búsqueda de productos.
+- Sistema de pedidos.
+- Lightbox.
+- Animaciones existentes.
+
+No se modificaron las funciones del carrito.
+
+---
+
+## 16. AUDITORÍA DE CAMBIOS Y COMPROBACIONES
+
+### Comandos ejecutados
+
+git status --short
+
+git diff --stat
+
+git diff --numstat
+
+git diff --check
+
+python3 -m py_compile app.py
+
+du -sh static/images/*
+
+find "static/images/imagen de categoria" -maxdepth 1 -type f -printf '%f\n'
+
+find "static/images/imagenes_ubicacion" -type f | wc -l
+
+grep -Rni "imagen de categoria" app.py templates static/css/styles.css
+
+### Resultados
+
+- La compilación de app.py terminó correctamente.
+- git diff --check terminó correctamente.
+- Las ocho fotografías de categorías existen.
+- Las referencias de imágenes en HTML fueron comprobadas.
+- Los estilos de las fotografías fueron comprobados.
+- No se detectaron errores en las comprobaciones ejecutadas.
+
+### Recursos pendientes
+
+Directorio:
+
+static/images/imagenes_ubicacion/
+
+Contiene cinco archivos relacionados con Mr. Bean.
+Su tamaño aproximado es de 80 MB.
+
+Estos archivos están reservados para futuras funcionalidades.
+Actualmente no se incorporarán a la publicación del sitio.
+
+No eliminarlos.
+
+La carpeta static/images/gif images/ también contiene
+recursos reservados para trabajos posteriores.
+
+### Estado de Git
+
+Los archivos modificados y los directorios nuevos fueron
+identificados mediante git status --short.
+
+No se ha autorizado todavía realizar commit ni push.
+
+### Flujo de publicación
+
+1. Terminar la revisión local.
+2. Revisar git diff.
+3. Revisar git diff --check.
+4. Seleccionar únicamente los archivos que deben publicarse.
+5. Subir los cambios a GitHub con autorización.
+6. Actualizar la aplicación en PythonAnywhere.
+7. Recargar la web y comprobar visualmente las categorías.
+
+No ejecutar flask --app app run --debug como procedimiento
+de prueba local. La comprobación visual se realizará
+directamente en la web oficial alojada en PythonAnywhere.
+
+---
+
+## 17. INSTRUCCIÓN PARA FUTURAS IA
+
+Antes de continuar:
+
+1. Leer AGENTS.md.
+2. Leer docs/CONTEXTO_PROYECTO_BIOFARMA.md.
+3. Leer esta guía técnica.
+4. Revisar el estado actual de Git.
+5. Consultar esta auditoría antes de repetir comprobaciones.
+6. No volver a preguntar por información que ya está documentada.
+
+Continuar desde el estado real del repositorio.
+No repetir tareas ya completadas ni modificar funcionalidades
+que no estén relacionadas con el trabajo pendiente.

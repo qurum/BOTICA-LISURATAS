@@ -631,3 +631,96 @@ cat >> static/css/styles.css <<'CSS'
 }
 
 CSS
+
+
+/* CATEGORIAS CON FOTOGRAFIAS - BIOFARMA */
+.category-card {
+    position: relative;
+    isolation: isolate;
+    min-height: 230px;
+    overflow: hidden;
+    justify-content: flex-end;
+    background: #101c29;
+}
+
+.category-card .category-image {
+    position: absolute;
+    z-index: 0;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    opacity: .68;
+    transition: transform .45s ease, opacity .35s ease;
+}
+
+.category-card::after {
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+    content: "";
+    pointer-events: none;
+    background: linear-gradient(
+        180deg,
+        #07101b20 0%,
+        #07101b35 35%,
+        #07101bd9 100%
+    );
+}
+
+.category-card > span {
+    z-index: 2;
+}
+
+.category-card .category-number {
+    color: #ffffffc9;
+}
+
+.category-card .category-symbol {
+    color: #c2f36b;
+    text-shadow: 0 2px 15px #00000080;
+}
+
+.category-card .category-title {
+    max-width: 85%;
+    color: #ffffff;
+    font-size: 15px;
+    text-shadow: 0 2px 10px #000000;
+}
+
+.category-card .category-arrow {
+    color: #c2f36b;
+}
+
+.category-card:hover .category-image {
+    transform: scale(1.07);
+    opacity: .85;
+}
+
+.category-card:focus-visible {
+    outline: 2px solid #c2f36b;
+    outline-offset: 4px;
+}
+
+@media (max-width: 760px) {
+    .category-card {
+        min-height: 175px;
+    }
+}
+
+@media (max-width: 520px) {
+    .category-card {
+        min-height: 155px;
+    }
+
+    .category-card .category-title {
+        font-size: 12px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .category-card .category-image {
+        transition: none;
+    }
+}
