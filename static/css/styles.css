@@ -724,3 +724,126 @@ CSS
         transition: none;
     }
 }
+
+/* BOTON FLOTANTE DE UBICACION BIOFARMA */
+.contact-floats {
+    flex-wrap: nowrap;
+    gap: 8px;
+}
+
+.location-float {
+    min-height: 50px;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0 16px 0 12px;
+    border: 1px solid #ff525255;
+    border-radius: 28px;
+    color: #fff;
+    background: #152432;
+    box-shadow: 0 8px 24px #0005;
+    white-space: nowrap;
+}
+
+.location-pin {
+    position: relative;
+    width: 15px;
+    height: 15px;
+    flex: 0 0 15px;
+    display: grid;
+    place-items: center;
+}
+
+.location-dot {
+    position: relative;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #ff3434;
+    box-shadow: 0 0 9px #ff3434;
+    animation: location-pulse 1.15s infinite ease-in-out;
+    will-change: transform, opacity;
+}
+
+.location-dot::before,
+.location-dot::after {
+    position: absolute;
+    inset: -5px;
+    border: 1px solid #ff4545;
+    border-radius: 50%;
+    content: "";
+    animation: location-ripple 1.8s infinite ease-out;
+    pointer-events: none;
+}
+
+.location-dot::after {
+    animation-delay: 1s;
+}
+
+@keyframes location-pulse {
+    0%, 100% { transform: scale(.8); opacity: .75; }
+    50% { transform: scale(1.55); opacity: 1; box-shadow: 0 0 14px #ff3434, 0 0 22px #ff343477; }
+}
+
+@keyframes location-ripple {
+    0% { transform: scale(.5); opacity: .9; }
+    100% { transform: scale(3.4); opacity: 0; }
+}
+
+.location-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.location-copy strong {
+    color: #f3f5f4;
+    font-size: 10px;
+}
+
+.location-copy small {
+    color: #a9bfd3;
+    font-size: 9px;
+}
+
+@media (max-width: 520px) {
+    .contact-floats {
+        right: 8px;
+        bottom: 12px;
+        left: 8px;
+        justify-content: flex-end;
+        gap: 5px;
+    }
+
+    .location-float {
+        min-width: 0;
+        min-height: 46px;
+        gap: 6px;
+        padding: 0 7px;
+        white-space: normal;
+    }
+
+    .location-copy strong { font-size: 8px; }
+    .location-copy small { font-size: 7px; }
+
+    .whatsapp-float,
+    .telegram-float {
+        min-height: 46px;
+        padding: 0 9px;
+        gap: 5px;
+        font-size: 9px;
+    }
+
+    .contact-floats svg {
+        width: 18px;
+        height: 18px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .location-dot,
+    .location-dot::before,
+    .location-dot::after {
+        animation: none !important;
+    }
+}
