@@ -618,3 +618,30 @@ Versión de caché:
 Esta implementación sustituye como comportamiento vigente
 a los antiguos enlaces directos de ubicación documentados
 en las secciones 15.9 y 15.10.
+
+12. SELECTOR INTERNACIONAL DE MAPAS
+
+Nuevo selector cartográfico implementado en mejoras.js,
+con estilos en styles.css y activación desde index.html.
+
+Directorios: América, Rusia, China, Europa, Internacionales,
+Código abierto y Privacidad.
+
+Aplicaciones: Google Maps, Apple Maps, Waze, Bing Maps,
+Yandex Maps, 2GIS, Amap, Baidu Maps, HERE WeGo,
+Mapy.com, OpenStreetMap, Organic Maps, OsmAnd y CoMaps.
+
+Coordenadas:
+Latitud: -13.50910395
+Longitud: -72.52759765
+
+Red Tor permanece temporalmente desactivado.
+
+Versión de caché: mejoras.js?v=14.
+
+13. MANTENIMIENTO
+
+Conservar los directorios, coordenadas y enlaces.
+Comprobar los enlaces antes de modificarlos.
+No reemplazar mejoras.js completo porque también gestiona
+las animaciones y el sistema de pedidos.

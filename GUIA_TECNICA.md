@@ -406,3 +406,27 @@ Implementación:
 static/js/mejoras.js
 
 No eliminar estos campos al modificar el carrito.
+
+---
+
+## Selector internacional de mapas
+
+Implementado en static/js/mejoras.js.
+Estilos en static/css/styles.css.
+Carga desde templates/index.html.
+
+Incluye directorios de América, Rusia, China, Europa,
+Internacionales, Código abierto y Privacidad.
+
+Aplicaciones: Google Maps, Apple Maps, Waze, Bing Maps,
+Yandex Maps, 2GIS, Amap, Baidu Maps, HERE WeGo,
+Mapy.com, OpenStreetMap, Organic Maps, OsmAnd y CoMaps.
+
+Coordenadas BIOFARMA:
+-13.50910395, -72.52759765.
+
+Red Tor está temporalmente desactivado.
+Versión de caché: mejoras.js?v=14.
+
+No reemplazar mejoras.js completo: contiene también
+animaciones y el sistema de pedidos.

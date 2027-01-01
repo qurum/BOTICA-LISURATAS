@@ -29,3 +29,34 @@ usa `gunicorn app:app` como comando de inicio.
 
 El catálogo está preparado para completar productos, presentaciones, precios y
 stock cuando se confirme el inventario. No requiere base de datos en esta primera etapa.
+
+## Selector internacional de mapas
+
+BIOFARMA incorpora un selector de aplicaciones cartográficas
+desde los controles de ubicación.
+
+Directorios:
+- América.
+- Rusia.
+- China.
+- Europa.
+- Internacionales.
+- Código abierto.
+- Privacidad.
+
+Aplicaciones:
+Google Maps, Apple Maps, Waze, Bing Maps, Yandex Maps,
+2GIS, Amap, Baidu Maps, HERE WeGo, Mapy.com,
+OpenStreetMap, Organic Maps, OsmAnd y CoMaps.
+
+Coordenadas:
+- Latitud: -13.50910395
+- Longitud: -72.52759765
+
+Archivos relacionados:
+- templates/index.html
+- static/css/styles.css
+- static/js/mejoras.js
+
+Red Tor permanece temporalmente desactivado.
+Versión de caché de mejoras.js: v=14.

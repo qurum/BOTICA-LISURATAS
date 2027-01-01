@@ -1002,3 +1002,36 @@ La plantilla utiliza:
 
 No modificar WhatsApp, Telegram ni los estilos existentes
 del diseño Neón Oceánico al mantener el selector.
+
+---
+
+## SELECTOR INTERNACIONAL DE MAPAS
+
+Implementado en:
+- static/js/mejoras.js: lógica y directorios.
+- static/css/styles.css: estilos.
+- templates/index.html: carga del JavaScript.
+
+El selector utiliza un elemento dialog y permite navegar
+entre directorios y aplicaciones cartográficas.
+
+Directorios: América, Rusia, China, Europa, Internacionales,
+Código abierto y Privacidad.
+
+Red Tor está temporalmente comentado y no aparece en pantalla.
+
+Coordenadas BIOFARMA:
+- Latitud: -13.50910395
+- Longitud: -72.52759765
+
+Aplicaciones: Google Maps, Apple Maps, Waze, Bing Maps,
+Yandex Maps, 2GIS, Amap, Baidu Maps, HERE WeGo,
+Mapy.com, OpenStreetMap, Organic Maps, OsmAnd y CoMaps.
+
+Algunos enlaces utilizan el esquema geo: del dispositivo.
+No confundirlos con integraciones web directas.
+
+La versión actual conocida de mejoras.js es v=14.
+
+No reemplazar mejoras.js completo: también contiene
+animaciones y el sistema de pedidos.
