@@ -643,6 +643,7 @@ const directoriosMapas = [
       }
     ]
   },
+  /*
   {
     nombre: 'Red Tor',
     icono: '🧅',
@@ -650,6 +651,7 @@ const directoriosMapas = [
     mapas: [],
     nota: 'No se ha incorporado ningún enlace onion porque no disponemos de un servicio cartográfico onion oficial verificado. Puedes consultar mapas mediante aplicaciones compatibles y utilizar Tor Browser para los servicios web que admitan su acceso.'
   }
+  */
 ];
 
 const contenedorMapas = mapaDialog.querySelector('.bf-map-options');
