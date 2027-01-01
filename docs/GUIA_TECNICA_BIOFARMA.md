@@ -933,3 +933,72 @@ al mantener este componente.
 
 La plantilla utiliza mejoras.js?v=9 para actualizar
 la caché del navegador.
+
+
+---
+
+### Ubicación mediante esquema geográfico geo:
+
+Fecha: 31/12/2026.
+
+Los botones location-float y Cómo llegar de Emergencias
+utilizan la misma URI geográfica:
+
+geo:-13.50910395,-72.52759765
+
+Archivos responsables:
+- templates/index.html
+- static/js/mejoras.js
+
+El esquema geo: permite que los sistemas compatibles
+seleccionen una aplicación de mapas instalada.
+
+La compatibilidad depende del dispositivo y sus aplicaciones.
+La plantilla utiliza mejoras.js?v=10.
+
+No modificar WhatsApp, Telegram ni los estilos existentes.
+
+
+---
+
+### Selector universal de aplicaciones de mapas
+
+Fecha: 31/12/2026.
+
+Implementación vigente del sistema de ubicación BIOFARMA.
+
+Archivos:
+- static/js/mejoras.js
+- static/css/styles.css
+- templates/index.html
+
+Funcionamiento:
+1. El usuario pulsa Encuéntranos o Cómo llegar.
+2. JavaScript intercepta el enlace.
+3. Se muestra el panel manual mediante dialog.showModal().
+4. El usuario elige una aplicación.
+5. Se abre el destino correspondiente.
+
+Aplicaciones:
+- Apple Maps: destino mediante coordenadas.
+- Google Maps: navegación mediante coordenadas.
+- Waze: navegación mediante coordenadas.
+- Amap: marcador con coordenadas WGS84.
+- Baidu Maps: búsqueda de BIOFARMA por dirección.
+- OpenStreetMap: ubicación mediante coordenadas.
+- Mapas del dispositivo: URI geo:.
+
+Coordenadas:
+- MAP_LAT = -13.50910395
+- MAP_LON = -72.52759765
+
+La URI geo: se construye a partir de estas coordenadas.
+
+La compatibilidad de enlaces externos depende del sistema,
+del navegador y de las aplicaciones instaladas.
+
+La plantilla utiliza:
+<script src="/static/js/mejoras.js?v=12" defer></script>
+
+No modificar WhatsApp, Telegram ni los estilos existentes
+del diseño Neón Oceánico al mantener el selector.

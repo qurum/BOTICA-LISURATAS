@@ -428,7 +428,134 @@ if (cards.delivery) {
 }
 if (cards.emergencia) {
   cards.emergencia.querySelectorAll('a[href*="t.me"]').forEach(a => a.remove());
-  [['💬 WhatsApp', 'bf-wa', `https://wa.me/${TEL}`], ['✈️ Telegram', 'bf-tg', `https://t.me/+${TEL}`], ['📍 Cómo llegar', 'bf-az', 'https://www.google.com/maps?q=-13.50910395,-72.52759765']]
-    .forEach(([t, c, href]) => cards.emergencia.append(el('a', { textContent: t, className: 'bf-btn ' + c, href, target: '_blank', rel: 'noopener' })));
+  [['💬 WhatsApp', 'bf-wa', `https://wa.me/${TEL}`], ['✈️ Telegram', 'bf-tg', `https://t.me/+${TEL}`], ['📍 Cómo llegar', 'bf-az', 'geo:-13.50910395,-72.52759765']]
+    .forEach(([t, c, href]) => {
+      const a = el('a', {
+        textContent: t,
+        className: 'bf-btn ' + c + (t.includes('Cómo llegar') ? ' bf-map-selector' : ''),
+        href,
+        target: '_blank',
+        rel: 'noopener'
+      });
+      cards.emergencia.append(a);
+    });
 }
+
+/* ---------- Selector universal de mapas BIOFARMA ---------- */
+const MAP_LAT = '-13.50910395';
+const MAP_LON = '-72.52759765';
+const MAP_GEO = `geo:${MAP_LAT},${MAP_LON}`;
+
+const mapaDialog = el('dialog', {
+  id: 'bf-map-dialog',
+  className: 'bf-map-dialog'
+});
+
+mapaDialog.innerHTML = `
+  <div class="bf-map-panel">
+    <button type="button" class="bf-map-close" aria-label="Cerrar">×</button>
+    <div class="bf-map-heading">
+      <span class="bf-map-pin">📍</span>
+      <h2>Cómo llegar a BIOFARMA</h2>
+      <p>Elige tu aplicación de mapas preferida.</p>
+    </div>
+    <div class="bf-map-options"></div>
+    <p class="bf-map-address">
+      Frente a la Plaza de Armas de Mollepata.<br>
+      Calle Ayacucho · Anta · Cusco · Perú
+    </p>
+  </div>
+`;
+
+document.body.append(mapaDialog);
+
+const opcionesMapas = [
+  {
+    nombre: 'Apple Maps',
+    detalle: 'iPhone y iPad',
+    icono: '🍎',
+    url: `https://maps.apple.com/?daddr=${MAP_LAT},${MAP_LON}`
+  },
+  {
+    nombre: 'Google Maps',
+    detalle: 'Android, iOS y navegador',
+    icono: '🌐',
+    url: `https://www.google.com/maps/dir/?api=1&destination=${MAP_LAT},${MAP_LON}`
+  },
+  {
+    nombre: 'Waze',
+    detalle: 'Navegación',
+    icono: '🚙',
+    url: `https://waze.com/ul?ll=${MAP_LAT}%2C${MAP_LON}&navigate=yes`
+  },
+  {
+    nombre: 'Amap',
+    detalle: 'Gaode Maps · Buscar Biofarma',
+    icono: '🗺️',
+    url: `https://uri.amap.com/marker?position=${MAP_LON},${MAP_LAT}&name=Biofarma&coordinate=wgs84`
+  },
+  {
+    nombre: 'Baidu Maps',
+    detalle: 'China · Buscar dirección',
+    icono: '📌',
+    url: 'https://map.baidu.com/search/' +
+      encodeURIComponent('Biofarma, Mollepata, Anta, Cusco, Peru')
+  },
+  {
+    nombre: 'OpenStreetMap',
+    detalle: 'Mapa abierto',
+    icono: '🌍',
+    url: `https://www.openstreetmap.org/?mlat=${MAP_LAT}&mlon=${MAP_LON}#map=18/${MAP_LAT}/${MAP_LON}`
+  },
+  {
+    nombre: 'Mapas del dispositivo',
+    detalle: 'Abrir aplicación compatible',
+    icono: '📱',
+    url: MAP_GEO
+  }
+];
+
+const contenedorMapas = mapaDialog.querySelector('.bf-map-options');
+
+opcionesMapas.forEach(opcion => {
+  const enlace = el('a', {
+    className: 'bf-map-option',
+    href: opcion.url,
+    target: '_blank',
+    rel: 'noopener noreferrer'
+  });
+
+  enlace.innerHTML = `
+    <span class="bf-map-option-icon">${opcion.icono}</span>
+    <span class="bf-map-option-copy">
+      <strong>${opcion.nombre}</strong>
+      <small>${opcion.detalle}</small>
+    </span>
+    <span class="bf-map-arrow" aria-hidden="true">↗</span>
+  `;
+
+  contenedorMapas.append(enlace);
+});
+
+mapaDialog.querySelector('.bf-map-close').addEventListener(
+  'click',
+  () => mapaDialog.close()
+);
+
+mapaDialog.addEventListener('click', event => {
+  if (event.target === mapaDialog) mapaDialog.close();
+});
+
+document.addEventListener('click', event => {
+  const trigger = event.target.closest(
+    '.location-float, .bf-map-selector'
+  );
+
+  if (!trigger) return;
+
+  event.preventDefault();
+
+  if (!mapaDialog.open) mapaDialog.showModal();
+});
+
 })();

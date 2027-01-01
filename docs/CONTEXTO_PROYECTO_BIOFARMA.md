@@ -546,3 +546,75 @@ Se conservaron:
 
 Se actualizó la versión de caché de mejoras.js
 en templates/index.html a v=9.
+
+
+15.10. Ubicación independiente de Google
+
+Fecha: 31/12/2026.
+
+Los dos botones de ubicación utilizan el esquema geográfico geo:
+para permitir que el dispositivo abra una aplicación de mapas
+compatible.
+
+URI oficial:
+geo:-13.50910395,-72.52759765
+
+Archivos:
+- templates/index.html
+- static/js/mejoras.js
+
+Se conserva la misma ubicación en ambos botones.
+Se actualiza la caché de mejoras.js a v=10.
+WhatsApp, Telegram y el diseño visual permanecen intactos.
+
+
+15.11. Selector universal de aplicaciones de mapas
+
+Fecha: 31/12/2026.
+
+Se implementó un panel de elección manual de aplicaciones
+para encontrar la ubicación de BIOFARMA.
+
+Los dos botones utilizan el mismo selector:
+- location-float de templates/index.html.
+- Cómo llegar de la tarjeta Emergencias de mejoras.js.
+
+Archivos responsables:
+- static/js/mejoras.js
+- static/css/styles.css
+- templates/index.html
+
+Aplicaciones incluidas:
+1. Apple Maps.
+2. Google Maps.
+3. Waze.
+4. Amap (Gaode Maps).
+5. Baidu Maps.
+6. OpenStreetMap.
+7. Mapas del dispositivo mediante geo:.
+
+Coordenadas oficiales:
+- Latitud: -13.50910395.
+- Longitud: -72.52759765.
+
+Amap utiliza la posición WGS84.
+Baidu Maps utiliza búsqueda por dirección para evitar
+interpretar incorrectamente coordenadas de otro sistema.
+
+El panel permite elegir manualmente una aplicación.
+La disponibilidad y apertura dependen del dispositivo,
+del navegador y de las aplicaciones instaladas.
+
+Se conserva:
+- Diseño Neón Oceánico.
+- WhatsApp y Telegram.
+- Adaptación a dispositivos móviles.
+- Cierre del panel.
+- Preferencia de movimiento reducido.
+
+Versión de caché:
+- mejoras.js?v=12
+
+Esta implementación sustituye como comportamiento vigente
+a los antiguos enlaces directos de ubicación documentados
+en las secciones 15.9 y 15.10.

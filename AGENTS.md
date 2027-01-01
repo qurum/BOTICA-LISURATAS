@@ -224,3 +224,29 @@ No incorporarlos al sitio ni eliminarlos sin autorización.
 - Su enlace debe coincidir con el botón flotante de ubicación.
 - No modificar WhatsApp, Telegram ni los estilos al cambiar el destino.
 - La plantilla debe mantener actualizada la versión de caché de mejoras.js.
+
+- Los dos botones de ubicación deben utilizar geo:-13.50910395,-72.52759765.
+- Mantener idénticas las coordenadas en HTML y JavaScript.
+- No volver a introducir enlaces exclusivos de Google Maps sin autorización.
+- Mantener WhatsApp, Telegram y el diseño Neón Oceánico.
+
+
+## SELECTOR UNIVERSAL DE MAPAS BIOFARMA
+
+- Ambos botones de ubicación deben abrir el mismo panel manual.
+- Botones: location-float y Cómo llegar de Emergencias.
+- El selector se implementa en static/js/mejoras.js.
+- Los estilos están en static/css/styles.css.
+- Las coordenadas oficiales son -13.50910395,-72.52759765.
+- Aplicaciones: Apple Maps, Google Maps, Waze, Amap, Baidu Maps,
+  OpenStreetMap y Mapas del dispositivo.
+- Mantener compatibilidad con iOS y Android.
+- Amap utiliza coordenadas WGS84.
+- Baidu utiliza búsqueda por dirección; no pasarle directamente
+  coordenadas WGS84 como si fueran coordenadas BD-09.
+- Mantener el diseño Neón Oceánico.
+- No modificar WhatsApp ni Telegram.
+- Actualizar la versión de caché de mejoras.js cuando cambie.
+- No publicar sin autorización expresa.
+- Después de publicar en GitHub, desplegar en PythonAnywhere
+  cuando corresponda.

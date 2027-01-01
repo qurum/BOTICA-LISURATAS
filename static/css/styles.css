@@ -873,3 +873,135 @@ CSS
     .location-cross,
     .location-heart { display: none; }
 }
+
+
+/* BIOFARMA - SELECTOR UNIVERSAL DE MAPAS */
+.bf-map-dialog {
+    width: min(92%, 440px);
+    max-width: 440px;
+    max-height: 85vh;
+    padding: 0;
+    border: 2px solid #65d9f4;
+    border-radius: 22px;
+    color: #fff;
+    background: #071d34;
+    box-shadow: 0 0 25px #39d9ff88, 0 15px 50px #0009;
+}
+
+.bf-map-dialog::backdrop {
+    background: #00101dcc;
+    backdrop-filter: blur(5px);
+}
+
+.bf-map-panel {
+    position: relative;
+    padding: 24px 18px 18px;
+    overflow-y: auto;
+    max-height: 85vh;
+}
+
+.bf-map-close {
+    position: absolute;
+    top: 10px;
+    right: 12px;
+    width: 38px;
+    height: 38px;
+    border: 1px solid #65d9f4;
+    border-radius: 50%;
+    background: #102f48;
+    color: white;
+    font-size: 27px;
+    cursor: pointer;
+}
+
+.bf-map-heading {
+    text-align: center;
+    padding: 8px 20px 16px;
+}
+
+.bf-map-pin {
+    font-size: 34px;
+}
+
+.bf-map-heading h2 {
+    margin: 8px 0;
+    color: #65e5ff;
+    font-size: 21px;
+}
+
+.bf-map-heading p {
+    color: #d4eaf5;
+    font-size: 13px;
+}
+
+.bf-map-options {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 9px;
+}
+
+.bf-map-option {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    min-width: 0;
+    padding: 12px 9px;
+    border: 1px solid #39d9ff66;
+    border-radius: 13px;
+    background: #102c43;
+    color: white;
+    text-decoration: none;
+    transition: background .2s, border-color .2s;
+}
+
+.bf-map-option:hover,
+.bf-map-option:focus-visible {
+    background: #174663;
+    border-color: #65e5ff;
+    outline: none;
+}
+
+.bf-map-option-icon {
+    font-size: 23px;
+}
+
+.bf-map-option-copy {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    gap: 3px;
+}
+
+.bf-map-option-copy strong {
+    font-size: 12px;
+}
+
+.bf-map-option-copy small {
+    color: #b9d5e5;
+    font-size: 10px;
+}
+
+.bf-map-arrow {
+    margin-left: auto;
+    color: #65e5ff;
+}
+
+.bf-map-address {
+    margin: 17px 0 0;
+    text-align: center;
+    color: #d6edfa;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+@media (max-width: 360px) {
+    .bf-map-options {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .bf-map-option {
+        transition: none;
+    }
+}
