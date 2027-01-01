@@ -274,45 +274,44 @@ Commits conocidos:
 
 73a63b7 Mejora auditoría y validación de imágenes.
 
-12. Trabajo actualmente en desarrollo
+12. Lightbox: ampliación de fotografías
 
-Ampliación de imágenes (Lightbox)
+ESTADO: IMPLEMENTADO EN EL CÓDIGO.
 
-Objetivo principal:
+El proyecto dispone de un sistema Lightbox para ampliar
+fotografías desde la página web.
 
-Permitir que las imágenes de la web se puedan ampliar al hacer clic.
+Archivos responsables:
 
-Requisitos:
+- static/js/lightbox.js
+- static/css/lightbox.css
+- templates/index.html
 
-Ampliar imágenes de servicios.
+Integración comprobada en la plantilla:
 
-Ampliar imágenes de productos.
+- Carga de lightbox.css.
+- Carga de lightbox.js.
+- Existencia del componente bf-lightbox.
+- Integración con los botones product-consult.
+- Coordinación con el sistema de pedidos de mejoras.js.
 
-Ampliar fotografías del establecimiento.
+Funciones contempladas en la implementación:
 
-Mostrar fotografías completas sin recortes innecesarios.
+- Ampliación de fotografías.
+- Visualización en mayor tamaño.
+- Cierre del visor.
+- Pantalla completa.
+- Adaptación a dispositivos móviles.
+- Integración con productos y consultas.
 
-Permitir pantalla completa.
+IMPORTANTE:
+La existencia e integración de los archivos fue comprobada
+en el repositorio local. Antes de modificar el visor,
+revisar su implementación y la guía técnica detallada.
 
-Permitir cerrar mediante Escape.
-
-Adaptarse a celulares.
-
-No alterar animaciones originales.
-
-No modificar enlaces de WhatsApp y Telegram.
-
-Mantener intactos los filtros y la búsqueda de productos.
-
-Archivos implicados:
-
-static/js/lightbox.js
-
-static/css/lightbox.css
-
-templates/index.html
-
-Pendiente: realizar pruebas visuales completas antes de publicar.
+No presentar esta funcionalidad como pendiente de creación.
+Las pruebas de regresión deben realizarse cuando se modifique
+el visor o alguna de sus dependencias.
 
 13. Reglas obligatorias para futuras IA
 
@@ -368,3 +367,153 @@ Instrucción para cualquier IA que trabaje en este proyecto:
 
 Lee este documento y revisa el código real antes de proponer modificaciones. Este documento es una guía de contexto, no sustituye la inspección del repositorio actual. Conserva las funcionalidades existentes y evita cambios destructivos.
 
+
+15. ESTADO ACTUAL DEL PROYECTO - 31/12/2026
+
+15.1. Identificación y publicación
+
+Proyecto: BIOFARMA - BOTICA LISURATAS.
+
+Repositorio oficial:
+https://github.com/qurum/BOTICA-LISURATAS
+
+Rama principal: main.
+
+Página web publicada:
+https://biofarma.pythonanywhere.com/#catalogo
+
+Alojamiento: PythonAnywhere.
+
+Tecnologías principales:
+Python, Flask, HTML5, CSS3 y JavaScript.
+Gunicorn se utiliza como servidor de aplicación.
+
+15.2. Funcionalidades implementadas
+
+- Página principal y catálogo de productos.
+- Categorías y filtros.
+- Servicios de la botica.
+- Sistema de pedidos.
+- Contacto mediante WhatsApp.
+- Contacto mediante Telegram.
+- Visor de fotografías Lightbox.
+- Botones flotantes de contacto.
+- Diseño adaptable a dispositivos móviles.
+- Efectos visuales y animaciones propias.
+
+Para conocer los detalles de cada funcionalidad,
+consultar docs/GUIA_TECNICA_BIOFARMA.md.
+
+15.3. Ubicación oficial de Biofarma
+
+Dirección:
+Frente a la Plaza de Armas de Mollepata.
+Calle Ayacucho, Mollepata, Anta, Cusco, Perú.
+
+Coordenadas oficiales:
+Latitud: -13.50910395
+Longitud: -72.52759765
+
+Enlace directo:
+https://www.google.com/maps?q=-13.50910395,-72.52759765
+
+El botón flotante location-float abre esta ubicación
+directamente en Google Maps.
+
+El botón forma parte del grupo de contacto flotante,
+manteniendo el siguiente orden:
+
+1. Ubicación.
+2. Telegram.
+3. WhatsApp.
+
+El bloque HTML de dirección duplicada del pie de página
+fue eliminado.
+
+Los enlaces de Telegram y WhatsApp se conservaron.
+
+El diseño visual Neón Oceánico y sus animaciones
+de punto, cruz y corazón deben mantenerse.
+
+15.4. Historial reciente de ubicación
+
+Commits publicados en la rama main:
+
+7348b06 - Actualizar botón de ubicación a Google Maps
+y eliminar dirección duplicada.
+
+ab7aed1 - Documentar actualización del botón de ubicación
+Google Maps.
+
+También forman parte del historial anterior:
+
+75d8d86 - Documentar y limpiar botón flotante de ubicación.
+e35d36f - Mejorar botón flotante de ubicación con diseño neón.
+726ad14 - Agregar botón flotante de ubicación.
+
+El commit ab7aed1 es el último commit registrado
+en el estado local y remoto comprobado el 31/12/2026.
+
+15.5. Documentación oficial
+
+Los documentos principales del proyecto son:
+
+- AGENTS.md:
+  Reglas obligatorias para trabajar en el repositorio.
+
+- docs/CONTEXTO_PROYECTO_BIOFARMA.md:
+  Contexto general, funcionalidades e historial.
+
+- docs/GUIA_TECNICA_BIOFARMA.md:
+  Arquitectura, implementación y mantenimiento técnico.
+
+- GUIA_TECNICA.md:
+  Guía técnica complementaria.
+
+- README.md:
+  Información inicial y ejecución del proyecto.
+
+Antes de realizar modificaciones importantes,
+consultar estos documentos y comprobar el código real.
+
+15.6. Recursos locales protegidos
+
+En el estado local comprobado existen recursos sin seguimiento
+por Git:
+
+- static/images/gif images/
+- static/images/imagenes_ubicacion/
+- templates/index.html.bak.20270101_104002
+
+No eliminarlos ni incorporarlos automáticamente a commits.
+Primero identificar su contenido y finalidad.
+
+No eliminar fotografías originales ni recursos reservados
+sin comprobar sus referencias y solicitar autorización.
+
+15.7. Flujo obligatorio de mantenimiento
+
+1. Leer AGENTS.md.
+2. Leer el contexto general.
+3. Consultar la guía técnica correspondiente.
+4. Examinar el código actual.
+5. Comprobar git status.
+6. Realizar modificaciones pequeñas y controladas.
+7. Ejecutar las comprobaciones correspondientes.
+8. Revisar git diff y git diff --check.
+9. Solicitar autorización antes de realizar commits y push.
+10. Después de publicar en GitHub, actualizar PythonAnywhere
+    cuando corresponda.
+
+No afirmar que una prueba fue realizada si no se ejecutó.
+
+15.8. Objetivo de continuidad
+
+Mantener BIOFARMA como una plataforma web profesional,
+estable, visualmente atractiva y adaptable a móviles.
+
+Conservar las funcionalidades existentes y documentar
+cada mejora importante.
+
+El código real del repositorio siempre tiene prioridad
+frente a información histórica que haya quedado desactualizada.
