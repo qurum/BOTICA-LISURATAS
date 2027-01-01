@@ -455,10 +455,11 @@ mapaDialog.innerHTML = `
   <div class="bf-map-panel">
     <button type="button" class="bf-map-close" aria-label="Cerrar">×</button>
     <div class="bf-map-heading">
-      <span class="bf-map-pin">📍</span>
-      <h2>Cómo llegar a BIOFARMA</h2>
-      <p>Elige tu aplicación de mapas preferida.</p>
+      <span class="bf-map-pin">🌍</span>
+      <h2>Mapas del mundo</h2>
+      <p class="bf-map-subtitle">Selecciona una región o categoría.</p>
     </div>
+    <button type="button" class="bf-map-back" hidden>← Volver al directorio</button>
     <div class="bf-map-options"></div>
     <p class="bf-map-address">
       Frente a la Plaza de Armas de Mollepata.<br>
@@ -469,73 +470,270 @@ mapaDialog.innerHTML = `
 
 document.body.append(mapaDialog);
 
-const opcionesMapas = [
+
+/* Directorio internacional de aplicaciones cartográficas */
+const directoriosMapas = [
   {
-    nombre: 'Apple Maps',
-    detalle: 'iPhone y iPad',
-    icono: '🍎',
-    url: `https://maps.apple.com/?daddr=${MAP_LAT},${MAP_LON}`
+    nombre: 'América',
+    icono: '🌎',
+    detalle: 'Norte, Centro y Sudamérica',
+    mapas: [
+      {
+        nombre: 'Google Maps',
+        icono: '🌐',
+        detalle: 'Navegación internacional',
+        url: `https://www.google.com/maps/dir/?api=1&destination=${MAP_LAT},${MAP_LON}`
+      },
+      {
+        nombre: 'Apple Maps',
+        icono: '🍎',
+        detalle: 'iPhone y iPad',
+        url: `https://maps.apple.com/?daddr=${MAP_LAT},${MAP_LON}`
+      },
+      {
+        nombre: 'Waze',
+        icono: '🚙',
+        detalle: 'Tráfico y navegación',
+        url: `https://waze.com/ul?ll=${MAP_LAT}%2C${MAP_LON}&navigate=yes`
+      },
+      {
+        nombre: 'Bing Maps',
+        icono: '🗺️',
+        detalle: 'Cartografía internacional',
+        url: `https://www.bing.com/maps?cp=${MAP_LAT}~${MAP_LON}&lvl=17`
+      }
+    ]
   },
   {
-    nombre: 'Google Maps',
-    detalle: 'Android, iOS y navegador',
+    nombre: 'Rusia',
+    icono: '🇷🇺',
+    detalle: 'Servicios cartográficos rusos',
+    mapas: [
+      {
+        nombre: 'Yandex Maps',
+        icono: '🔴',
+        detalle: 'Mapa y navegación',
+        url: `https://yandex.com/maps/?ll=${MAP_LON}%2C${MAP_LAT}&z=17&pt=${MAP_LON}%2C${MAP_LAT}`
+      },
+      {
+        nombre: '2GIS',
+        icono: '🏙️',
+        detalle: 'Mapas urbanos y directorios',
+        url: `https://2gis.com/?m=${MAP_LON}%2C${MAP_LAT}%2F17`
+      }
+    ]
+  },
+  {
+    nombre: 'China',
+    icono: '🇨🇳',
+    detalle: 'Plataformas cartográficas chinas',
+    mapas: [
+      {
+        nombre: 'Amap',
+        icono: '🗺️',
+        detalle: 'Gaode Maps · Coordenadas WGS84',
+        url: `https://uri.amap.com/marker?position=${MAP_LON},${MAP_LAT}&name=Biofarma&coordinate=wgs84`
+      },
+      {
+        nombre: 'Baidu Maps',
+        icono: '📌',
+        detalle: 'Búsqueda por dirección',
+        url: 'https://map.baidu.com/search/' +
+          encodeURIComponent('Biofarma, Mollepata, Anta, Cusco, Peru')
+      }
+    ]
+  },
+  {
+    nombre: 'Europa',
+    icono: '🇪🇺',
+    detalle: 'Alternativas europeas',
+    mapas: [
+      {
+        nombre: 'HERE WeGo',
+        icono: '🧭',
+        detalle: 'Mapas y navegación',
+        url: `https://wego.here.com/?map=${MAP_LAT},${MAP_LON},15,normal`
+      },
+      {
+        nombre: 'Mapy.com',
+        icono: '🌍',
+        detalle: 'Mapas y rutas',
+        url: `https://mapy.com/?x=${MAP_LON}&y=${MAP_LAT}&z=17`
+      }
+    ]
+  },
+  {
+    nombre: 'Internacionales',
     icono: '🌐',
-    url: `https://www.google.com/maps/dir/?api=1&destination=${MAP_LAT},${MAP_LON}`
+    detalle: 'Servicios con alcance mundial',
+    mapas: [
+      {
+        nombre: 'OpenStreetMap',
+        icono: '🌍',
+        detalle: 'Mapa colaborativo mundial',
+        url: `https://www.openstreetmap.org/?mlat=${MAP_LAT}&mlon=${MAP_LON}#map=18/${MAP_LAT}/${MAP_LON}`
+      },
+      {
+        nombre: 'Mapas del dispositivo',
+        icono: '📱',
+        detalle: 'Aplicación compatible instalada',
+        url: MAP_GEO
+      }
+    ]
   },
   {
-    nombre: 'Waze',
-    detalle: 'Navegación',
-    icono: '🚙',
-    url: `https://waze.com/ul?ll=${MAP_LAT}%2C${MAP_LON}&navigate=yes`
+    nombre: 'Código abierto',
+    icono: '🌱',
+    detalle: 'Alternativas comunitarias',
+    mapas: [
+      {
+        nombre: 'OpenStreetMap',
+        icono: '🌍',
+        detalle: 'Proyecto cartográfico abierto',
+        url: `https://www.openstreetmap.org/?mlat=${MAP_LAT}&mlon=${MAP_LON}#map=18/${MAP_LAT}/${MAP_LON}`
+      },
+      {
+        nombre: 'Organic Maps',
+        icono: '🌿',
+        detalle: 'Mapa BIOFARMA · Enlace oficial',
+        url: `https://omaps.app/map?v=1&ll=${MAP_LAT},${MAP_LON}&n=Biofarma`
+      },
+      {
+        nombre: 'OsmAnd',
+        icono: '🧭',
+        detalle: 'Navegación basada en OpenStreetMap',
+        url: `https://osmand.net/map/?pin=${MAP_LAT},${MAP_LON}#17/${MAP_LAT}/${MAP_LON}`
+      },
+      {
+        nombre: 'CoMaps',
+        icono: '🌳',
+        detalle: 'Abrir mediante mapas compatibles',
+        url: MAP_GEO
+      }
+    ]
   },
   {
-    nombre: 'Amap',
-    detalle: 'Gaode Maps · Buscar Biofarma',
-    icono: '🗺️',
-    url: `https://uri.amap.com/marker?position=${MAP_LON},${MAP_LAT}&name=Biofarma&coordinate=wgs84`
+    nombre: 'Privacidad',
+    icono: '🔒',
+    detalle: 'Opciones con menor dependencia de grandes plataformas',
+    mapas: [
+      {
+        nombre: 'Organic Maps',
+        icono: '🌿',
+        detalle: 'Mapa BIOFARMA · Enlace oficial',
+        url: `https://omaps.app/map?v=1&ll=${MAP_LAT},${MAP_LON}&n=Biofarma`
+      },
+      {
+        nombre: 'OsmAnd',
+        icono: '🧭',
+        detalle: 'Control de mapas y datos locales',
+        url: `https://osmand.net/map/?pin=${MAP_LAT},${MAP_LON}#17/${MAP_LAT}/${MAP_LON}`
+      },
+      {
+        nombre: 'CoMaps',
+        icono: '🌳',
+        detalle: 'Abrir mediante mapas compatibles',
+        url: MAP_GEO
+      },
+      {
+        nombre: 'OpenStreetMap',
+        icono: '🌍',
+        detalle: 'Consulta cartográfica abierta',
+        url: `https://www.openstreetmap.org/?mlat=${MAP_LAT}&mlon=${MAP_LON}#map=18/${MAP_LAT}/${MAP_LON}`
+      }
+    ]
   },
   {
-    nombre: 'Baidu Maps',
-    detalle: 'China · Buscar dirección',
-    icono: '📌',
-    url: 'https://map.baidu.com/search/' +
-      encodeURIComponent('Biofarma, Mollepata, Anta, Cusco, Peru')
-  },
-  {
-    nombre: 'OpenStreetMap',
-    detalle: 'Mapa abierto',
-    icono: '🌍',
-    url: `https://www.openstreetmap.org/?mlat=${MAP_LAT}&mlon=${MAP_LON}#map=18/${MAP_LAT}/${MAP_LON}`
-  },
-  {
-    nombre: 'Mapas del dispositivo',
-    detalle: 'Abrir aplicación compatible',
-    icono: '📱',
-    url: MAP_GEO
+    nombre: 'Red Tor',
+    icono: '🧅',
+    detalle: 'Información sobre acceso y privacidad',
+    mapas: [],
+    nota: 'No se ha incorporado ningún enlace onion porque no disponemos de un servicio cartográfico onion oficial verificado. Puedes consultar mapas mediante aplicaciones compatibles y utilizar Tor Browser para los servicios web que admitan su acceso.'
   }
 ];
 
 const contenedorMapas = mapaDialog.querySelector('.bf-map-options');
+const botonVolver = mapaDialog.querySelector('.bf-map-back');
+const subtituloMapas = mapaDialog.querySelector('.bf-map-subtitle');
 
-opcionesMapas.forEach(opcion => {
-  const enlace = el('a', {
-    className: 'bf-map-option',
-    href: opcion.url,
-    target: '_blank',
-    rel: 'noopener noreferrer'
+function crearOpcionMapa(opcion, esCategoria = false) {
+  const boton = el('button', {
+    type: 'button',
+    className: 'bf-map-option' +
+      (esCategoria ? ' bf-map-category' : '')
   });
 
-  enlace.innerHTML = `
-    <span class="bf-map-option-icon">${opcion.icono}</span>
-    <span class="bf-map-option-copy">
+  boton.innerHTML = `
+    <span class="${esCategoria ? 'bf-map-category-icon' : 'bf-map-option-icon'}">${opcion.icono}</span>
+    <span class="${esCategoria ? 'bf-map-category-copy' : 'bf-map-option-copy'}">
       <strong>${opcion.nombre}</strong>
       <small>${opcion.detalle}</small>
     </span>
-    <span class="bf-map-arrow" aria-hidden="true">↗</span>
+    <span class="${esCategoria ? 'bf-map-category-arrow' : 'bf-map-arrow'}" aria-hidden="true">
+      ${esCategoria ? '›' : '↗'}
+    </span>
   `;
 
-  contenedorMapas.append(enlace);
-});
+  return boton;
+}
+
+function mostrarDirectorio() {
+  contenedorMapas.replaceChildren();
+  botonVolver.hidden = true;
+  subtituloMapas.textContent = 'Selecciona una región o categoría.';
+
+  directoriosMapas.forEach(directorio => {
+    const boton = crearOpcionMapa({
+      nombre: directorio.nombre,
+      icono: directorio.icono,
+      detalle: directorio.detalle
+    }, true);
+
+    boton.addEventListener('click', () => {
+      mostrarAplicaciones(directorio);
+    });
+
+    contenedorMapas.append(boton);
+  });
+}
+
+function mostrarAplicaciones(directorio) {
+  contenedorMapas.replaceChildren();
+  botonVolver.hidden = false;
+  subtituloMapas.textContent =
+    directorio.icono + ' ' + directorio.nombre;
+
+  directorio.mapas.forEach(opcion => {
+    const enlace = el('a', {
+      className: 'bf-map-option',
+      href: opcion.url,
+      target: '_blank',
+      rel: 'noopener noreferrer'
+    });
+
+    enlace.innerHTML = `
+      <span class="bf-map-option-icon">${opcion.icono}</span>
+      <span class="bf-map-option-copy">
+        <strong>${opcion.nombre}</strong>
+        <small>${opcion.detalle}</small>
+      </span>
+      <span class="bf-map-arrow" aria-hidden="true">↗</span>
+    `;
+
+    contenedorMapas.append(enlace);
+  });
+
+  if (directorio.nota) {
+    const nota = el('p', {
+      className: 'bf-map-note',
+      textContent: directorio.nota
+    });
+    contenedorMapas.append(nota);
+  }
+}
+
+botonVolver.addEventListener('click', mostrarDirectorio);
+mostrarDirectorio();
 
 mapaDialog.querySelector('.bf-map-close').addEventListener(
   'click',

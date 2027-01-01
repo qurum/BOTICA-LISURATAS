@@ -1005,3 +1005,110 @@ CSS
         transition: none;
     }
 }
+
+/* ==========================================
+   BIOFARMA - DIRECTORIO INTERNACIONAL MAPAS
+   ========================================== */
+
+.bf-map-category {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    width: 100%;
+    padding: 15px;
+    border: 1px solid #39d9ff66;
+    border-radius: 14px;
+    background: #102c43;
+    color: #fff;
+    cursor: pointer;
+    text-align: left;
+    transition: background .2s, border-color .2s;
+}
+
+.bf-map-category:hover,
+.bf-map-category:focus-visible {
+    background: #174663;
+    border-color: #65e5ff;
+    outline: 2px solid #65e5ff44;
+}
+
+.bf-map-category-icon {
+    font-size: 27px;
+    flex-shrink: 0;
+}
+
+.bf-map-category-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+}
+
+.bf-map-category-copy strong {
+    font-size: 14px;
+    color: #65e5ff;
+}
+
+.bf-map-category-copy small {
+    font-size: 11px;
+    color: #b9d5e5;
+}
+
+.bf-map-category-arrow {
+    margin-left: auto;
+    color: #65e5ff;
+    font-size: 20px;
+}
+
+.bf-map-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 14px;
+    padding: 9px 14px;
+    border: 1px solid #39d9ff66;
+    border-radius: 10px;
+    background: #102c43;
+    color: #65e5ff;
+    cursor: pointer;
+    font-size: 13px;
+}
+
+.bf-map-back:hover {
+    background: #174663;
+}
+
+.bf-map-note {
+    margin: 12px 0;
+    padding: 11px;
+    border-left: 3px solid #65e5ff;
+    border-radius: 5px;
+    background: #102c43;
+    color: #c6e5f2;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+.bf-map-options {
+    grid-template-columns: 1fr 1fr;
+}
+
+@media (max-width: 480px) {
+    .bf-map-category {
+        padding: 13px 10px;
+    }
+
+    .bf-map-category-copy strong {
+        font-size: 12px;
+    }
+
+    .bf-map-options {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .bf-map-category {
+        transition: none;
+    }
+}
