@@ -428,7 +428,7 @@ if (cards.delivery) {
 }
 if (cards.emergencia) {
   cards.emergencia.querySelectorAll('a[href*="t.me"]').forEach(a => a.remove());
-  [['💬 WhatsApp', 'bf-wa', `https://wa.me/${TEL}`], ['✈️ Telegram', 'bf-tg', `https://t.me/+${TEL}`], ['📍 Cómo llegar', 'bf-az', 'https://maps.app.goo.gl/9QXj4Y8rY7k9udqz9']]
+  [['💬 WhatsApp', 'bf-wa', `https://wa.me/${TEL}`], ['✈️ Telegram', 'bf-tg', `https://t.me/+${TEL}`], ['📍 Cómo llegar', 'bf-az', 'https://www.google.com/maps?q=-13.50910395,-72.52759765']]
     .forEach(([t, c, href]) => cards.emergencia.append(el('a', { textContent: t, className: 'bf-btn ' + c, href, target: '_blank', rel: 'noopener' })));
 }
 })();

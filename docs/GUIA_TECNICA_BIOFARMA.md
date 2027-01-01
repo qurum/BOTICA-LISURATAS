@@ -908,3 +908,28 @@ https://www.google.com/maps?q=-13.50910395,-72.52759765
 **Resultado:** botón flotante conectado a Google Maps,
 con ubicación central definitiva y sin dirección HTML duplicada
 en el pie de página.
+
+
+---
+
+### Actualización: botón Cómo llegar de Emergencias
+
+Fecha: 31/12/2026.
+
+El botón de ubicación de la tarjeta Emergencias
+se genera dinámicamente desde:
+
+- static/js/mejoras.js
+
+El enlace utiliza:
+
+https://www.google.com/maps?q=-13.50910395,-72.52759765
+
+Las coordenadas deben coincidir con las del botón
+flotante location-float de templates/index.html.
+
+No modificar los enlaces de WhatsApp ni Telegram
+al mantener este componente.
+
+La plantilla utiliza mejoras.js?v=9 para actualizar
+la caché del navegador.

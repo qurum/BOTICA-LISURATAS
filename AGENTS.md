@@ -219,3 +219,8 @@ No incorporarlos al sitio ni eliminarlos sin autorización.
 - Mantener el orden: ubicación, Telegram y WhatsApp.
 - Consultar la última actualización de docs/GUIA_TECNICA_BIOFARMA.md.
 
+- El botón 📍 Cómo llegar de Emergencias se genera en static/js/mejoras.js.
+- Debe utilizar las coordenadas oficiales -13.50910395,-72.52759765.
+- Su enlace debe coincidir con el botón flotante de ubicación.
+- No modificar WhatsApp, Telegram ni los estilos al cambiar el destino.
+- La plantilla debe mantener actualizada la versión de caché de mejoras.js.

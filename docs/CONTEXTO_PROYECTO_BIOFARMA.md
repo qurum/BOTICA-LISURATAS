@@ -517,3 +517,32 @@ cada mejora importante.
 
 El código real del repositorio siempre tiene prioridad
 frente a información histórica que haya quedado desactualizada.
+
+
+15.9. Botón Cómo llegar de emergencias
+
+Fecha: 31/12/2026.
+
+Se actualizó el botón 📍 Cómo llegar de la tarjeta
+de Emergencias.
+
+Archivo responsable:
+- static/js/mejoras.js
+
+Enlace anterior:
+https://maps.app.goo.gl/9QXj4Y8rY7k9udqz9
+
+Enlace nuevo:
+https://www.google.com/maps?q=-13.50910395,-72.52759765
+
+El botón utiliza las mismas coordenadas oficiales
+que el botón flotante de ubicación.
+
+Se conservaron:
+- Botón WhatsApp.
+- Botón Telegram.
+- Diseño de los botones.
+- Apertura del enlace en una pestaña nueva.
+
+Se actualizó la versión de caché de mejoras.js
+en templates/index.html a v=9.
