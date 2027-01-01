@@ -210,3 +210,12 @@ No incorporarlos al sitio ni eliminarlos sin autorización.
 - Mantener adaptación móvil y prefers-reduced-motion.
 - Consultar docs/GUIA_TECNICA_BIOFARMA.md antes de modificarlo.
 - No alterar los enlaces de contacto al realizar cambios visuales.
+
+- El botón location-float debe ser un enlace HTML <a> a Google Maps.
+- Coordenadas oficiales: -13.50910395,-72.52759765.
+- URL oficial: https://www.google.com/maps?q=-13.50910395,-72.52759765.
+- No recuperar el bloque HTML duplicado .biofarma-direccion del footer.
+- No modificar WhatsApp ni Telegram al mantener la ubicación.
+- Mantener el orden: ubicación, Telegram y WhatsApp.
+- Consultar la última actualización de docs/GUIA_TECNICA_BIOFARMA.md.
+

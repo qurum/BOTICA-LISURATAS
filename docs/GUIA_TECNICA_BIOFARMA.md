@@ -858,3 +858,53 @@ de WhatsApp. Los tres forman una única fila flotante.
 Resultado: 11 comprobaciones funcionales y estructurales correctas.
 La visualización del nuevo diseño también fue probada en la web
 publicada en PythonAnywhere.
+
+
+### Actualización: enlace directo a Google Maps
+
+**Fecha:** 31/12/2026
+
+Se actualizó el botón flotante de ubicación de Biofarma
+para abrir directamente la ubicación del establecimiento
+en Google Maps.
+
+**Coordenadas definitivas:**
+- Latitud: -13.50910395
+- Longitud: -72.52759765
+
+**Enlace de Google Maps:**
+https://www.google.com/maps?q=-13.50910395,-72.52759765
+
+**Implementación:**
+- Archivo modificado: templates/index.html.
+- El componente location-float utiliza ahora una etiqueta HTML <a>.
+- Se incorpora href con las coordenadas definitivas.
+- Se conserva target="_blank".
+- Se conserva rel="noopener noreferrer".
+- Se mantiene el diseño visual Neón Oceánico.
+- Se conserva la animación del punto, la cruz y el corazón.
+- Se mantiene el orden: ubicación, Telegram y WhatsApp.
+
+**Limpieza del pie de página:**
+- Se eliminó el bloque HTML .biofarma-direccion.
+- La dirección ya no aparece duplicada en el pie de página.
+- Los antiguos selectores CSS .biofarma-direccion permanecen
+  en templates/index.html y quedan pendientes de evaluación
+  para una futura limpieza, sin afectar esta implementación.
+
+**Integridad de otras funcionalidades:**
+- WhatsApp: conservado sin modificaciones.
+- Telegram: conservado sin modificaciones.
+- CSS principal: sin modificaciones en este cambio.
+- Diseño adaptable: conservado.
+
+**Publicación y verificación:**
+- Commit Git: 7348b06.
+- Rama: main.
+- GitHub: cambios enviados correctamente.
+- PythonAnywhere: actualización publicada y funcionamiento
+  comprobado en la página oficial.
+
+**Resultado:** botón flotante conectado a Google Maps,
+con ubicación central definitiva y sin dirección HTML duplicada
+en el pie de página.
