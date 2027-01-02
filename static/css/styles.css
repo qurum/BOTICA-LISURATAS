@@ -1260,3 +1260,24 @@ CSS
 @media (max-width: 760px) {
   .contact-floats .location-copy::after { font-size: 48px; }
 }
+
+/* CLIC AQUI A LOS LADOS */
+.contact-floats .location-float { padding: 0 76px; }
+.contact-floats .location-copy::before,
+.contact-floats .location-copy::after {
+  position: absolute; top: 50%; bottom: auto; transform: translateY(-50%);
+  display: block; font-size: 23px; font-weight: 900; line-height: 1; white-space: nowrap;
+  color: #0018c8; -webkit-text-stroke: 0; opacity: 1; pointer-events: none;
+}
+.contact-floats .location-copy::before { content: "CLIC"; left: 10px; right: auto; }
+.contact-floats .location-copy::after { content: "AQUÍ"; right: 10px; left: auto; }
+.contact-floats .location-copy strong,
+.contact-floats .location-copy small { text-shadow: none; }
+@media (max-width: 760px) {
+  .contact-floats .location-float { padding: 0 50px; }
+  .contact-floats .location-copy strong { font-size: 11px; }
+  .contact-floats .location-copy::before,
+  .contact-floats .location-copy::after { font-size: 15px; }
+  .contact-floats .location-copy::before { left: 6px; }
+  .contact-floats .location-copy::after { right: 6px; }
+}
