@@ -1528,3 +1528,16 @@ CSS
   .contact-floats .telegram-float { grid-column: 2; grid-row: 1; justify-self: end; }
   .contact-floats .whatsapp-float { grid-column: 2; grid-row: 2; justify-self: end; }
 }
+
+/* SELECTOR DE IDIOMAS */
+.bf-idiomas { position: fixed; top: 6px; left: 6px; z-index: 1000; }
+.bf-idiomas button { cursor: pointer; font-weight: 800; color: #fff; border: 2px solid #ffe600; }
+.bf-idiomas .bf-idioma-boton {
+  min-height: 42px; padding: 0 10px; border-radius: 24px; font-size: 17px;
+  background: linear-gradient(120deg, #7a00c8, #e6007e, #ff7a00); background-size: 300%;
+  animation: bfFlujo 6s linear infinite; box-shadow: 0 0 14px #e6007e;
+}
+.bf-idiomas div { margin-top: 6px; display: grid; gap: 5px; max-height: 75vh; overflow-y: auto; }
+.bf-idiomas div[hidden] { display: none; }
+.bf-idiomas div button { padding: 9px 14px; border-radius: 16px; text-align: left; background: linear-gradient(90deg, #3b0a75, #b80073); }
+@media (prefers-reduced-motion: reduce) { .bf-idiomas .bf-idioma-boton { animation: none; } }

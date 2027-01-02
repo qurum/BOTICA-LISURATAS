@@ -70,3 +70,7 @@ La versión de caché de cada recurso está en templates/index.html: revisarla a
 - Confirmar la apertura de WhatsApp y Telegram en celular.
 - index.html conserva estilos .biofarma-direccion que ya no tienen elemento: limpiar solo con autorización.
 - static/images/imagenes_ubicacion/ y static/images/gif images/ están reservados y no se publican.
+
+## Idiomas y video de fondo
+- static/js/idiomas.js: botón arriba a la izquierda (es, zh, en, de, pt, no, ja, nl). Cada texto nuevo debe añadirse a su diccionario. El pedido y sus mensajes siguen en español.
+- El fondo es static/videos/biofarma-fachada.mp4, creado con ffmpeg desde la foto de la fachada (y static/images/plaza.jpg si existe).

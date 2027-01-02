@@ -29,3 +29,5 @@ Una web de botica moderna, colorida, animada, rápida y fácil de usar, en tono 
 
 ## 6. Ideas futuras (no implementadas)
 Administración de productos, stock y precios, base de datos de pedidos, historial de clientes, panel administrativo, pagos en línea y estadísticas.
+
+- La web se puede ver en 8 idiomas y su video de fondo muestra la fachada de la botica.

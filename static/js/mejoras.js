@@ -403,7 +403,7 @@ function abrir() {
   panel.hidden = false;
 }
 
-const esAgregar = b => /^(consultar|agregar al pedido)$/i.test(b.textContent.trim());
+const esAgregar = b => b.classList.contains('product-consult') || /^(consultar|agregar al pedido)$/i.test(b.textContent.trim());
 document.querySelectorAll('button,a').forEach(b => { if (esAgregar(b)) b.textContent = 'Agregar al pedido'; });
 window.addEventListener('click', e => {
   const b = e.target.closest('button,a');

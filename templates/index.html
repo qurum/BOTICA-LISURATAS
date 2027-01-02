@@ -10,7 +10,7 @@
     >
     <title>Biofarma | Tu salud, nuestra prioridad</title>
 
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css', v=20) }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css', v=21) }}">
     <link rel="stylesheet" href="{{ url_for('static', filename='css/lightbox.css', v=2) }}">
     <script src="{{ url_for('static', filename='js/main.js', v=12) }}" defer></script>
     <script src="{{ url_for('static', filename='js/lightbox.js', v=3) }}" defer></script>
@@ -22,7 +22,7 @@
   <body>
     <div class="scroll-scene" aria-hidden="true">
       <video class="scroll-scene-video" muted playsinline preload="auto">
-        <source src="{{ url_for('static', filename='videos/biofarma-hero.mp4') }}" type="video/mp4">
+        <source src="{{ url_for('static', filename='videos/biofarma-fachada.mp4') }}" type="video/mp4">
       </video>
       <div class="scene-products">
         <div class="scene-product scene-product-one">
@@ -561,6 +561,7 @@ window.addEventListener('load', function () {
   });
 });
 </script>
-<script src="/static/js/mejoras.js?v=14" defer></script>
+<script src="/static/js/mejoras.js?v=15" defer></script>
+<script src="{{ url_for('static', filename='js/idiomas.js', v=1) }}" defer></script>
 </body>
 </html>
