@@ -165,6 +165,7 @@ document.querySelector("#current-year").textContent = String(new Date().getFullY
     var a = e.target.closest('a[href]'), app = a && enlaceDirecto(a.href);
     if (app) { e.preventDefault(); location.href = app; }
   }, true);
+  document.addEventListener('DOMContentLoaded', function () { document.querySelectorAll('a[href]').forEach(function (a) { var app = enlaceDirecto(a.href); if (app) { a.href = app; a.removeAttribute('target'); } }); });
   var abrir = window.open;
   window.open = function (destino) {
     var app = destino && enlaceDirecto(destino);
