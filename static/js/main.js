@@ -150,3 +150,20 @@ document.querySelector(".clear-filters").addEventListener("click", () => {
 
 filterProducts();
 document.querySelector("#current-year").textContent = String(new Date().getFullYear());
+
+// Abrir WhatsApp y Telegram directo en la app
+document.querySelectorAll('.whatsapp-float, .telegram-float').forEach(function (boton) {
+  boton.addEventListener('click', function (e) {
+    var url = new URL(boton.href), ruta = decodeURIComponent(url.pathname.slice(1)), app = '';
+    if (boton.classList.contains('whatsapp-float')) {
+      var numero = (url.searchParams.get('phone') || ruta).replace(/\D/g, '');
+      var texto = url.searchParams.get('text');
+      if (numero) app = 'whatsapp://send?phone=' + numero + (texto ? '&text=' + encodeURIComponent(texto) : '');
+    } else if (url.hostname === 't.me' && ruta) {
+      if (/^\+\d+$/.test(ruta)) app = 'tg://resolve?phone=' + ruta.slice(1);
+      else if (ruta.charAt(0) === '+') app = 'tg://join?invite=' + ruta.slice(1);
+      else app = 'tg://resolve?domain=' + ruta.split('/')[0];
+    }
+    if (app) { e.preventDefault(); window.location.href = app; }
+  });
+});
