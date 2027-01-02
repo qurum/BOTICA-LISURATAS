@@ -1281,3 +1281,94 @@ CSS
   .contact-floats .location-copy::before { left: 6px; }
   .contact-floats .location-copy::after { right: 6px; }
 }
+
+/* DISENO COLORIDO 2027 */
+/* Frases retiradas (main.js sigue usando estos elementos) */
+#results-count, #catalog-empty { display: none !important; }
+
+/* Lupa y carrito */
+.header-actions .search-toggle, .header-actions .cart-button {
+  background: linear-gradient(135deg, #0047ff, #00b8d9, #00a651); color: #fff;
+  border: 2px solid #fff; border-radius: 30px; box-shadow: 0 0 14px #00d5ff;
+}
+.header-actions .search-toggle svg { stroke: #fff; stroke-width: 2.6; animation: bfBuscar 2.4s ease-in-out infinite; }
+.header-actions .cart-button { background: linear-gradient(135deg, #e3001b, #ff7a00); box-shadow: 0 0 14px #ff7a00; }
+.header-actions .cart-button svg { stroke: #fff; stroke-width: 2.4; animation: bfBuscar 3s ease-in-out infinite; }
+.header-actions .cart-count { background: #ffe600; color: #000; font-weight: 900; }
+
+/* Tres rayas */
+.menu-toggle span { height: 4px; border-radius: 4px; background: #00d5ff; opacity: 1; box-shadow: 0 0 6px #00d5ff; }
+.menu-toggle span:nth-child(2) { background: #00e676; }
+.menu-toggle span:nth-child(3) { background: #ff3b4e; }
+
+/* Menu del celular */
+.mobile-nav.is-open { background: #071d34; gap: 10px; padding: 14px; }
+.mobile-nav a {
+  display: block; margin: 6px 0; padding: 14px; border-radius: 16px; text-align: center;
+  color: #fff; font-size: 16px; font-weight: 800; border: 2px solid #fff;
+  background: linear-gradient(90deg, #0047ff, #0093b8);
+}
+.mobile-nav a:nth-child(2) { background: linear-gradient(90deg, #00804a, #00a6a6); }
+.mobile-nav a:nth-child(3) { background: linear-gradient(90deg, #c4001a, #e85d00); }
+.mobile-nav a:nth-child(4) { background: linear-gradient(90deg, #6a00c4, #0047ff); }
+
+/* Cuadro de busqueda */
+.catalog .search-form {
+  border: 4px solid transparent; border-radius: 40px;
+  background: linear-gradient(#e6faff, #e6faff) padding-box,
+    conic-gradient(from var(--bf-giro), red, orange, yellow, #00c853, #00d5ff, #0047ff, #a100ff, red) border-box;
+  animation: bfArcoiris 5s linear infinite;
+}
+.catalog .search-form > svg { stroke: #0047ff; stroke-width: 2.8; animation: bfBuscar 2.4s ease-in-out infinite; }
+.catalog .search-form input { background: transparent; color: #06147a; font-weight: 700; caret-color: #e3001b; }
+.catalog .search-form input::placeholder { color: #7a00b8; opacity: 1; }
+.catalog .search-form button {
+  border: 0; border-radius: 30px; color: #fff; font-weight: 900; text-transform: uppercase;
+  background: linear-gradient(90deg, #0047ff, #c4001a, #00804a, #0047ff); background-size: 300%;
+  animation: bfFlujo 6s linear infinite;
+}
+
+/* Categorias */
+.catalog-filters .filter-chip {
+  --c: #0047ff; color: #fff; font-weight: 800; background: var(--c);
+  border: 2px solid #fff; box-shadow: 0 0 10px var(--c); transition: transform .2s;
+}
+.catalog-filters .filter-chip:nth-child(9n+2) { --c: #c4001a; }
+.catalog-filters .filter-chip:nth-child(9n+3) { --c: #b80073; }
+.catalog-filters .filter-chip:nth-child(9n+4) { --c: #7a1fd1; }
+.catalog-filters .filter-chip:nth-child(9n+5) { --c: #00737a; }
+.catalog-filters .filter-chip:nth-child(9n+6) { --c: #00804a; }
+.catalog-filters .filter-chip:nth-child(9n+7) { --c: #b34700; }
+.catalog-filters .filter-chip:nth-child(9n+8) { --c: #8a5a00; }
+.catalog-filters .filter-chip:nth-child(9n) { --c: #006699; }
+.catalog-filters .filter-chip:hover, .catalog-filters .filter-chip.is-active {
+  transform: translateY(-3px) scale(1.07); border-color: #ffe600; background: var(--c);
+}
+
+/* Agregar al pedido */
+.product-card .product-card-bottom { display: block; }
+.product-card .product-card-bottom button.product-consult {
+  display: block; width: 100%; min-height: 58px; margin: 10px 0 0; padding: 10px;
+  border: 4px solid transparent; border-radius: 30px; color: #9b0016;
+  font-size: 17px; font-weight: 900; text-transform: uppercase;
+  background: linear-gradient(#8fe3ff, #8fe3ff) padding-box,
+    conic-gradient(from var(--bf-giro), red, orange, yellow, #00c853, #00d5ff, #0047ff, #a100ff, red) border-box;
+  animation: bfArcoiris 4s linear infinite, bfLatido 3s ease-out infinite;
+}
+.product-card .product-card-bottom button.product-consult::before { content: "🛒 "; }
+
+@keyframes bfBuscar {
+  0%, 100% { transform: translate(0, 0) rotate(0); }
+  25% { transform: translate(3px, -2px) rotate(12deg); }
+  50% { transform: translate(0, 2px) scale(1.18); }
+  75% { transform: translate(-3px, -1px) rotate(-12deg); }
+}
+@keyframes bfFlujo { to { background-position: 300% 0; } }
+@keyframes bfLatido {
+  0% { box-shadow: 0 0 0 0 rgba(255, 40, 40, .7); }
+  60%, 100% { box-shadow: 0 0 0 14px rgba(255, 40, 40, 0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .header-actions svg, .catalog .search-form, .catalog .search-form > svg,
+  .catalog .search-form button, .product-card .product-card-bottom button.product-consult { animation: none !important; }
+}

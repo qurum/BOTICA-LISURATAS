@@ -1052,3 +1052,10 @@ Reemplaza el texto y diseño anteriores del botón location-float.
 Archivos: templates/index.html y static/css/styles.css (bloques finales; los posteriores sobrescriben a los anteriores).
 Caché: styles.css?v=13. mejoras.js sigue en v=14.
 Coordenadas, selector de mapas, WhatsApp y Telegram: sin cambios.
+
+## DISEÑO VIGENTE 2027 (no volver a la versión anterior)
+
+- Lupa, carrito, menú móvil, buscador, filtros y "Agregar al pedido" usan el bloque DISENO COLORIDO 2027 al final de styles.css.
+- Retirados por decisión del propietario: aviso de catálogo referencial, contador de resultados, mensaje de categoría vacía, texto de la galería, "Precio por confirmar", "Disponibilidad por confirmar" y "Consulta disponibilidad." en las tarjetas. No restaurarlos. Esto reemplaza la indicación anterior sobre mostrar el aviso de stock.
+- #results-count y #catalog-empty siguen en el HTML (ocultos) porque main.js los usa.
+- No crear archivos .bak; el historial está en Git.

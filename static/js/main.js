@@ -77,9 +77,6 @@ document.querySelector(".search-toggle").addEventListener("click", () => {
   window.setTimeout(() => searchInput.focus(), 350);
 });
 
-document.querySelector(".cart-button").addEventListener("click", () => {
-  showMessage("El carrito estará disponible cuando confirmemos precios y stock.");
-});
 
 function normalizeText(text) {
   return text.toLocaleLowerCase("es").normalize("NFD").replace(/\p{Diacritic}/gu, "");
