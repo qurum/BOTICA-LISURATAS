@@ -1463,3 +1463,17 @@ CSS
   .product-card .product-card-bottom button.product-consult::before,
   .product-card .product-card-bottom button.product-consult::after { animation: none !important; }
 }
+
+/* LETRAS NEON AGREGAR AL PEDIDO */
+.product-card .product-card-bottom button.product-consult {
+  color: #ff0018; -webkit-text-fill-color: #ff0018; font-weight: 900;
+  text-shadow: 1px 1px 0 #000, -1px 1px 0 #000, 1px -1px 0 #000, -1px -1px 0 #000, 3px 3px 3px #0008;
+  animation: bfArcoiris 4s linear infinite, bfSiete 14s linear infinite,
+    bfFondo 4s linear infinite, bfLetras 2s ease-out infinite, bfBorde 3s ease-in-out infinite;
+}
+@keyframes bfBorde {
+  0%, 40%, 100% { text-shadow: 1px 1px 0 #000, -1px 1px 0 #000, 1px -1px 0 #000, -1px -1px 0 #000,
+    3px 3px 3px #0008, 0 0 8px #ff0018; }
+  50%, 90% { text-shadow: 1px 1px 0 #fff, -1px 1px 0 #fff, 1px -1px 0 #fff, -1px -1px 0 #fff,
+    3px 3px 3px #0008, 0 0 8px #ff0018; }
+}
