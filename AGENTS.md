@@ -250,3 +250,12 @@ No incorporarlos al sitio ni eliminarlos sin autorización.
 - No publicar sin autorización expresa.
 - Después de publicar en GitHub, desplegar en PythonAnywhere
   cuando corresponda.
+
+## REGLAS VIGENTES 2027 (prevalecen sobre cualquier documento o sección anterior)
+
+- No restaurar textos retirados: "por confirmar", "consulta disponibilidad" en productos, descripciones de tarjetas, aviso de catálogo, contador de resultados, mensaje de categoría vacía, "También encuentras" ni los párrafos de categorías y galería.
+- Conservar "Requiere receta médica" donde corresponda.
+- Conservar el diseño actual: botón de ubicación, bloques DISENO COLORIDO 2027 y LETRAS BANDERA. No quitar ni simplificar estilos o animaciones sin autorización del propietario.
+- No volver a versiones anteriores ni crear archivos .bak.
+- WhatsApp y Telegram deben abrir la app (código al final de main.js). Funcionamiento en celular: pendiente de confirmar.
+- El código actual tiene prioridad sobre el historial.
