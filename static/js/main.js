@@ -153,9 +153,6 @@ document.querySelector("#current-year").textContent = String(new Date().getFullY
 
 // Abrir WhatsApp y Telegram directo en la app
 (function () {
-  var movil = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) ||
-    (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
-  if (!movil) return;
 
   function enlaceApp(destino) {
     var url;
