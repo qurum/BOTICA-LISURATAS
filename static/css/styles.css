@@ -1399,3 +1399,67 @@ CSS
   .bf-palabra .bf-letra, .service-content h3, .product-card-copy h3,
   .gallery-card figcaption, .service-label, .product-category { animation: none; }
 }
+
+/* CARRITO DE 7 COLORES */
+@property --bf-col { syntax: "<color>"; inherits: true; initial-value: #ff0000; }
+@property --bf-fondo { syntax: "<color>"; inherits: false; initial-value: #b6ff3b; }
+@property --bf-r { syntax: "<length>"; inherits: false; initial-value: 0px; }
+
+.product-card .product-card-bottom button.product-consult {
+  position: relative; overflow: hidden; isolation: isolate;
+  padding: 8px 8px 8px 96px; color: #1c0030; font-size: 15px;
+  background: linear-gradient(var(--bf-fondo), var(--bf-fondo)) padding-box,
+    conic-gradient(from var(--bf-giro), red, orange, yellow, #00c853, #00d5ff, #0047ff, #a100ff, red) border-box;
+  animation: bfArcoiris 4s linear infinite, bfSiete 14s linear infinite,
+    bfFondo 4s linear infinite, bfLetras 2s ease-out infinite;
+}
+.product-card .product-card-bottom button.product-consult::before {
+  content: ""; position: absolute; top: calc(50% - 15px); left: 62px; width: 30px; height: 30px;
+  background: var(--bf-col);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M1 3h3l3 12h11l3-9H6' fill='none' stroke='black' stroke-width='2.6' stroke-linejoin='round'/%3E%3Ccircle cx='9' cy='20' r='2'/%3E%3Ccircle cx='17' cy='20' r='2'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M1 3h3l3 12h11l3-9H6' fill='none' stroke='black' stroke-width='2.6' stroke-linejoin='round'/%3E%3Ccircle cx='9' cy='20' r='2'/%3E%3Ccircle cx='17' cy='20' r='2'/%3E%3C/svg%3E") center / contain no-repeat;
+  animation: bfPaseo 4s ease-in-out infinite;
+}
+.product-card .product-card-bottom button.product-consult::after {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: 0;
+  background: radial-gradient(circle at var(--bf-x, 23px) 50%,
+    transparent calc(var(--bf-r) - 30px), var(--bf-col) var(--bf-r), transparent calc(var(--bf-r) + 4px));
+  animation: bfExplosion 4s ease-out infinite;
+}
+/* 7 colores: cambia en cada vuelta */
+@keyframes bfSiete {
+  0%, 14.2% { --bf-col: #e60000; } 14.3%, 28.5% { --bf-col: #ff7a00; }
+  28.6%, 42.8% { --bf-col: #d9a800; } 42.9%, 57.1% { --bf-col: #008f39; }
+  57.2%, 71.3% { --bf-col: #0090c9; } 71.4%, 85.6% { --bf-col: #1438d6; }
+  85.7%, 100% { --bf-col: #8a00c2; }
+}
+@keyframes bfFondo {
+  0%, 47% { --bf-fondo: #b6ff3b; } 50%, 97% { --bf-fondo: #ff9ed2; } 100% { --bf-fondo: #b6ff3b; }
+}
+@keyframes bfPaseo {
+  0% { left: 62px; transform: scaleX(-1); }
+  38% { left: 8px; transform: scaleX(-1); }
+  44% { left: 8px; transform: translateY(-11px) scaleX(0) rotate(-20deg); }
+  50% { left: 8px; transform: scaleX(1); }
+  88% { left: 62px; transform: scaleX(1); }
+  94% { left: 62px; transform: translateY(-11px) scaleX(0) rotate(20deg); }
+  100% { left: 62px; transform: scaleX(-1); }
+}
+@keyframes bfExplosion {
+  0%, 37% { --bf-x: 23px; --bf-r: 0px; opacity: 0; }
+  39% { --bf-x: 23px; opacity: .8; }
+  49.8% { --bf-x: 23px; --bf-r: 340px; opacity: .5; }
+  50%, 87% { --bf-x: 77px; --bf-r: 0px; opacity: 0; }
+  89% { --bf-x: 77px; opacity: .8; }
+  99.8% { --bf-x: 77px; --bf-r: 340px; opacity: .5; }
+  100% { --bf-r: 0px; opacity: 0; }
+}
+@keyframes bfLetras {
+  0%, 74%, 100% { text-shadow: none; letter-spacing: 0; }
+  84% { text-shadow: 0 -3px 6px var(--bf-col), 0 0 2px #fff; letter-spacing: 1.5px; }
+  92% { text-shadow: 0 2px 4px var(--bf-col); letter-spacing: .5px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .product-card .product-card-bottom button.product-consult,
+  .product-card .product-card-bottom button.product-consult::before,
+  .product-card .product-card-bottom button.product-consult::after { animation: none !important; }
+}

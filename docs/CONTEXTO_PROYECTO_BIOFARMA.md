@@ -13,6 +13,8 @@ Atención las 24 horas. Coordenadas: -13.50910395, -72.52759765.
 - Tiene pedidos por WhatsApp y Telegram, visor de fotos y selector de mapas.
 - Se usa sobre todo desde el celular.
 
+- Los botones "Agregar al pedido" tienen un carrito animado de 7 colores.
+
 ## 3. Objetivo
 Una web de botica moderna, colorida, animada, rápida y fácil de usar, en tono positivo y sin frases de "por confirmar" o "falta actualizar".
 
