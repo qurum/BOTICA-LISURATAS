@@ -1520,3 +1520,11 @@ CSS
   .contact-floats .location-copy::before,
   .contact-floats .location-copy::after { animation: none; }
 }
+
+/* CELULAR: UBICACION AL NIVEL DE WHATSAPP */
+@media (max-width: 760px) {
+  .contact-floats { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; }
+  .contact-floats .location-float { grid-column: 1; grid-row: 1 / span 2; align-self: end; width: 100%; }
+  .contact-floats .telegram-float { grid-column: 2; grid-row: 1; justify-self: end; }
+  .contact-floats .whatsapp-float { grid-column: 2; grid-row: 2; justify-self: end; }
+}
