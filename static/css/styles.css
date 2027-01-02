@@ -1112,3 +1112,95 @@ CSS
         transition: none;
     }
 }
+
+/* BOTON UBICACION EXPLOSIVO */
+@property --bf-giro { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+@property --bf-onda { syntax: "<length>"; inherits: false; initial-value: 0px; }
+
+.contact-floats .location-float {
+  position: relative; isolation: isolate; box-sizing: border-box;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+  width: 360px; max-width: 100%; padding: 12px 14px;
+  border: 5px solid transparent; border-radius: 22px; text-align: center;
+  background:
+    radial-gradient(circle, #fff 45%, #d5f6ff 80%, #b9ecff) padding-box,
+    conic-gradient(from var(--bf-giro), red, orange, yellow, #00c853, #00d5ff, #0047ff, #a100ff, red) border-box;
+  animation: bfArcoiris 4s linear infinite;
+}
+.contact-floats .location-copy { display: contents; }
+.contact-floats .location-copy strong {
+  order: 1; font-size: 16px; line-height: 1.25; font-weight: 900; text-transform: uppercase;
+  color: #06147a; text-shadow: 0 0 2px #fff, 0 0 8px #4da3ff;
+}
+.contact-floats .location-copy small {
+  order: 3; font-size: 14px; font-weight: 800; color: #00663a; text-shadow: 0 0 3px #fff;
+}
+.contact-floats .location-pin {
+  order: 2; position: relative; width: 34px; height: 34px; flex: 0 0 34px;
+  background: none; border: 0; box-shadow: none;
+}
+.contact-floats .location-pin > span {
+  position: absolute; inset: 0; margin: auto; display: grid; place-items: center;
+  width: 34px; height: 34px; font-size: 30px; line-height: 1; color: #e3001b;
+  opacity: 0; animation: bfInchar 9s ease-in-out infinite;
+}
+.contact-floats .location-pin > .location-dot {
+  width: 18px; height: 18px; border-radius: 50%; background: #e3001b;
+}
+.contact-floats .location-pin > .location-cross { animation-delay: 3s; }
+.contact-floats .location-pin > .location-heart { animation-delay: 6s; }
+
+/* Onda: pasa por detras de las letras y termina en el borde */
+.contact-floats .location-float::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit;
+  pointer-events: none; opacity: 0;
+  background: radial-gradient(circle,
+    transparent calc(var(--bf-onda) - 35px),
+    rgba(255, 60, 60, .45) var(--bf-onda),
+    transparent calc(var(--bf-onda) + 6px));
+  animation: bfOnda 3s ease-out infinite;
+}
+/* Borde rojo, fuego y humo */
+.contact-floats .location-float::after {
+  content: ""; position: absolute; inset: -5px; border: 5px solid #ff001e;
+  border-radius: 22px; pointer-events: none; opacity: 0;
+  animation: bfImpacto 9s ease-in-out infinite;
+}
+
+@keyframes bfArcoiris { to { --bf-giro: 360deg; } }
+@keyframes bfInchar {
+  0% { opacity: 0; transform: scale(.6); }
+  3%, 9% { opacity: 1; transform: scale(1); }
+  12% { opacity: 1; transform: scale(1.8); filter: drop-shadow(0 0 10px #ff3b3b); }
+  16%, 31% { opacity: 1; transform: scale(1.1); }
+  33.3%, 100% { opacity: 0; transform: scale(.6); }
+}
+@keyframes bfOnda {
+  0%, 32% { --bf-onda: 0px; opacity: 0; }
+  36% { opacity: 1; }
+  70% { --bf-onda: 230px; opacity: 1; }
+  82%, 100% { --bf-onda: 250px; opacity: 0; }
+}
+@keyframes bfImpacto {
+  0%, 20%, 33%, 53%, 70%, 86%, 100% { opacity: 0; box-shadow: none; }
+  24%, 29%, 90%, 95% { opacity: 1; box-shadow: 0 0 16px 4px #ff001e; }
+  56% { opacity: 1; box-shadow: 0 0 10px 3px #ff2a00, 0 -6px 14px 3px #ff8c00, 0 -12px 20px 4px #8b1a1a88; }
+  60% { opacity: 1; box-shadow: 0 0 16px 5px #ff4500, 0 -12px 18px 5px #ffb000aa, 0 -26px 32px 8px #8b3a3a88; }
+  65% { opacity: .8; box-shadow: 0 0 8px 2px #d50000, 0 -18px 26px 4px #ff6a0066, 0 -40px 40px 12px #7a4a4a55; }
+}
+
+@media (max-width: 760px) {
+  .contact-floats { left: 14px; flex-wrap: wrap; justify-content: flex-end; }
+  .contact-floats .location-float { width: 100%; }
+  .contact-floats .location-copy strong { font-size: 14px; }
+  .contact-floats .location-copy small { font-size: 13px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .contact-floats .location-float,
+  .contact-floats .location-float::before,
+  .contact-floats .location-float::after,
+  .contact-floats .location-pin > span { animation: none; }
+  .contact-floats .location-pin > .location-dot { opacity: 1; }
+  .contact-floats .location-pin > .location-cross,
+  .contact-floats .location-pin > .location-heart { display: none; }
+}
