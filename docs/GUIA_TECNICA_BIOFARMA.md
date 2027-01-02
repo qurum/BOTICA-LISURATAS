@@ -1073,3 +1073,6 @@ Coordenadas, selector de mapas, WhatsApp y Telegram: sin cambios.
 - No volver a versiones anteriores ni crear archivos .bak.
 - WhatsApp y Telegram deben abrir la app (código al final de main.js). Funcionamiento en celular: pendiente de confirmar.
 - El código actual tiene prioridad sobre el historial.
+
+## PEDIDOS: DATOS VIGENTES
+El formulario pide nombre, dirección o referencia y teléfono (7 a 15 dígitos). El carrito (clave bf-pedido, en mejoras.js) permite agregar y quitar unidades. No eliminar estas funciones.

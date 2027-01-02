@@ -649,3 +649,6 @@ las animaciones y el sistema de pedidos.
 ## ACTUALIZACIÓN 01/01/2027: BOTÓN DE UBICACIÓN
 
 El botón flotante ahora dice "Encuéntranos frente a la Municipalidad de Mollepata", con nuevo diseño y "CLIC AQUÍ". Reemplaza la referencia del botón a la Plaza de Armas y Calle Ayacucho. Las coordenadas no cambiaron. Detalle en docs/GUIA_TECNICA_BIOFARMA.md.
+
+## ESTADO VIGENTE 2027
+Diseño colorido, botón de ubicación nuevo, títulos animados y textos sobrantes retirados. Las reglas están en AGENTS.md y prevalecen sobre el historial anterior. Apertura de apps de WhatsApp y Telegram en celular: pendiente de confirmar.

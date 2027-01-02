@@ -21,14 +21,9 @@ confirma existencias: consulta disponibilidad y presentaciones antes de comprar.
 
 Abre `http://127.0.0.1:5000` en tu navegador.
 
-## Despliegue en Render
+## Despliegue
 
-El repositorio incluye un `Procfile` para iniciar la aplicación con Gunicorn.
-Configura el servicio web para instalar dependencias desde `requirements.txt` y
-usa `gunicorn app:app` como comando de inicio.
-
-El catálogo está preparado para completar productos, presentaciones, precios y
-stock cuando se confirme el inventario. No requiere base de datos en esta primera etapa.
+La web se publica en PythonAnywhere: git pull origin main y luego Reload en la pestaña Web.
 
 ## Selector internacional de mapas
 
