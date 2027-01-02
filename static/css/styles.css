@@ -1541,3 +1541,7 @@ CSS
 .bf-idiomas div[hidden] { display: none; }
 .bf-idiomas div button { padding: 9px 14px; border-radius: 16px; text-align: left; background: linear-gradient(90deg, #3b0a75, #b80073); }
 @media (prefers-reduced-motion: reduce) { .bf-idiomas .bf-idioma-boton { animation: none; } }
+
+/* CLIC AQUI traducible */
+.contact-floats .location-copy::before { content: var(--bf-clic, "CLIC"); }
+.contact-floats .location-copy::after { content: var(--bf-aqui, "AQUÍ"); }
