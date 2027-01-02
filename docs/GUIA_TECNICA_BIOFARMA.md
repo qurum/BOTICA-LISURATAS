@@ -1061,3 +1061,6 @@ Coordenadas, selector de mapas, WhatsApp y Telegram: sin cambios.
 - No crear archivos .bak; el historial está en Git.
 
 - Las tarjetas de productos no muestran descripciones, solo "Requiere receta médica" cuando corresponde. No restaurarlas.
+
+- Retirados el bloque "También encuentras" y el párrafo de la sección de categorías. No restaurarlos.
+- Títulos con efecto bandera (main.js y bloque LETRAS BANDERA de styles.css).

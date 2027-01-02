@@ -170,3 +170,31 @@ document.querySelector("#current-year").textContent = String(new Date().getFullY
     return abrir.apply(window, arguments);
   };
 })();
+
+// Letras que flamean como bandera
+(function () {
+  document.querySelectorAll('.eyebrow, .section-heading h2, .catalog-top h2').forEach(function (titulo) {
+    titulo.setAttribute('aria-label', titulo.textContent.trim());
+    var caminante = document.createTreeWalker(titulo, NodeFilter.SHOW_TEXT), textos = [], n = 0;
+    while (caminante.nextNode()) textos.push(caminante.currentNode);
+    textos.forEach(function (nodo) {
+      var trozos = document.createDocumentFragment();
+      nodo.textContent.split(/(\s+)/).forEach(function (palabra) {
+        if (!palabra.trim()) { trozos.append(palabra); return; }
+        var grupo = document.createElement('span');
+        grupo.className = 'bf-palabra';
+        grupo.setAttribute('aria-hidden', 'true');
+        Array.from(palabra).forEach(function (letra) {
+          var s = document.createElement('span');
+          s.className = 'bf-letra';
+          s.textContent = letra;
+          s.style.animationDelay = (n * 0.08) + 's, ' + (n * 0.25) + 's';
+          n++;
+          grupo.append(s);
+        });
+        trozos.append(grupo);
+      });
+      nodo.replaceWith(trozos);
+    });
+  });
+})();

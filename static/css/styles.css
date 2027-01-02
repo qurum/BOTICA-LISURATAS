@@ -1372,3 +1372,30 @@ CSS
   .header-actions svg, .catalog .search-form, .catalog .search-form > svg,
   .catalog .search-form button, .product-card .product-card-bottom button.product-consult { animation: none !important; }
 }
+
+/* LETRAS BANDERA */
+.bf-palabra { display: inline-block; white-space: nowrap; }
+.bf-palabra .bf-letra {
+  display: inline-block; text-shadow: 1px 1px 0 #06142e, 0 0 6px #06142e66;
+  animation: bfBandera 1.8s ease-in-out infinite, bfColores 9s linear infinite;
+}
+@keyframes bfBandera {
+  0%, 100% { transform: translateY(0) rotate(0); }
+  25% { transform: translateY(-5px) rotate(-6deg); }
+  75% { transform: translateY(4px) rotate(6deg); }
+}
+@keyframes bfColores {
+  0%, 100% { color: #ff2d3f; }
+  20% { color: #ff8a00; }
+  40% { color: #00b84a; }
+  60% { color: #00b8e6; }
+  80% { color: #2f62ff; }
+}
+.service-content h3, .product-card-copy h3, .gallery-card figcaption { animation: bfBrillo 3s ease-in-out infinite; }
+.service-label, .product-category { display: inline-block; animation: bfRebote 2.6s ease-in-out infinite; }
+@keyframes bfBrillo { 50% { text-shadow: 0 0 10px #00d5ff, 0 0 3px #fff; } }
+@keyframes bfRebote { 50% { transform: translateY(-3px) scale(1.06); } }
+@media (prefers-reduced-motion: reduce) {
+  .bf-palabra .bf-letra, .service-content h3, .product-card-copy h3,
+  .gallery-card figcaption, .service-label, .product-category { animation: none; }
+}

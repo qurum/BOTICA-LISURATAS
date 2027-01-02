@@ -9,9 +9,9 @@
       content="Biofarma: medicamentos y productos de farmacia. Consulta disponibilidad y atención las 24 horas."
     >
     <title>Biofarma | Tu salud, nuestra prioridad</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css', v=14) }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css', v=15) }}">
     <link rel="stylesheet" href="{{ url_for('static', filename='css/lightbox.css', v=2) }}">
-    <script src="{{ url_for('static', filename='js/main.js', v=11) }}" defer></script>
+    <script src="{{ url_for('static', filename='js/main.js', v=12) }}" defer></script>
     <script src="{{ url_for('static', filename='js/lightbox.js', v=3) }}" defer></script>
     <style>
     .product-visual-symbol { font-size: 3.2rem; line-height: 1; display: block; }
@@ -239,10 +239,6 @@
           </article>
 
         </div>
-        <div class="service-assortment">
-          <h3>También encuentras</h3>
-          <p>Consulta disponibilidad de medicamentos, perfumería, cuidado personal, vitaminas, suplementos, productos para mamá y bebé, equipos médicos y artículos de salud familiar.</p>
-        </div>
       </section>
 
       <section class="categories section-wrap" id="categorias">
@@ -251,7 +247,6 @@
             <span class="eyebrow">PRODUCTOS DE BOTICA</span>
             <h2>Explora nuestras <span>categorías</span></h2>
           </div>
-          <p>Medicamentos, cuidado bucal, cuidado personal y otros productos de farmacia. Consulta por marcas y disponibilidad.</p>
         </div>
         <div class="category-grid">
           {% for category in categories %}
