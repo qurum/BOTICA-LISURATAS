@@ -1,6 +1,6 @@
 (function () {
   var idiomas = [['es','🇵🇪','Español'],['zh','🇨🇳','中文'],['en','🇬🇧','English'],['de','🇩🇪','Deutsch'],
-    ['pt','🇵🇹','Português'],['no','🇳🇴','Norsk'],['ja','🇯🇵','日本語'],['nl','🇳🇱','Nederlands'],['ru','🇷🇺','Русский']];
+    ['pt','🇵🇹','Português'],['no','🇳🇴','Norsk'],['ja','🇯🇵','日本語'],['nl','🇳🇱','Nederlands'],['ru','🇷🇺','Русский'],['ko','🇰🇷','한국어'],['pl','🇵🇱','Polski'],['sv','🇸🇪','Svenska'],['da','🇩🇰','Dansk'],['is','🇮🇸','Íslenska']];
   // Orden: zh|en|de|pt|no|ja|nl
   var T = {
     'Inicio':'首页|Home|Start|Início|Hjem|ホーム|Home',
@@ -214,6 +214,57 @@ Cerrar=Закрыть
 Cómo llegar=Как добраться
 Introduce un teléfono válido de entre 7 y 15 dígitos.=Введите номер из 7–15 цифр.
 Pulsa enviar en el chat. Si sale vacío, pega el mensaje copiado.=Нажмите «Отправить». Если пусто, вставьте скопированный текст.`.split('\n').forEach(function (l) { var p = l.split('='), v = mapa[clave(p[0])]; if (v) v[7] = p[1]; });
+  // ko|pl|sv|da|is (lo no traducido sale en ingles)
+  Object.keys(mapa).forEach(function (k) { for (var j = 8; j < 13; j++) mapa[k][j] = mapa[k][1]; });
+  `Inicio|홈|Start|Hem|Hjem|Heim
+Servicios|서비스|Usługi|Tjänster|Tjenester|Þjónusta
+Categorías|카테고리|Kategorie|Kategorier|Kategorier|Flokkar
+La botica|약국|Apteka|Apoteket|Apoteket|Apótekið
+Atención las 24 horas|24시간 운영|Czynne całą dobę|Öppet dygnet runt|Døgnåbent|Opið allan sólarhringinn
+Tu salud, nuestra prioridad.|당신의 건강이 우선입니다.|Twoje zdrowie to nasz priorytet.|Din hälsa, vår prioritet.|Dit helbred, vores prioritet.|Heilsan þín er í forgangi.
+Tu salud, nuestra prioridad|당신의 건강이 우선|Twoje zdrowie najważniejsze|Din hälsa först|Dit helbred først|Heilsan fyrst
+TU BOTICA DE CONFIANZA|믿을 수 있는 약국|TWOJA ZAUFANA APTEKA|DITT PÅLITLIGA APOTEK|DIT TRYGGE APOTEK|APÓTEKIÐ SEM ÞÚ TREYSTIR
+Explorar categorías|카테고리 보기|Zobacz kategorie|Se kategorier|Se kategorier|Skoða flokka
+SERVICIOS DE LA BOTICA|약국 서비스|USŁUGI APTEKI|APOTEKETS TJÄNSTER|APOTEKETS TJENESTER|ÞJÓNUSTA APÓTEKSINS
+Estamos para ayudarte|도와드리겠습니다|Chętnie pomożemy|Vi hjälper dig|Vi hjælper dig|Við aðstoðum þig
+Delivery|배달|Dostawa|Hemleverans|Levering|Heimsending
+Emergencias|응급|Nagłe przypadki|Akut hjälp|Akut hjælp|Neyðartilvik
+Ofertas del mes|이달의 할인|Oferty miesiąca|Månadens erbjudanden|Månedens tilbud|Tilboð mánaðarins
+NOVEDADES|새 소식|NOWOŚCI|NYHETER|NYHEDER|NÝTT
+Consultar ofertas|할인 문의|Zapytaj o oferty|Fråga om erbjudanden|Spørg om tilbud|Spyrja um tilboð
+Consultar delivery|배달 문의|Zapytaj o dostawę|Fråga om leverans|Spørg om levering|Spyrja um heimsendingu
+Explora nuestras categorías|카테고리 둘러보기|Nasze kategorie|Våra kategorier|Vores kategorier|Flokkarnir okkar
+MEDICAMENTOS Y CUIDADO PERSONAL|의약품 및 개인 관리|LEKI I HIGIENA|LÄKEMEDEL OCH HUDVÅRD|MEDICIN OG PLEJE|LYF OG UMHIRÐA
+Productos para ti|추천 상품|Produkty dla ciebie|Produkter för dig|Varer til dig|Vörur fyrir þig
+Buscar|검색|Szukaj|Sök|Søg|Leita
+¿Qué estás buscando?|무엇을 찾으세요?|Czego szukasz?|Vad söker du?|Hvad leder du efter?|Að hverju leitar þú?
+Todos|전체|Wszystkie|Alla|Alle|Allt
+Medicamentos|의약품|Leki|Läkemedel|Medicin|Lyf
+Perfumería|향수|Perfumeria|Parfym|Parfume|Ilmvötn
+Cosméticos|화장품|Kosmetyki|Kosmetik|Kosmetik|Snyrtivörur
+Cuidado personal|개인 관리|Higiena osobista|Personvård|Personlig pleje|Líkamsumhirða
+Suplementos|영양제|Suplementy|Kosttillskott|Kosttilskud|Fæðubótarefni
+Accesorios|액세서리|Akcesoria|Tillbehör|Tilbehør|Fylgihlutir
+Bebidas energizantes|에너지 음료|Napoje energetyczne|Energidrycker|Energidrikke|Orkudrykkir
+Cuidado bucal|구강 관리|Higiena jamy ustnej|Munvård|Mundpleje|Munnhirða
+Agregar al pedido|주문 담기|Do zamówienia|Lägg till|Læg i ordren|Bæta í pöntun
+AGREGAR AL PEDIDO|주문 담기|DO ZAMÓWIENIA|LÄGG TILL|LÆG I ORDREN|BÆTA Í PÖNTUN
+Requiere receta médica|처방전 필요|Na receptę|Receptbelagd|Receptpligtig|Lyfseðilsskylt
+Encuéntranos frente a la Municipalidad de Mollepata|모예파타 시청 맞은편|Naprzeciw urzędu w Mollepata|Mittemot stadshuset i Mollepata|Over for rådhuset i Mollepata|Á móti ráðhúsinu í Mollepata
+Confirma tu pedido|주문 확인|Potwierdź zamówienie|Bekräfta beställningen|Bekræft ordren|Staðfestu pöntunina
+Ver mi pedido|내 주문 보기|Moje zamówienie|Min beställning|Min ordre|Pöntunin mín
+Quitar uno|하나 빼기|Usuń jeden|Ta bort en|Fjern en|Fjarlægja eitt
+Agregar uno|하나 추가|Dodaj jeden|Lägg till en|Tilføj en|Bæta við einu
+Tu nombre completo|성명|Imię i nazwisko|Fullständigt namn|Fulde navn|Fullt nafn
+Dirección o referencia|주소 또는 위치 설명|Adres lub punkt orientacyjny|Adress eller riktmärke|Adresse eller kendetegn|Heimilisfang eða kennileiti
+Teléfono de contacto para llamadas|연락처 전화번호|Telefon kontaktowy|Telefonnummer|Telefonnummer|Símanúmer
+Confirmar por WhatsApp|WhatsApp로 확인|Potwierdź przez WhatsApp|Bekräfta via WhatsApp|Bekræft via WhatsApp|Staðfesta á WhatsApp
+Confirmar por Telegram|Telegram으로 확인|Potwierdź przez Telegram|Bekräfta via Telegram|Bekræft via Telegram|Staðfesta á Telegram
+Cerrar|닫기|Zamknij|Stäng|Luk|Loka
+Cómo llegar|길찾기|Jak dojechać|Vägbeskrivning|Find vej|Leiðarlýsing
+Mapas del mundo|세계 지도|Mapy świata|Världskartor|Verdenskort|Heimskort
+Selecciona una región o categoría.|지역 또는 카테고리를 선택하세요.|Wybierz region lub kategorię.|Välj region eller kategori.|Vælg region eller kategori.|Veldu svæði eða flokk.
+Volver al directorio|목록으로|Wróć do listy|Tillbaka|Tilbage|Til baka`.split('\n').forEach(function (l) { var p = l.split('|'), v = mapa[clave(p[0])]; if (v) p.slice(1).forEach(function (t, j) { v[8 + j] = t; }); });
   var cambios = [], actual = -1;
 
   function nodoTexto(nodo) {
@@ -245,7 +296,7 @@ Pulsa enviar en el chat. Si sale vacío, pega el mensaje copiado.=Нажмите
     actual = idiomas.findIndex(function (x) { return x[0] === codigo; }) - 1;
     document.documentElement.lang = codigo;
     var raiz = document.documentElement.style;
-    var clic = ['点击|这里', 'CLICK|HERE', 'HIER|KLICKEN', 'CLIQUE|AQUI', 'KLIKK|HER', 'ここを|クリック', 'KLIK|HIER', 'НАЖМИТЕ|СЮДА'][actual];
+    var clic = ['点击|这里', 'CLICK|HERE', 'HIER|KLICKEN', 'CLIQUE|AQUI', 'KLIKK|HER', 'ここを|クリック', 'KLIK|HIER', 'НАЖМИТЕ|СЮДА', '여기를|클릭', 'KLIKNIJ|TUTAJ', 'KLICKA|HÄR', 'KLIK|HER', 'SMELLTU|HÉR'][actual];
     ['--bf-clic', '--bf-aqui'].forEach(function (nombre, j) {
       if (clic) raiz.setProperty(nombre, '"' + clic.split('|')[j] + '"'); else raiz.removeProperty(nombre);
     });
