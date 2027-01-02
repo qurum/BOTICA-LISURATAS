@@ -462,8 +462,8 @@ mapaDialog.innerHTML = `
     <button type="button" class="bf-map-back" hidden>← Volver al directorio</button>
     <div class="bf-map-options"></div>
     <p class="bf-map-address">
-      Frente a la Plaza de Armas de Mollepata.<br>
-      Calle Ayacucho · Anta · Cusco · Perú
+      Frente a la Municipalidad de Mollepata.<br>
+      Mollepata · Anta · Cusco · Perú
     </p>
   </div>
 `;

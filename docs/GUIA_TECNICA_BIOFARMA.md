@@ -75,3 +75,4 @@ La versión de caché de cada recurso está en templates/index.html: revisarla a
 - static/js/idiomas.js: botón arriba a la izquierda (es, zh, en, de, pt, no, ja, nl). Cada texto nuevo debe añadirse a su diccionario. El pedido y sus mensajes siguen en español.
 - El fondo es static/videos/biofarma-fachada.mp4, creado con ffmpeg desde la foto de la fachada (y static/images/plaza.jpg si existe).
 - idiomas.js traduce por coincidencia exacta del texto en español, también lo que se crea después. Los nombres de productos y el mensaje del pedido quedan en español.
+- Idiomas: se añadió ruso; se traducen también selector de mapas, carrito y visor. El pie de foto del visor se oculta fuera del español.

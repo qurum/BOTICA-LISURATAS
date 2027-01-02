@@ -1,6 +1,6 @@
 (function () {
   var idiomas = [['es','🇵🇪','Español'],['zh','🇨🇳','中文'],['en','🇬🇧','English'],['de','🇩🇪','Deutsch'],
-    ['pt','🇵🇹','Português'],['no','🇳🇴','Norsk'],['ja','🇯🇵','日本語'],['nl','🇳🇱','Nederlands']];
+    ['pt','🇵🇹','Português'],['no','🇳🇴','Norsk'],['ja','🇯🇵','日本語'],['nl','🇳🇱','Nederlands'],['ru','🇷🇺','Русский']];
   // Orden: zh|en|de|pt|no|ja|nl
   var T = {
     'Inicio':'首页|Home|Start|Início|Hjem|ホーム|Home',
@@ -89,6 +89,131 @@
   function clave(t) { return t.replace(/\s+/g, ''); }
   var mapa = {};
   Object.keys(T).forEach(function (k) { mapa[clave(k)] = T[k].split('|'); });
+  `Mapas del mundo|世界地图|World maps|Weltkarten|Mapas do mundo|Verdenskart|世界の地図|Wereldkaarten|Карты мира
+Selecciona una región o categoría.|请选择地区或类别。|Choose a region or category.|Region oder Kategorie wählen.|Escolha uma região ou categoria.|Velg region eller kategori.|地域かカテゴリーを選択。|Kies een regio of categorie.|Выберите регион или категорию.
+Volver al directorio|返回目录|Back to list|Zurück zur Liste|Voltar à lista|Tilbake|一覧に戻る|Terug naar lijst|Назад к списку
+Frente a la Municipalidad de Mollepata.|莫耶帕塔市政府对面。|Opposite Mollepata Town Hall.|Gegenüber dem Rathaus Mollepata.|Em frente à Câmara de Mollepata.|Vis-à-vis rådhuset i Mollepata.|モジェパタ市役所の向かい。|Tegenover het gemeentehuis.|Напротив мэрии Мольепаты.
+América|美洲|Americas|Amerika|Américas|Amerika|南北アメリカ|Amerika|Америка
+Norte, Centro y Sudamérica|北美、中美和南美|North, Central and South|Nord-, Mittel- und Südamerika|Norte, Centro e Sul|Nord-, Mellom- og Sør|北米・中米・南米|Noord, Midden en Zuid|Северная, Центральная и Южная
+Rusia|俄罗斯|Russia|Russland|Rússia|Russland|ロシア|Rusland|Россия
+Servicios cartográficos rusos|俄罗斯地图服务|Russian map services|Russische Kartendienste|Serviços russos|Russiske karttjenester|ロシアの地図|Russische kaartdiensten|Российские картографические сервисы
+China|中国|China|China|China|Kina|中国|China|Китай
+Plataformas cartográficas chinas|中国地图平台|Chinese map platforms|Chinesische Kartendienste|Plataformas chinesas|Kinesiske karttjenester|中国の地図|Chinese kaartdiensten|Китайские картографические сервисы
+Europa|欧洲|Europe|Europa|Europa|Europa|ヨーロッパ|Europa|Европа
+Alternativas europeas|欧洲替代方案|European options|Europäische Alternativen|Alternativas europeias|Europeiske valg|欧州の選択肢|Europese opties|Европейские альтернативы
+Internacionales|国际|International|International|Internacionais|Internasjonale|国際|Internationaal|Международные
+Servicios con alcance mundial|全球服务|Worldwide services|Weltweite Dienste|Serviços mundiais|Globale tjenester|世界対応|Wereldwijde diensten|Всемирные сервисы
+Código abierto|开源|Open source|Open Source|Código aberto|Åpen kildekode|オープンソース|Open source|Открытый код
+Alternativas comunitarias|社区方案|Community options|Community-Alternativen|Opções comunitárias|Fellesskapsvalg|コミュニティ版|Community-opties|Общественные проекты
+Privacidad|隐私|Privacy|Datenschutz|Privacidade|Personvern|プライバシー|Privacy|Конфиденциальность
+Opciones con menor dependencia de grandes plataformas|减少依赖大型平台|Less reliance on big platforms|Weniger Abhängigkeit von Konzernen|Menos dependência de grandes plataformas|Mindre avhengig av store plattformer|大手への依存が少ない|Minder afhankelijk van grote platforms|Меньше зависимости от крупных платформ
+Navegación internacional|国际导航|Global navigation|Weltweite Navigation|Navegação internacional|Global navigasjon|国際ナビ|Wereldwijde navigatie|Международная навигация
+iPhone y iPad|iPhone和iPad|iPhone and iPad|iPhone und iPad|iPhone e iPad|iPhone og iPad|iPhoneとiPad|iPhone en iPad|iPhone и iPad
+Tráfico y navegación|路况与导航|Traffic and navigation|Verkehr und Navigation|Trânsito e navegação|Trafikk og navigasjon|渋滞とナビ|Verkeer en navigatie|Пробки и навигация
+Cartografía internacional|国际地图|International maps|Internationale Karten|Cartografia internacional|Internasjonale kart|国際地図|Internationale kaarten|Международные карты
+Mapa y navegación|地图与导航|Map and navigation|Karte und Navigation|Mapa e navegação|Kart og navigasjon|地図とナビ|Kaart en navigatie|Карта и навигация
+Mapas y navegación|地图与导航|Maps and navigation|Karten und Navigation|Mapas e navegação|Kart og navigasjon|地図とナビ|Kaarten en navigatie|Карты и навигация
+Mapas urbanos y directorios|城市地图与黄页|City maps and directories|Stadtpläne und Verzeichnisse|Mapas urbanos e guias|Bykart og kataloger|街の地図と案内|Stadskaarten en gidsen|Городские карты и справочник
+Gaode Maps · Coordenadas WGS84|高德地图 · WGS84|Gaode Maps · WGS84|Gaode Maps · WGS84|Gaode Maps · WGS84|Gaode Maps · WGS84|高徳地図 · WGS84|Gaode Maps · WGS84|Gaode Maps · WGS84
+Búsqueda por dirección|按地址搜索|Search by address|Suche nach Adresse|Pesquisa por endereço|Adressesøk|住所検索|Zoeken op adres|Поиск по адресу
+Mapas y rutas|地图与路线|Maps and routes|Karten und Routen|Mapas e rotas|Kart og ruter|地図とルート|Kaarten en routes|Карты и маршруты
+Mapa colaborativo mundial|全球协作地图|Collaborative world map|Gemeinschafts-Weltkarte|Mapa colaborativo|Dugnadsbasert verdenskart|共同編集の世界地図|Gezamenlijke wereldkaart|Народная карта мира
+Mapas del dispositivo|设备地图|Device maps|Karten-App des Geräts|Mapas do aparelho|Enhetens kart|端末の地図|Kaarten van toestel|Карты устройства
+Aplicación compatible instalada|已安装的兼容应用|Installed compatible app|Installierte App|Aplicação instalada|Installert app|対応アプリ|Geïnstalleerde app|Установленное приложение
+Proyecto cartográfico abierto|开放地图项目|Open map project|Offenes Kartenprojekt|Projeto aberto|Åpent kartprosjekt|オープン地図|Open kaartproject|Открытый картографический проект
+Mapa BIOFARMA · Enlace oficial|BIOFARMA地图 · 官方链接|BIOFARMA map · Official link|BIOFARMA-Karte · Offizieller Link|Mapa BIOFARMA · Ligação oficial|BIOFARMA-kart · Offisiell lenke|BIOFARMA地図 · 公式|BIOFARMA-kaart · Officiële link|Карта BIOFARMA · Официальная ссылка
+Navegación basada en OpenStreetMap|基于OpenStreetMap的导航|OpenStreetMap-based navigation|Navigation mit OpenStreetMap|Navegação com OpenStreetMap|Navigasjon med OpenStreetMap|OpenStreetMapベースのナビ|Navigatie met OpenStreetMap|Навигация на OpenStreetMap
+Abrir mediante mapas compatibles|用兼容地图打开|Open with a compatible map app|Mit kompatibler App öffnen|Abrir com app compatível|Åpne med kompatibel kartapp|対応地図アプリで開く|Openen met geschikte app|Открыть в совместимых картах
+Control de mapas y datos locales|本地地图与数据|Local maps and data|Lokale Karten und Daten|Mapas e dados locais|Lokale kart og data|端末内の地図データ|Lokale kaarten en data|Локальные карты и данные
+Consulta cartográfica abierta|开放地图查询|Open map lookup|Offene Kartensuche|Consulta aberta|Åpent kartoppslag|オープン地図検索|Open kaart raadplegen|Открытые карты
+Confirma tu pedido|确认订单|Confirm your order|Bestellung bestätigen|Confirme o pedido|Bekreft bestillingen|注文の確認|Bevestig uw bestelling|Подтвердите заказ
+Quitar uno|减一|Remove one|Eins entfernen|Retirar um|Fjern en|1つ減らす|Eén minder|Убрать один
+Agregar uno|加一|Add one|Eins mehr|Adicionar um|Legg til en|1つ増やす|Eén meer|Добавить один
+Tu nombre completo|您的全名|Your full name|Ihr vollständiger Name|O seu nome completo|Fullt navn|お名前（フルネーム）|Uw volledige naam|Ваше полное имя
+Dirección o referencia|地址或参照物|Address or landmark|Adresse oder Orientierung|Morada ou referência|Adresse eller kjennemerke|住所または目印|Adres of herkenningspunt|Адрес или ориентир
+Teléfono de contacto para llamadas|联系电话|Contact phone|Telefonnummer|Telefone de contacto|Telefonnummer|連絡先電話番号|Telefoonnummer|Контактный телефон
+Agrega al menos un producto.|请至少添加一件商品。|Add at least one product.|Mindestens ein Produkt hinzufügen.|Adicione pelo menos um produto.|Legg til minst én vare.|商品を1つ以上追加してください。|Voeg minstens één product toe.|Добавьте хотя бы один товар.
+Completa tu nombre, dirección y teléfono de contacto.|请填写姓名、地址和电话。|Enter your name, address and phone.|Name, Adresse und Telefon ausfüllen.|Preencha nome, morada e telefone.|Fyll ut navn, adresse og telefon.|名前・住所・電話を入力してください。|Vul naam, adres en telefoon in.|Укажите имя, адрес и телефон.
+AGREGAR AL PEDIDO|加入订单|ADD TO ORDER|ZUR BESTELLUNG|ADICIONAR AO PEDIDO|LEGG I BESTILLING|注文に追加|TOEVOEGEN|В ЗАКАЗ`.split('\n').forEach(function (l) { var p = l.split('|'); mapa[clave(p[0])] = p.slice(1); });
+  `Inicio=Главная
+Servicios=Услуги
+Categorías=Категории
+La botica=Аптека
+Atención las 24 horas=Круглосуточно
+TU BOTICA DE CONFIANZA=ВАША НАДЁЖНАЯ АПТЕКА
+Tu salud, nuestra prioridad.=Ваше здоровье — наш приоритет.
+Tu salud, nuestra prioridad=Ваше здоровье — наш приоритет
+Explorar categorías=Смотреть категории
+SERVICIOS DE LA BOTICA=УСЛУГИ АПТЕКИ
+Estamos para ayudarte=Мы готовы помочь
+Delivery=Доставка
+Emergencias=Экстренная помощь
+Atención farmacéutica=Консультация фармацевта
+Ofertas del mes=Акции месяца
+PRODUCTOS DE BOTICA=АПТЕЧНЫЕ ТОВАРЫ
+Explora nuestras categorías=Наши категории
+MEDICAMENTOS Y CUIDADO PERSONAL=ЛЕКАРСТВА И УХОД
+Productos para ti=Товары для вас
+Buscar=Найти
+Todos=Все
+Medicamentos=Лекарства
+Perfumería=Парфюмерия
+Cosméticos=Косметика
+Cuidado personal=Личная гигиена
+Suplementos=Добавки
+Accesorios=Аксессуары
+Bebidas energizantes=Энергетики
+Cuidado bucal=Уход за полостью рта
+Agregar al pedido=В заказ
+Requiere receta médica=По рецепту
+Nuestra botica=Наша аптека
+Encuéntranos frente a la Municipalidad de Mollepata=Мы напротив мэрии Мольепаты
+¿Qué estás buscando?=Что вы ищете?
+Mi carrito=Корзина
+Medicamentos y productos de farmacia para tu día a día. Consulta por WhatsApp la disponibilidad y presentación.=Лекарства и аптечные товары на каждый день. Наличие уточняйте в WhatsApp.
+Medicamentos y productos de farmacia=Лекарства и аптечные товары
+BIOFARMA · 24 HORAS=BIOFARMA · 24 ЧАСА
+Atención 24 horas=Работаем круглосуточно
+Estamos para atenderte=Мы рады помочь
+Variedad para tu salud=Всё для здоровья
+Medicamentos y suplementos=Лекарства и добавки
+Perfumería y cosméticos=Парфюмерия и косметика
+Además de productos para tu salud, encuentra servicios útiles para ti y tu familia. Consulta disponibilidad y cobertura por WhatsApp.=Кроме товаров для здоровья есть полезные услуги для семьи. Уточняйте в WhatsApp.
+OPERACIONES Y PAGOS=ОПЕРАЦИИ И ПЛАТЕЖИ
+Agente BCP, Yape y Plin=Агент BCP, Yape и Plin
+Realiza tus operaciones y pagos en la botica.=Операции и платежи в аптеке.
+PAGOS DE SERVICIOS=ОПЛАТА УСЛУГ
+Agua, luz, internet y teléfono=Вода, свет, интернет и телефон
+Paga tus servicios básicos y consulta por recargas telefónicas.=Оплата коммунальных услуг и пополнение телефона.
+A TU DOMICILIO=НА ДОМ
+Consulta por WhatsApp la cobertura y disponibilidad.=Зону доставки уточняйте в WhatsApp.
+Consultar delivery=Узнать о доставке
+CUIDAMOS TU SALUD=ЗАБОТИМСЯ О ЗДОРОВЬЕ
+Atención y orientación farmacéutica para tus consultas.=Консультации фармацевта по вашим вопросам.
+ATENCIÓN LAS 24 HORAS=КРУГЛОСУТОЧНО
+Comunícate con la botica al=Телефон аптеки:
+Llamar ahora=Позвонить
+Llamar:=Телефон:
+Emergencias:=Экстренно:
+Escribir por Telegram=Написать в Telegram
+NOVEDADES=НОВИНКИ
+Escríbenos para consultar las ofertas vigentes.=Напишите нам, чтобы узнать акции.
+Consultar ofertas=Узнать акции
+PRODUCTOS DE LA BOTICA=НАШИ ТОВАРЫ
+Fachada de Biofarma=Фасад Biofarma
+Productos de farmacia y cuidado personal=Аптечные товары и уход
+Variedad en nuestros estantes=Широкий выбор
+SOMOS BIOFARMA=МЫ — BIOFARMA
+Medicamentos y productos de farmacia. Consulta la disponibilidad de cada producto; algunos pueden requerir receta médica.=Лекарства и аптечные товары. Наличие уточняйте; некоторые отпускаются по рецепту.
+Biofarma. Atención las 24 horas.=Biofarma. Круглосуточно.
+Volver arriba=Наверх
+Ver mi pedido=Мой заказ
+Confirmar por WhatsApp=Подтвердить в WhatsApp
+Confirmar por Telegram=Подтвердить в Telegram
+Cerrar=Закрыть
+Cómo llegar=Как добраться
+Introduce un teléfono válido de entre 7 y 15 dígitos.=Введите номер из 7–15 цифр.
+Pulsa enviar en el chat. Si sale vacío, pega el mensaje copiado.=Нажмите «Отправить». Если пусто, вставьте скопированный текст.`.split('\n').forEach(function (l) { var p = l.split('='), v = mapa[clave(p[0])]; if (v) v[7] = p[1]; });
   var cambios = [], actual = -1;
 
   function nodoTexto(nodo) {
@@ -120,7 +245,7 @@
     actual = idiomas.findIndex(function (x) { return x[0] === codigo; }) - 1;
     document.documentElement.lang = codigo;
     var raiz = document.documentElement.style;
-    var clic = ['点击|这里', 'CLICK|HERE', 'HIER|KLICKEN', 'CLIQUE|AQUI', 'KLIKK|HER', 'ここを|クリック', 'KLIK|HIER'][actual];
+    var clic = ['点击|这里', 'CLICK|HERE', 'HIER|KLICKEN', 'CLIQUE|AQUI', 'KLIKK|HER', 'ここを|クリック', 'KLIK|HIER', 'НАЖМИТЕ|СЮДА'][actual];
     ['--bf-clic', '--bf-aqui'].forEach(function (nombre, j) {
       if (clic) raiz.setProperty(nombre, '"' + clic.split('|')[j] + '"'); else raiz.removeProperty(nombre);
     });
