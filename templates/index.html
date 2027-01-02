@@ -308,7 +308,7 @@
             <div class="product-card-copy">
               <span class="product-category">{{ product.category_label }}</span>
               <h3>{{ product.name }}</h3>
-              <p>{{ product.description | replace("Consulta disponibilidad.", "") }}</p>
+              {% if 'receta' in product.description | lower %}<p>Requiere receta médica</p>{% endif %}
               <div class="product-card-bottom">
                 <button class="product-consult" type="button">Consultar</button>
               </div>

@@ -1059,3 +1059,5 @@ Coordenadas, selector de mapas, WhatsApp y Telegram: sin cambios.
 - Retirados por decisión del propietario: aviso de catálogo referencial, contador de resultados, mensaje de categoría vacía, texto de la galería, "Precio por confirmar", "Disponibilidad por confirmar" y "Consulta disponibilidad." en las tarjetas. No restaurarlos. Esto reemplaza la indicación anterior sobre mostrar el aviso de stock.
 - #results-count y #catalog-empty siguen en el HTML (ocultos) porque main.js los usa.
 - No crear archivos .bak; el historial está en Git.
+
+- Las tarjetas de productos no muestran descripciones, solo "Requiere receta médica" cuando corresponde. No restaurarlas.
