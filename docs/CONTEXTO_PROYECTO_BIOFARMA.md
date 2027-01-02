@@ -645,3 +645,7 @@ Conservar los directorios, coordenadas y enlaces.
 Comprobar los enlaces antes de modificarlos.
 No reemplazar mejoras.js completo porque también gestiona
 las animaciones y el sistema de pedidos.
+
+## ACTUALIZACIÓN 01/01/2027: BOTÓN DE UBICACIÓN
+
+El botón flotante ahora dice "Encuéntranos frente a la Municipalidad de Mollepata", con nuevo diseño y "CLIC AQUÍ". Reemplaza la referencia del botón a la Plaza de Armas y Calle Ayacucho. Las coordenadas no cambiaron. Detalle en docs/GUIA_TECNICA_BIOFARMA.md.

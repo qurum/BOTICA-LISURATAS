@@ -1035,3 +1035,20 @@ La versión actual conocida de mejoras.js es v=14.
 
 No reemplazar mejoras.js completo: también contiene
 animaciones y el sistema de pedidos.
+
+---
+
+## BOTÓN DE UBICACIÓN: DISEÑO VIGENTE (01/01/2027)
+
+Reemplaza el texto y diseño anteriores del botón location-float.
+
+- Texto: "Encuéntranos frente a la Municipalidad de Mollepata" y "Mollepata - Anta - Cusco" (naranja, rojo, negro).
+- Fondo celeste sólido, título rojo oscuro, borde arcoíris animado.
+- "CLIC" a la izquierda y "AQUÍ" a la derecha, en azul fuerte.
+- Punto, cruz y corazón se hinchan con onda roja; borde rojo, y fuego y humo con la cruz.
+- Altura: 75 px en escritorio y 69 px en pantallas de hasta 760 px, donde ocupa su propia fila sobre Telegram y WhatsApp.
+- Respeta prefers-reduced-motion.
+
+Archivos: templates/index.html y static/css/styles.css (bloques finales; los posteriores sobrescriben a los anteriores).
+Caché: styles.css?v=13. mejoras.js sigue en v=14.
+Coordenadas, selector de mapas, WhatsApp y Telegram: sin cambios.
