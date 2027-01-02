@@ -5,7 +5,7 @@ from flask import Flask, render_template
 app = Flask(__name__)
 
 WHATSAPP_NUMBER = "51979048251"
-WHATSAPP_MESSAGE = "Hola, Biofarma. Quisiera consultar sobre sus productos y disponibilidad."
+WHATSAPP_MESSAGE = "Hola, Biofarma."
 
 CATEGORIES = [
     {"slug": "medicamentos", "name": "Medicamentos", "symbol": "✚", "style": "green", "image": "medicamentos.jpg"},
@@ -28,7 +28,7 @@ PRODUCTS = [
         "category": "medicamentos",
         "category_label": "Medicamentos",
         "symbol": "✚",
-        "description": "Analgésico y antipirético. Presentación y disponibilidad por confirmar.",
+        "description": "Analgésico y antipirético.",
         "search_terms": "paracetamol analgesico fiebre dolores",
     },
     {
@@ -50,7 +50,7 @@ PRODUCTS = [
         "category": "medicamentos",
         "category_label": "Medicamentos",
         "symbol": "✚",
-        "description": "Antialérgico de uso diario. Disponibilidad por confirmar.",
+        "description": "Antialérgico de uso diario.",
         "search_terms": "loratadina alergia antihistaminico",
     },
     {
@@ -61,7 +61,7 @@ PRODUCTS = [
         "category": "medicamentos",
         "category_label": "Medicamentos",
         "symbol": "✚",
-        "description": "Para gastritis y acidez estomacal. Consulta disponibilidad.",
+        "description": "Para gastritis y acidez estomacal.",
         "search_terms": "omeprazol gastritis acidez estomago",
     },
     {
@@ -83,7 +83,7 @@ PRODUCTS = [
         "category": "medicamentos",
         "category_label": "Medicamentos",
         "symbol": "✚",
-        "description": "Antibiótico. Requiere receta. Presentación por confirmar.",
+        "description": "Antibiótico. Requiere receta.",
         "search_terms": "azitromicina antibiotico",
     },
     {
@@ -94,7 +94,7 @@ PRODUCTS = [
         "category": "medicamentos",
         "category_label": "Medicamentos",
         "symbol": "✚",
-        "description": "Antialérgico. Disponibilidad y presentación por confirmar.",
+        "description": "Antialérgico.",
         "search_terms": "cetirizina alergia",
     },
     {
@@ -105,7 +105,7 @@ PRODUCTS = [
         "category": "medicamentos",
         "category_label": "Medicamentos",
         "symbol": "✚",
-        "description": "Para la presión arterial. Consulta disponibilidad.",
+        "description": "Para la presión arterial.",
         "search_terms": "losartan presion arterial hipertension",
     },
     {
@@ -127,7 +127,7 @@ PRODUCTS = [
         "category": "medicamentos",
         "category_label": "Medicamentos",
         "symbol": "✚",
-        "description": "Analgésico y antiinflamatorio. Disponibilidad por confirmar.",
+        "description": "Analgésico y antiinflamatorio.",
         "search_terms": "apronax naproxeno dolores inflamacion",
     },
     {
@@ -138,7 +138,7 @@ PRODUCTS = [
         "category": "medicamentos",
         "category_label": "Medicamentos",
         "symbol": "✚",
-        "description": "Para el asma. Requiere receta. Presentación por confirmar.",
+        "description": "Para el asma. Requiere receta.",
         "search_terms": "salbutamol inhalador asma respiratorio",
     },
     {
@@ -149,7 +149,7 @@ PRODUCTS = [
         "category": "medicamentos",
         "category_label": "Medicamentos",
         "symbol": "✚",
-        "description": "Alivio de gripa y resfriado. Marcas por confirmar.",
+        "description": "Alivio de gripa y resfriado.",
         "search_terms": "antigripal gripa resfriado tos",
     },
     {
@@ -160,7 +160,7 @@ PRODUCTS = [
         "category": "medicamentos",
         "category_label": "Medicamentos",
         "symbol": "✚",
-        "description": "Producto de farmacia. Presentación y disponibilidad por confirmar.",
+        "description": "Producto de farmacia.",
         "search_terms": "sales rehidratacion oral suero",
     },
     # ---------- SUPLEMENTOS ----------
@@ -172,7 +172,7 @@ PRODUCTS = [
         "category": "suplementos",
         "category_label": "Suplementos",
         "symbol": "✳",
-        "description": "Nutrición completa para adultos. Presentación por confirmar.",
+        "description": "Nutrición completa para adultos.",
         "search_terms": "ensure nutricion adulto suplemento",
     },
     {
@@ -183,7 +183,7 @@ PRODUCTS = [
         "category": "suplementos",
         "category_label": "Suplementos",
         "symbol": "✳",
-        "description": "Nutrición para personas con diabetes. Consulta disponibilidad.",
+        "description": "Nutrición para personas con diabetes.",
         "search_terms": "glucerna diabetes nutricion",
     },
     {
@@ -194,7 +194,7 @@ PRODUCTS = [
         "category": "suplementos",
         "category_label": "Suplementos",
         "symbol": "✳",
-        "description": "Suplemento nutricional para niños. Presentación por confirmar.",
+        "description": "Suplemento nutricional para niños.",
         "search_terms": "pediasure nutricion ninos",
     },
     {
@@ -205,7 +205,7 @@ PRODUCTS = [
         "category": "suplementos",
         "category_label": "Suplementos",
         "symbol": "✳",
-        "description": "Multivitamínico diario. Disponibilidad por confirmar.",
+        "description": "Multivitamínico diario.",
         "search_terms": "centrum multivitaminico vitaminas",
     },
     {
@@ -227,7 +227,7 @@ PRODUCTS = [
         "category": "suplementos",
         "category_label": "Suplementos",
         "symbol": "✳",
-        "description": "Para articulaciones y piel. Marcas por confirmar.",
+        "description": "Para articulaciones y piel.",
         "search_terms": "colageno articulaciones piel",
     },
     {
@@ -238,7 +238,7 @@ PRODUCTS = [
         "category": "suplementos",
         "category_label": "Suplementos",
         "symbol": "✳",
-        "description": "Suplemento mineral en polvo. Sabores por confirmar.",
+        "description": "Suplemento mineral en polvo.",
         "search_terms": "magnesio citrato relajacion muscular",
     },
     {
@@ -249,7 +249,7 @@ PRODUCTS = [
         "category": "suplementos",
         "category_label": "Suplementos",
         "symbol": "✳",
-        "description": "Tabletas efervescentes o cápsulas. Disponibilidad por confirmar.",
+        "description": "Tabletas efervescentes o cápsulas.",
         "search_terms": "vitamina c inmunidad antioxidante",
     },
     {
@@ -260,7 +260,7 @@ PRODUCTS = [
         "category": "suplementos",
         "category_label": "Suplementos",
         "symbol": "✳",
-        "description": "Ácidos grasos esenciales. Marcas por confirmar.",
+        "description": "Ácidos grasos esenciales.",
         "search_terms": "omega 3 corazon acidos grasos",
     },
     # ---------- CUIDADO PERSONAL ----------
@@ -272,7 +272,7 @@ PRODUCTS = [
         "category": "cuidado-personal",
         "category_label": "Cuidado personal",
         "symbol": "♡",
-        "description": "Variedades y tamaños por confirmar.",
+        "description": "",
         "search_terms": "colgate pasta dental crema dientes",
     },
     {
@@ -283,7 +283,7 @@ PRODUCTS = [
         "category": "cuidado-personal",
         "category_label": "Cuidado personal",
         "symbol": "♡",
-        "description": "Artículos de higiene bucal. Presentaciones por confirmar.",
+        "description": "Artículos de higiene bucal.",
         "search_terms": "vitis higiene bucal dental",
     },
     {
@@ -294,7 +294,7 @@ PRODUCTS = [
         "category": "cuidado-personal",
         "category_label": "Cuidado personal",
         "symbol": "♡",
-        "description": "Enjuagues de varias líneas. Tamaño por confirmar.",
+        "description": "Enjuagues de varias líneas.",
         "search_terms": "listerine enjuague bucal",
     },
     {
@@ -305,7 +305,7 @@ PRODUCTS = [
         "category": "cuidado-personal",
         "category_label": "Cuidado personal",
         "symbol": "♡",
-        "description": "Champús de varias líneas. Tamaños por confirmar.",
+        "description": "Champús de varias líneas.",
         "search_terms": "tio nacho champu cabello",
     },
     {
@@ -316,7 +316,7 @@ PRODUCTS = [
         "category": "cuidado-personal",
         "category_label": "Cuidado personal",
         "symbol": "♡",
-        "description": "Barra, roll-on y spray. Variedades por confirmar.",
+        "description": "Barra, roll-on y spray.",
         "search_terms": "rexona desodorante",
     },
     {
@@ -327,7 +327,7 @@ PRODUCTS = [
         "category": "cuidado-personal",
         "category_label": "Cuidado personal",
         "symbol": "♡",
-        "description": "Varios aromas y tamaños. Marcas por confirmar.",
+        "description": "Varios aromas y tamaños.",
         "search_terms": "jabon liquido antibacterial manos",
     },
     {
@@ -338,7 +338,7 @@ PRODUCTS = [
         "category": "cuidado-personal",
         "category_label": "Cuidado personal",
         "symbol": "♡",
-        "description": "Todas las tallas. Presentación por confirmar.",
+        "description": "Todas las tallas.",
         "search_terms": "huggies panales bebe",
     },
     {
@@ -349,7 +349,7 @@ PRODUCTS = [
         "category": "cuidado-personal",
         "category_label": "Cuidado personal",
         "symbol": "♡",
-        "description": "Diarias y de noche. Presentaciones por confirmar.",
+        "description": "Diarias y de noche.",
         "search_terms": "toallas higienicas nosotras femeninas",
     },
     {
@@ -360,7 +360,7 @@ PRODUCTS = [
         "category": "cuidado-personal",
         "category_label": "Cuidado personal",
         "symbol": "♡",
-        "description": "Con diseños infantiles. Pack por confirmar.",
+        "description": "Con diseños infantiles.",
         "search_terms": "panitos humedos bebe ninos",
     },
     # ---------- PERFUMERÍA ----------
@@ -372,7 +372,7 @@ PRODUCTS = [
         "category": "perfumeria",
         "category_label": "Perfumería",
         "symbol": "✺",
-        "description": "Fragancias para dama y varón. Marcas por confirmar.",
+        "description": "Fragancias para dama y varón.",
         "search_terms": "colonia perfume fragancia",
     },
     {
@@ -394,7 +394,7 @@ PRODUCTS = [
         "category": "perfumeria",
         "category_label": "Perfumería",
         "symbol": "✺",
-        "description": "Con personajes infantiles. Marcas por confirmar.",
+        "description": "Con personajes infantiles.",
         "search_terms": "colonia infantil ninos personajes",
     },
     # ---------- COSMÉTICOS ----------
@@ -406,7 +406,7 @@ PRODUCTS = [
         "category": "cosmeticos",
         "category_label": "Cosméticos",
         "symbol": "◉",
-        "description": "Rostro y cuerpo. Marcas por confirmar.",
+        "description": "Rostro y cuerpo.",
         "search_terms": "protector solar bloqueador fps",
     },
     {
@@ -417,7 +417,7 @@ PRODUCTS = [
         "category": "cosmeticos",
         "category_label": "Cosméticos",
         "symbol": "◉",
-        "description": "Cremas y potes hidratantes. Presentaciones por confirmar.",
+        "description": "Cremas y potes hidratantes.",
         "search_terms": "nivea crema facial hidratante",
     },
     {
@@ -428,7 +428,7 @@ PRODUCTS = [
         "category": "cosmeticos",
         "category_label": "Cosméticos",
         "symbol": "◉",
-        "description": "Retinol, vitamina C y ácido hialurónico. Por confirmar.",
+        "description": "Retinol, vitamina C y ácido hialurónico.",
         "search_terms": "serum facial retinol vitamina c hialuronico",
     },
     {
@@ -439,7 +439,7 @@ PRODUCTS = [
         "category": "cosmeticos",
         "category_label": "Cosméticos",
         "symbol": "◉",
-        "description": "Con color y de cuidado. Variedades por confirmar.",
+        "description": "Con color y de cuidado.",
         "search_terms": "labial lip care hidratante",
     },
     # ---------- ACCESORIOS ----------
@@ -451,7 +451,7 @@ PRODUCTS = [
         "category": "accesorios",
         "category_label": "Accesorios",
         "symbol": "✦",
-        "description": "De vidrio y plástico, con diseños. Por confirmar.",
+        "description": "De vidrio y plástico, con diseños.",
         "search_terms": "biberon mamadera bebe",
     },
     {
@@ -462,7 +462,7 @@ PRODUCTS = [
         "category": "accesorios",
         "category_label": "Accesorios",
         "symbol": "✦",
-        "description": "Con protector y refrigerantes. Por confirmar.",
+        "description": "Con protector y refrigerantes.",
         "search_terms": "chupon mordedor bebe",
     },
     {
@@ -473,7 +473,7 @@ PRODUCTS = [
         "category": "accesorios",
         "category_label": "Accesorios",
         "symbol": "✦",
-        "description": "Micropore, Durapore y gasas estériles. Por confirmar.",
+        "description": "Micropore, Durapore y gasas estériles.",
         "search_terms": "esparadrapo gasas curitas botiquin",
     },
     {
@@ -484,7 +484,7 @@ PRODUCTS = [
         "category": "accesorios",
         "category_label": "Accesorios",
         "symbol": "✦",
-        "description": "Descartables. Cantidad por confirmar.",
+        "description": "Descartables.",
         "search_terms": "mascarilla kn95 tapabocas",
     },
     {
@@ -507,7 +507,7 @@ PRODUCTS = [
         "category": "bebidas-energizantes",
         "category_label": "Bebidas energizantes",
         "symbol": "⚡",
-        "description": "Varios sabores. Presentación por confirmar.",
+        "description": "Varios sabores.",
         "search_terms": "suerox bebida hidratante suero oral",
     },
 ]
