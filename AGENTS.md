@@ -38,4 +38,5 @@
 - No usar `git add -A`: agregar los archivos uno por uno.
 - Las pruebas visuales se hacen en PythonAnywhere (`git pull origin main` y Reload), no con Flask local.
 - Actualizar la versión de caché en templates/index.html al cambiar CSS o JS.
+- Después de cambiar la versión, comprobar con grep -n "css/" templates/index.html que sigan las líneas de styles.css y lightbox.css.
 - OBLIGATORIO: documentar cada modificación en el mismo commit (guía técnica y, si cambia lo que ve el visitante, el contexto), reemplazando lo antiguo, sin apilar notas. Una tarea sin documentar no está terminada.
