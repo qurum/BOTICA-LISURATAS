@@ -467,8 +467,6 @@ Los documentos principales del proyecto son:
 - docs/GUIA_TECNICA_BIOFARMA.md:
   Arquitectura, implementación y mantenimiento técnico.
 
-- GUIA_TECNICA.md:
-  Guía técnica complementaria.
 
 - README.md:
   Información inicial y ejecución del proyecto.

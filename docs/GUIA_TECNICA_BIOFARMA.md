@@ -1076,3 +1076,7 @@ Coordenadas, selector de mapas, WhatsApp y Telegram: sin cambios.
 
 ## PEDIDOS: DATOS VIGENTES
 El formulario pide nombre, dirección o referencia y teléfono (7 a 15 dígitos). El carrito (clave bf-pedido, en mejoras.js) permite agregar y quitar unidades. No eliminar estas funciones.
+
+## CARRITO Y FOTOS DE SERVICIOS
+- Cada producto del pedido muestra corazones (clase bf-corazones) según sus unidades, con botones para quitar y agregar.
+- mejoras.js usa la constante FOTOS con archivos de static/images/servicios/. Las tarjetas de index.html usan static/images/medios_pago/.
