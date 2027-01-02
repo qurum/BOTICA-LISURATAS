@@ -1402,7 +1402,7 @@ CSS
 
 /* CARRITO DE 7 COLORES */
 @property --bf-col { syntax: "<color>"; inherits: true; initial-value: #ff0000; }
-@property --bf-fondo { syntax: "<color>"; inherits: false; initial-value: #b6ff3b; }
+@property --bf-fondo { syntax: "<color>"; inherits: false; initial-value: #f1ffe0; }
 @property --bf-r { syntax: "<length>"; inherits: false; initial-value: 0px; }
 
 .product-card .product-card-bottom button.product-consult {
@@ -1414,9 +1414,9 @@ CSS
     bfFondo 4s linear infinite, bfLetras 2s ease-out infinite;
 }
 .product-card .product-card-bottom button.product-consult::before {
-  content: ""; position: absolute; top: calc(50% - 15px); left: 62px; width: 30px; height: 30px;
+  content: ""; position: absolute; top: calc(50% - 18px); left: 62px; width: 36px; height: 36px;
   background: var(--bf-col);
-  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M1 3h3l3 12h11l3-9H6' fill='none' stroke='black' stroke-width='2.6' stroke-linejoin='round'/%3E%3Ccircle cx='9' cy='20' r='2'/%3E%3Ccircle cx='17' cy='20' r='2'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M1 3h3l3 12h11l3-9H6' fill='none' stroke='black' stroke-width='2.6' stroke-linejoin='round'/%3E%3Ccircle cx='9' cy='20' r='2'/%3E%3Ccircle cx='17' cy='20' r='2'/%3E%3C/svg%3E") center / contain no-repeat;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-2 -2 28 28'%3E%3Cfilter id='b' x='-50%25' y='-50%25' width='200%25' height='200%25'%3E%3CfeGaussianBlur stdDeviation='1.6'/%3E%3C/filter%3E%3Cg filter='url(%23b)'%3E%3Cpath d='M1 3h3l3 12h11l3-9H6' fill='none' stroke='black' stroke-width='3' stroke-linejoin='round'/%3E%3Ccircle cx='9' cy='20' r='2.2'/%3E%3Ccircle cx='17' cy='20' r='2.2'/%3E%3C/g%3E%3Cpath d='M1 3h3l3 12h11l3-9H6' fill='none' stroke='black' stroke-width='3' stroke-linejoin='round'/%3E%3Ccircle cx='9' cy='20' r='2.2'/%3E%3Ccircle cx='17' cy='20' r='2.2'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-2 -2 28 28'%3E%3Cfilter id='b' x='-50%25' y='-50%25' width='200%25' height='200%25'%3E%3CfeGaussianBlur stdDeviation='1.6'/%3E%3C/filter%3E%3Cg filter='url(%23b)'%3E%3Cpath d='M1 3h3l3 12h11l3-9H6' fill='none' stroke='black' stroke-width='3' stroke-linejoin='round'/%3E%3Ccircle cx='9' cy='20' r='2.2'/%3E%3Ccircle cx='17' cy='20' r='2.2'/%3E%3C/g%3E%3Cpath d='M1 3h3l3 12h11l3-9H6' fill='none' stroke='black' stroke-width='3' stroke-linejoin='round'/%3E%3Ccircle cx='9' cy='20' r='2.2'/%3E%3Ccircle cx='17' cy='20' r='2.2'/%3E%3C/svg%3E") center / contain no-repeat;
   animation: bfPaseo 4s ease-in-out infinite;
 }
 .product-card .product-card-bottom button.product-consult::after {
@@ -1427,13 +1427,13 @@ CSS
 }
 /* 7 colores: cambia en cada vuelta */
 @keyframes bfSiete {
-  0%, 14.2% { --bf-col: #e60000; } 14.3%, 28.5% { --bf-col: #ff7a00; }
-  28.6%, 42.8% { --bf-col: #d9a800; } 42.9%, 57.1% { --bf-col: #008f39; }
-  57.2%, 71.3% { --bf-col: #0090c9; } 71.4%, 85.6% { --bf-col: #1438d6; }
-  85.7%, 100% { --bf-col: #8a00c2; }
+  0%, 14.2% { --bf-col: #ff0033; } 14.3%, 28.5% { --bf-col: #ff6a00; }
+  28.6%, 42.8% { --bf-col: #f5b800; } 42.9%, 57.1% { --bf-col: #00d94a; }
+  57.2%, 71.3% { --bf-col: #00bfff; } 71.4%, 85.6% { --bf-col: #2538ff; }
+  85.7%, 100% { --bf-col: #d000ff; }
 }
 @keyframes bfFondo {
-  0%, 47% { --bf-fondo: #b6ff3b; } 50%, 97% { --bf-fondo: #ff9ed2; } 100% { --bf-fondo: #b6ff3b; }
+  0%, 47% { --bf-fondo: #f1ffe0; } 50%, 97% { --bf-fondo: #ffeef7; } 100% { --bf-fondo: #f1ffe0; }
 }
 @keyframes bfPaseo {
   0% { left: 62px; transform: scaleX(-1); }

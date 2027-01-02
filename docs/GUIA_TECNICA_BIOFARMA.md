@@ -56,7 +56,7 @@ La versión de caché de cada recurso está en templates/index.html: revisarla a
 - Identidad oscura con azules y neón, animaciones y pergamino en el pedido.
 - Botón de ubicación: "Encuéntranos frente a la Municipalidad de Mollepata"; "Mollepata - Anta - Cusco" en naranja, rojo y negro. Fondo celeste, título rojo oscuro, borde arcoíris, "CLIC" y "AQUÍ" a los lados, y punto, cruz y corazón con onda, fuego y humo. Alto: 75 px en escritorio y 69 px hasta 760 px, en fila propia.
 - Bloque DISENO COLORIDO 2027: lupa, carrito, menú móvil, buscador, filtros y "Agregar al pedido".
-- Bloque CARRITO DE 7 COLORES: en "Agregar al pedido" un carrito va y viene a la izquierda, gira en U, cambia entre 7 colores y lanza una onda; el fondo alterna verde limón y rosado.
+- Bloque CARRITO DE 7 COLORES: en "Agregar al pedido" un carrito va y viene a la izquierda, gira en U, cambia entre 7 colores y lanza una onda; el fondo alterna verde limón y rosado muy claros; el carrito tiene colores intensos con halo neón.
 - Bloque LETRAS BANDERA (con main.js): títulos animados.
 
 ## 9. Comprobaciones
